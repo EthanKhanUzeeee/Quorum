@@ -1,29 +1,26 @@
-# backend
-
-The OrgTrack API: sign-in, roster, projects, documents, audits, signatures and the budget ledger.
-
-> Planned: built by tickets T001-T010. Sections fill in as tickets land.
-
-## Before you start: install these
-- Node.js 22+ and pnpm (see the root README). No database install: PGlite runs inside the backend.
+# OrgTrack backend
 
 ## Run it
 
+Run these commands from `backend/` with Node.js 22+ and pnpm.
+
 ```powershell
 pnpm install
-```
-
-```powershell
 Copy-Item .env.example .env
-```
-
-```powershell
 pnpm db:setup
-```
-
-```powershell
 pnpm dev
 ```
+
+The API listens on port 3001 by default. `GET /api/health` returns `{"ok":true}`.
+See `.env.example` for the settings. An empty `DATABASE_URL` selects PGlite at
+`PGLITE_DIR`. Set `DATABASE_URL` to use PostgreSQL.
+
+Run the seeded setup on a fresh local database. The sample seed resets the
+ledger balance to the sample opening balance. Use `pnpm db:setup --no-seed` to
+apply only the schema. Production setup requires `--no-seed` and production
+configuration requires a `SESSION_SECRET` of at least 32 characters.
+
+Use `pnpm build` to compile to `dist/` and `pnpm start` to run the compiled API.
 
 ## Test it
 
@@ -31,18 +28,18 @@ pnpm dev
 pnpm check
 ```
 
+This runs `pnpm lint`, `pnpm typecheck`, `pnpm test`, and `pnpm build` in order.
+The tests use fresh in-memory PGlite databases.
+
 ## Files
-- `src/routes/` URL paths · `src/controllers/` request handlers · `src/middlewares/` auth, roles, errors, uploads
-- `test/` Vitest + supertest tests
 
-## Settings (.env)
-See `.env.example`: every variable has a comment.
+- `src/app.ts` creates the Express app with an injected database.
+- `src/server.ts` starts the API using `src/config.ts`.
+- `src/db/` contains the database adapters and schema setup.
+- `src/routes/` mounts the API routes.
+- `src/middlewares/` contains CSRF protection and error handling.
+- `src/lib/` contains the application error class.
+- `src/scripts/db-setup.ts` applies the SQL files from `../sql/`.
+- `test/` contains Vitest and Supertest tests and their fixtures.
 
-## API
-Full contract: `../.work/api-contract.md`.
-
-## Put it online
-Render web service + Render Postgres + Cloudflare R2 (deploy-render skill).
-
-## Common problems
-- `401` everywhere locally: sign in again; cookies are per port.
+Later tickets will add `src/controllers/` and `src/services/`.

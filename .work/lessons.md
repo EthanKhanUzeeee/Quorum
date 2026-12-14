@@ -1,1 +1,3 @@
 # Lessons
+- [2026-12-15] [hub] [T001] Rule: pass `-c sandbox_mode=workspace-write` to `codex exec resume` in the codex-backend retry command | Why: resume does not inherit --sandbox and ran read-only | Status: new
+- [2026-12-15] [hub] [T001] Rule: run pnpm install from the hub after Codex adds packages | Why: the Codex sandbox has no network | Status: new
