@@ -28,3 +28,7 @@
 2026-12-15 04:58 | T004 | hub | done | renamed FileRef.originalName to name (contract), 2 lines
 2026-12-15 05:52 | T004 | hub | done | pnpm check passed, reviewer PASS
 2026-12-15 05:52 | T005 | codex | start | effort high
+2026-12-15 07:28 | T005 | codex | ready | fresh rerun after run1 stalled at 05:54 (killed; partial files kept); pnpm check exit 0, 71 tests; reviewer pending | tokens: 72698
+2026-12-15 07:29 | - | hub | assumption | owner asked for speed: T006, T008, T009 effort high -> medium; T007 stays xhigh
+2026-12-15 07:31 | T005 | hub | done | pnpm check passed, reviewer PASS
+2026-12-15 07:31 | T006 | codex | start | effort medium

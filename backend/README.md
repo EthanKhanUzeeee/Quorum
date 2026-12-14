@@ -76,6 +76,12 @@ on a successful response. The route is available only outside production.
 - `GET /api/terms/current` returns the current term or `null` for any signed-in user.
 - `POST /api/terms` creates an academic term as an admin.
 - `PATCH /api/terms/:id` updates an academic term as an admin.
+- `GET /api/projects` lists projects for signed-in users. Filter with `termId`, `status` (comma-separated), `q`, or `headId` and paginate with `page` and `pageSize`.
+- `POST /api/projects` creates a draft as an officer, treasurer, or admin. Omit `termId` to use the current term.
+- `GET /api/projects/:id` returns project details, document slots, signatures, reserve, and checklist. Signed-in users can see Student Agreement document metadata. Its file reference requires officer-level or project head access.
+- `PATCH /api/projects/:id` updates narrative fields and dates as an officer-level user or a project head or co-head. Changes appear in `GET /api/projects/:id/edit-logs`, which supports `page` and `pageSize`.
+- `PATCH /api/projects/:id/heads` assigns the head and co-head as an officer-level user. Use `null` to clear an assignment.
+- `POST /api/projects/:id/start-post-event` moves an approved project to post-event as an officer-level user or a project head or co-head.
 - `POST /api/files` accepts a multipart `file` up to 10 MB from an officer-level user or a project head or co-head.
 - `GET /api/files/:id` streams a file for signed-in users. Student Agreements require officer-level access or head or co-head access to the associated project.
 
@@ -96,6 +102,6 @@ The tests use fresh in-memory PGlite databases.
 - `src/routes/` mounts the API routes and `src/controllers/` handles requests.
 - `src/middlewares/` contains authentication, role guards, CSRF protection, and error handling.
 - `src/lib/` contains Google verification, sessions, permissions, and application errors.
-- `src/services/` contains roster, sign-in, and academic term logic.
+- `src/services/` contains roster, sign-in, term, file, project, and status logic.
 - `src/scripts/db-setup.ts` applies the SQL files from `../sql/`.
 - `test/` contains Vitest and Supertest tests and their fixtures.
