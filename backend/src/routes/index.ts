@@ -1,13 +1,16 @@
 import { Router } from "express";
 import type { AuthControllerDeps } from "../controllers/auth-controller.js";
 import { AppError } from "../lib/errors.js";
+import type { Storage } from "../storage/storage.js";
 import { createAuthRouter } from "./auth.js";
+import { createFilesRouter } from "./files.js";
 import { healthRouter } from "./health.js";
 import { createTermsRouter } from "./terms.js";
 import { createUsersRouter } from "./users.js";
 
 interface ApiRouterContext extends AuthControllerDeps {
   devLogin: boolean;
+  storage: Storage;
 }
 
 export function createApiRouter(context: ApiRouterContext) {
@@ -18,6 +21,7 @@ export function createApiRouter(context: ApiRouterContext) {
   router.use("/auth", createAuthRouter(context));
   router.use("/users", createUsersRouter(db, session));
   router.use("/terms", createTermsRouter(db, session));
+  router.use("/files", createFilesRouter(db, session, context.storage));
   router.use((_req, _res, next) => {
     next(new AppError(404, "NOT_FOUND", "Route not found"));
   });

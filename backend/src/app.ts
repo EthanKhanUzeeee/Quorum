@@ -7,6 +7,8 @@ import { createSession } from "./lib/session.js";
 import { csrf } from "./middlewares/csrf.js";
 import { errorHandler, jsonErrorHandler } from "./middlewares/error-handler.js";
 import { createApiRouter } from "./routes/index.js";
+import { LocalStorage } from "./storage/local-storage.js";
+import type { Storage } from "./storage/storage.js";
 
 type AuthEnv = Partial<
   Record<
@@ -24,6 +26,7 @@ export interface AppDeps {
   frontendOrigin: string;
   authEnv?: AuthEnv;
   googleVerifier?: GoogleVerifier;
+  storage?: Storage;
 }
 
 export function createApp({
@@ -31,6 +34,7 @@ export function createApp({
   frontendOrigin,
   authEnv = process.env,
   googleVerifier,
+  storage = new LocalStorage("./uploads"),
 }: AppDeps) {
   const app = express();
   const secure = authEnv.NODE_ENV === "production";
@@ -49,6 +53,7 @@ export function createApp({
   );
   const apiContext = {
     db,
+    storage,
     session,
     adminEmails,
     devLogin,

@@ -22,3 +22,9 @@
 2026-12-15 01:27 | T003 | codex | ready | retry 1 (high, resumed session, sandbox workspace-write): app.ts mounts users and terms via createApiRouter(context); tests use createTestApp; pnpm check passes (41 tests) | tokens: 94080
 2026-12-15 01:27 | T003 | hub | done | pnpm check passed, reviewer PASS
 2026-12-15 01:27 | T004 | codex | start | effort high
+2026-12-15 02:11 | T004 | codex | fail | codex stalled at a clarifying question (read existing schema/auth files?) then WebSocket reconnect loop for ~40 min; process stopped; no code written; see results/T004.md | tokens: unknown (no tokens line)
+2026-12-15 02:11 | T004 | hub | retry-1 | codex stalled asking to read files; read_allowed added to T004-T010
+2026-12-15 04:57 | T004 | codex | ready | fresh codex exec rerun (high, read_allowed in ticket): storage (local+R2), upload middleware, files service, POST/GET /api/files, Student Agreement rule; pnpm check passed (57 tests) | tokens: 71843
+2026-12-15 04:58 | T004 | hub | done | renamed FileRef.originalName to name (contract), 2 lines
+2026-12-15 05:52 | T004 | hub | done | pnpm check passed, reviewer PASS
+2026-12-15 05:52 | T005 | codex | start | effort high

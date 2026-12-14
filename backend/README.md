@@ -22,6 +22,24 @@ configuration requires a `SESSION_SECRET` of at least 32 characters.
 
 Use `pnpm build` to compile to `dist/` and `pnpm start` to run the compiled API.
 
+## Settings
+
+Set `STORAGE_DRIVER=local` to save uploads to `UPLOAD_DIR`, which defaults to
+`./uploads` relative to the backend's working directory. The backend creates
+the directories as needed. Give the backend write access to that folder and
+keep it outside any directory your web server serves directly.
+
+Set `STORAGE_DRIVER=r2` to use Cloudflare R2. Create a private bucket in the
+Cloudflare dashboard and leave public access disabled. Under R2's API token
+settings, create credentials with object read and write access to that bucket.
+Set these values in the backend environment and restart the backend.
+
+- `R2_ACCOUNT_ID` is the Cloudflare account ID shown in the dashboard.
+- `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` come from the R2 credentials.
+- `R2_BUCKET` is the bucket name. It defaults to `orgtrack-files`.
+
+Clients download files through the OrgTrack API using their session cookie.
+
 ## Set up Google sign-in
 
 1. Open [Google Cloud Console](https://console.cloud.google.com/) and select or
@@ -58,6 +76,8 @@ on a successful response. The route is available only outside production.
 - `GET /api/terms/current` returns the current term or `null` for any signed-in user.
 - `POST /api/terms` creates an academic term as an admin.
 - `PATCH /api/terms/:id` updates an academic term as an admin.
+- `POST /api/files` accepts a multipart `file` up to 10 MB from an officer-level user or a project head or co-head.
+- `GET /api/files/:id` streams a file for signed-in users. Student Agreements require officer-level access or head or co-head access to the associated project.
 
 ## Test it
 
