@@ -82,6 +82,8 @@ on a successful response. The route is available only outside production.
 - `PATCH /api/projects/:id` updates narrative fields and dates as an officer-level user or a project head or co-head. Changes appear in `GET /api/projects/:id/edit-logs`, which supports `page` and `pageSize`.
 - `PATCH /api/projects/:id/heads` assigns the head and co-head as an officer-level user. Use `null` to clear an assignment.
 - `POST /api/projects/:id/start-post-event` moves an approved project to post-event as an officer-level user or a project head or co-head.
+- `POST /api/projects/:id/documents` accepts multipart `file` (up to 10 MB) and `docType` from an officer-level user or a project head or co-head. The pre-event slots are `project_proposal`, `budget_proposal`, and `student_agreement`. The post-event slots are `liquidation_report`, `documentation_report`, and `evaluation`. Post-event uploads require an approved or post-event project. Cleared and cancelled projects reject uploads. Each upload creates a version and preserves earlier versions, including locked ones.
+- `GET /api/projects/:id/documents` returns all versions newest first. Use `docType` to filter by slot. Signed-in users without Student Agreement file access receive `file: null` for every Student Agreement version.
 - `POST /api/files` accepts a multipart `file` up to 10 MB from an officer-level user or a project head or co-head.
 - `GET /api/files/:id` streams a file for signed-in users. Student Agreements require officer-level access or head or co-head access to the associated project.
 

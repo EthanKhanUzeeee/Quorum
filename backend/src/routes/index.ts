@@ -3,6 +3,7 @@ import type { AuthControllerDeps } from "../controllers/auth-controller.js";
 import { AppError } from "../lib/errors.js";
 import type { Storage } from "../storage/storage.js";
 import { createAuthRouter } from "./auth.js";
+import { createDocumentsRouter } from "./documents.js";
 import { createFilesRouter } from "./files.js";
 import { healthRouter } from "./health.js";
 import { createProjectsRouter } from "./projects.js";
@@ -23,6 +24,7 @@ export function createApiRouter(context: ApiRouterContext) {
   router.use("/users", createUsersRouter(db, session));
   router.use("/terms", createTermsRouter(db, session));
   router.use("/files", createFilesRouter(db, session, context.storage));
+  router.use("/projects/:id/documents", createDocumentsRouter(db, session, context.storage));
   router.use("/projects", createProjectsRouter(db, session));
   router.use((_req, _res, next) => {
     next(new AppError(404, "NOT_FOUND", "Route not found"));

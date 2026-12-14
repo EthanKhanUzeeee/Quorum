@@ -42,3 +42,7 @@
 2026-12-15 07:34 | T011 | claude-builder | ready | pnpm check exit 0, 9 tests; reviewer pending
 2026-12-15 07:35 | T011 | hub | done | owner approved @types/react and @types/react-dom; pnpm check passed (9 tests); reviewer finding was only that approval
 2026-12-15 07:35 | T012 | claude | start | effort medium
+2026-12-15 07:36 | T006 | reviewer | retry-1 | GET documents without docType returns 400
+2026-12-15 07:36 | T006 | codex | ready | medium, sandbox workspace-write: upload route (scoped multipart parser, reuses saveUpload), versions with superseded_at, EditLog, status recompute, history with Student Agreement hiding; pnpm check exit 0 (76 tests); reviewer pending | tokens: 41003
+2026-12-15 07:39 | T006 | codex | ready | retry 1 (high, resumed session 01a276e5, sandbox workspace-write): unfiltered history returns all versions newest first with per-row canReadFile; docType optional filter; member regression test; pnpm check exit 0 (76 tests); reviewer pending | tokens: 41003 + 77936 = 118939
+2026-12-15 07:40 | T006 | hub | done | pnpm check passed, reviewer PASS
