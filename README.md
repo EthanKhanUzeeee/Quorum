@@ -1,0 +1,114 @@
+# OrgTrack
+
+OrgTrack keeps every project proposal, budget, liquidation report and receipt of our XU baseball & softball organization in one place, together with a live budget ledger. Officers upload documents, the Treasurer audits them and confirms the money in and out, and every member can see the balance and exactly where the funds went. Records stay after each year's officers hand over.
+
+> Status: planned, not built yet. These steps work once tickets T001 and T011 are built.
+
+## Step 0: Install the tools (one time only)
+- Node.js 22 or newer: https://nodejs.org
+- pnpm:
+
+```powershell
+npm install -g pnpm
+```
+
+- Git: https://git-scm.com
+
+### Check everything installed
+
+```powershell
+node --version
+```
+
+```powershell
+pnpm --version
+```
+
+```powershell
+git --version
+```
+
+## Step 1: Download this project
+
+```powershell
+git clone https://github.com/EthanKhanUzeeee/OrgTrack.git
+```
+
+```powershell
+cd OrgTrack
+```
+
+## Step 2: Set up the database
+No install needed: on your laptop the backend uses a built-in Postgres (PGlite).
+
+```powershell
+cd backend
+```
+
+```powershell
+pnpm install
+```
+
+```powershell
+Copy-Item .env.example .env
+```
+
+```powershell
+pnpm db:setup
+```
+
+## Step 3: Start the backend (the API)
+In `backend/`:
+
+```powershell
+pnpm dev
+```
+
+It runs at http://localhost:3001. Leave this window open.
+
+## Step 4: Start the frontend (the website)
+Open a second PowerShell window in the project folder:
+
+```powershell
+cd frontend
+```
+
+```powershell
+pnpm install
+```
+
+```powershell
+Copy-Item .env.example .env
+```
+
+```powershell
+pnpm dev --port 5174
+```
+
+## Step 5: Open the website 🎉
+Go to http://localhost:5174. Locally you can sign in with a sample user (see `sql/README.md`) because `DEV_LOGIN=true` in `backend/.env`.
+
+## Words you'll see
+- **Term**: an academic semester, e.g. "AY 2026-2027 · 1st Sem".
+- **Project Head / Co-Head**: the people running one project; they can edit it.
+- **Pre-event documents**: Project Proposal, Budget Proposal, Student Agreement Form.
+- **Post-event documents**: Liquidation Report, Documentation Report, Evaluation.
+- **Audit**: the Treasurer checks a Budget Proposal or Liquidation Report and locks it.
+- **Reserved**: money held for an approved project until it is liquidated.
+- **Ledger**: the list of every addition and deduction, with the balance before and after.
+- **Reversal**: a new entry that cancels a wrong one (entries are never deleted).
+
+## Who can do what
+| Role | Can |
+|---|---|
+| Member | See the ledger, receipts, projects and documents (not Student Agreement Forms) |
+| Project Head / Co-Head | Edit their project, upload its documents, log signatures |
+| Officer | Everything a head can, on every project; create and cancel projects |
+| Treasurer | Audit documents, confirm figures into the ledger, add and reverse entries |
+| Admin | Add and remove people, set roles, create terms |
+
+## Put it online
+Later, with the deploy-render skill: a Render static site (frontend), a Render web service (backend), Render Postgres, Cloudflare R2 for files and a Google OAuth client ID.
+
+## Using Claude Code?
+Open a session in `Agents/WebAgent` and say "projects/orgtrack: ...". The plan is in `.work/plan.md`, tickets in `.work/tasks/`.
