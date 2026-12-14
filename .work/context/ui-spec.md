@@ -26,7 +26,7 @@
 - Motion: 150ms hover/press, 200-250ms drawers/fades, ease-out; balance counts up 400ms. Honor `prefers-reduced-motion`.
 - Copy: telemetry voice ("AUDITED · ₱4,500.00 · BUDGET PROPOSAL"); buttons verb + thing ("Upload proposal", "Confirm figures"); English only.
 - Read-only users never see disabled edit buttons: hide officer actions instead. Locked documents show a lock icon + "LOCKED".
-- Money: integer centavos from the API; format with `formatPeso` in `src/lib/money.ts` (₱1,234.50). Components live in `src/components/` (PascalCase.tsx), pages in `src/pages/`.
+- Money: integer centavos from the API; format with `formatPeso` in `src/lib/money.ts` (₱1,234.50). Files kebab-case, exports PascalCase: components in `src/components/` (`money-hero.tsx` → `MoneyHero`), pages in `src/pages/` (`ledger-page.tsx`).
 ## Do / Don't (reviewer fails clear breaks)
 - Do: green/red only for ledger amounts. Don't: green "success" or red "danger" buttons, badges or toasts.
 - Do: one huge number per tile; blue only on the main action, active state and progress. Don't: blue icons, blue body text, several accents.
