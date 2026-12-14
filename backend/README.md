@@ -48,6 +48,17 @@ and a JSON body containing `email`. Use an active roster email from the developm
 seed or an XU address configured in `ADMIN_EMAILS`. The API sets the session cookie
 on a successful response. The route is available only outside production.
 
+## API
+
+- `GET /api/users?q&role&active&page&pageSize` lists roster users for officers, treasurers, and admins.
+- `GET /api/users/options` lists active roster users for any signed-in user.
+- `POST /api/users` adds a roster user as an admin.
+- `PATCH /api/users/:id` updates a roster user as an admin.
+- `GET /api/terms` lists academic terms newest first for any signed-in user.
+- `GET /api/terms/current` returns the current term or `null` for any signed-in user.
+- `POST /api/terms` creates an academic term as an admin.
+- `PATCH /api/terms/:id` updates an academic term as an admin.
+
 ## Test it
 
 ```powershell
@@ -65,6 +76,6 @@ The tests use fresh in-memory PGlite databases.
 - `src/routes/` mounts the API routes and `src/controllers/` handles requests.
 - `src/middlewares/` contains authentication, role guards, CSRF protection, and error handling.
 - `src/lib/` contains Google verification, sessions, permissions, and application errors.
-- `src/services/` contains the roster sign-in logic.
+- `src/services/` contains roster, sign-in, and academic term logic.
 - `src/scripts/db-setup.ts` applies the SQL files from `../sql/`.
 - `test/` contains Vitest and Supertest tests and their fixtures.

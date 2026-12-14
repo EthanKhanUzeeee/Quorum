@@ -16,3 +16,9 @@
 2026-12-15 01:18 | T002 | codex | ready | retry 1 (xhigh, resumed session): POST /api/auth/google registered via GoogleVerifier with 401 UNAUTHENTICATED for bad token or unverified email; pnpm check passes (39 tests); live Google sign-in not verified | tokens: 173444
 2026-12-15 01:19 | T002 | hub | done | pnpm check passed, reviewer PASS
 2026-12-15 01:19 | T003 | codex | start | effort medium
+2026-12-15 01:24 | T003 | codex | ready | roster and terms API written; pnpm check passes (41 tests); app.ts not mounted (outside files_allowed), so routes not reachable until hub approves app.ts change | tokens: 27696
+2026-12-15 01:24 | T003 | hub | assumption | added backend/src/app.ts to files_allowed (ticket omission; routes could not be mounted)
+2026-12-15 01:24 | T003 | hub | retry-1 | users and terms routers not mounted
+2026-12-15 01:27 | T003 | codex | ready | retry 1 (high, resumed session, sandbox workspace-write): app.ts mounts users and terms via createApiRouter(context); tests use createTestApp; pnpm check passes (41 tests) | tokens: 94080
+2026-12-15 01:27 | T003 | hub | done | pnpm check passed, reviewer PASS
+2026-12-15 01:27 | T004 | codex | start | effort high

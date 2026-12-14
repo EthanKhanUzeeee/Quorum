@@ -6,7 +6,6 @@ import type { GoogleVerifier } from "./lib/google-verifier.js";
 import { createSession } from "./lib/session.js";
 import { csrf } from "./middlewares/csrf.js";
 import { errorHandler, jsonErrorHandler } from "./middlewares/error-handler.js";
-import { createAuthRouter } from "./routes/auth.js";
 import { createApiRouter } from "./routes/index.js";
 
 type AuthEnv = Partial<
@@ -48,14 +47,14 @@ export function createApp({
       .map((email) => email.trim().toLowerCase())
       .filter(Boolean),
   );
-  const authRouter = createAuthRouter({
+  const apiContext = {
     db,
     session,
     adminEmails,
     devLogin,
     googleVerifier:
       googleVerifier ?? createGoogleVerifier(authEnv.GOOGLE_CLIENT_ID),
-  });
+  };
   app.locals.db = db;
   app.disable("x-powered-by");
 
@@ -87,7 +86,7 @@ export function createApp({
     express.json({ limit: "1mb" }),
     jsonErrorHandler,
     cookieParser(),
-    createApiRouter(authRouter),
+    createApiRouter(apiContext),
   );
   app.use(errorHandler);
   return app;

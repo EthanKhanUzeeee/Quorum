@@ -1,3 +1,4 @@
+import { z, ZodError } from "zod";
 import type { Db } from "../db/index.js";
 import { AppError } from "../lib/errors.js";
 import type { Role } from "../lib/permissions.js";
@@ -11,6 +12,26 @@ export interface User {
   active: boolean;
   lastLoginAt: string | null;
 }
+
+interface UserFilters {
+  q?: string;
+  role?: Role;
+  active?: boolean;
+  page: number;
+  pageSize: number;
+}
+
+interface UserChanges {
+  name?: string;
+  roles?: Role[];
+  joinedTermId?: number | null;
+  active?: boolean;
+}
+
+const xuEmail = /^[^@\s]+@(my\.xu\.edu\.ph|xu\.edu\.ph)$/;
+const rosterEmail = z.object({
+  email: z.string().toLowerCase().regex(xuEmail, "Use an XU email address"),
+});
 
 interface UserRow {
   id: number;
@@ -48,6 +69,139 @@ export async function findActiveUser(db: Db, id: number): Promise<User | null> {
   return rows[0] ? toUser(rows[0]) : null;
 }
 
+export async function listUsers(db: Db, filters: UserFilters) {
+  const { q, role, active, page, pageSize } = filters;
+  const { rows } = await db.query<{ total: number; items: UserRow[] }>(
+    `WITH matching AS (
+       SELECT ${userColumns} FROM users
+       WHERE ($1::text IS NULL OR strpos(lower(name), lower($1)) > 0
+                              OR strpos(email, lower($1)) > 0)
+         AND ($2::text IS NULL OR $2 = ANY(roles))
+         AND ($3::boolean IS NULL OR active = $3)
+     ), page_rows AS (
+       SELECT * FROM matching ORDER BY id LIMIT $4 OFFSET $5
+     )
+     SELECT (SELECT count(*)::int FROM matching) AS total,
+            COALESCE(json_agg(page_rows ORDER BY id), '[]'::json) AS items
+     FROM page_rows`,
+    [q ?? null, role ?? null, active ?? null, pageSize, (page - 1) * pageSize],
+  );
+  return {
+    items: rows[0].items.map(toUser),
+    page,
+    pageSize,
+    total: rows[0].total,
+  };
+}
+
+export async function listUserOptions(db: Db) {
+  const { rows } = await db.query<Pick<User, "id" | "name" | "email">>(
+    "SELECT id, name, email FROM users WHERE active ORDER BY name, id",
+  );
+  return rows;
+}
+
+export async function createUser(
+  db: Db,
+  actorId: number,
+  input: Omit<UserChanges, "active"> & { email: string; roles: Role[] },
+): Promise<User> {
+  const { email } = rosterEmail.parse(input);
+
+  try {
+    const { rows } = await db.query<UserRow>(
+      `INSERT INTO users (email, name, roles, joined_term_id, added_by)
+       VALUES ($1, $2, $3, $4, $5)
+       ON CONFLICT (email) DO NOTHING
+       RETURNING ${userColumns}`,
+      [
+        email,
+        input.name ?? "",
+        input.roles,
+        input.joinedTermId ?? null,
+        actorId,
+      ],
+    );
+    if (!rows[0])
+      throw new AppError(409, "CONFLICT", "Email already on roster");
+    return toUser(rows[0]);
+  } catch (error) {
+    throw joinedTermError(error);
+  }
+}
+
+export async function updateUser(
+  db: Db,
+  id: number,
+  input: UserChanges,
+): Promise<User> {
+  try {
+    return await db.tx(async (tx) => {
+      // Roster edits can affect different rows while sharing the last-admin invariant.
+      await tx.query("SELECT pg_advisory_xact_lock(2003, 1)");
+      const { rows } = await tx.query<UserRow>(
+        `SELECT ${userColumns} FROM users WHERE id = $1 FOR UPDATE`,
+        [id],
+      );
+      const user = rows[0];
+      if (!user) throw new AppError(404, "NOT_FOUND", "User not found");
+
+      const active = input.active ?? user.active;
+      const roles = input.roles ?? user.roles;
+      if (
+        user.active &&
+        user.roles.includes("admin") &&
+        (!active || !roles.includes("admin"))
+      ) {
+        const others = await tx.query(
+          "SELECT id FROM users WHERE id <> $1 AND active AND 'admin' = ANY(roles) LIMIT 1",
+          [id],
+        );
+        if (others.rows.length === 0) {
+          throw new AppError(409, "CONFLICT", "Keep at least one admin");
+        }
+      }
+
+      const updated = await tx.query<UserRow>(
+        `UPDATE users
+         SET name = COALESCE($2, name), roles = $3, active = $4,
+             joined_term_id = CASE WHEN $5 THEN $6 ELSE joined_term_id END
+         WHERE id = $1
+         RETURNING ${userColumns}`,
+        [
+          id,
+          input.name ?? null,
+          roles,
+          active,
+          input.joinedTermId !== undefined,
+          input.joinedTermId ?? null,
+        ],
+      );
+      return toUser(updated.rows[0]);
+    });
+  } catch (error) {
+    throw joinedTermError(error);
+  }
+}
+
+function joinedTermError(error: unknown): unknown {
+  if (
+    error &&
+    typeof error === "object" &&
+    "constraint" in error &&
+    error.constraint === "users_joined_term_id_fkey"
+  ) {
+    return new ZodError([
+      {
+        code: "custom",
+        path: ["joinedTermId"],
+        message: "Joined term does not exist",
+      },
+    ]);
+  }
+  return error;
+}
+
 export async function recordSignIn(
   db: Db,
   email: string,
@@ -55,7 +209,7 @@ export async function recordSignIn(
   google?: { sub: string; name?: string },
 ): Promise<User> {
   const normalizedEmail = email.toLowerCase();
-  if (!/^[^@\s]+@(my\.xu\.edu\.ph|xu\.edu\.ph)$/.test(normalizedEmail)) {
+  if (!xuEmail.test(normalizedEmail)) {
     throw new AppError(
       403,
       "WRONG_DOMAIN",
