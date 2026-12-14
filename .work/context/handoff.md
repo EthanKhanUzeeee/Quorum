@@ -7,4 +7,4 @@
 - none yet
 
 ## Known issues
-- Dependencies in `.work/plan.md` need the owner's OK before the first build session.
+- none

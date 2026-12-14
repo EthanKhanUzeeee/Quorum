@@ -45,7 +45,7 @@ project shows Cleared; and a member on a phone sees the balance and opens a dedu
 3. Frontend features T015-T024 against the finished API (claude-builder by default; deepseek for small mechanical tickets).
 4. Hub: browser check at 375 and 1440 px with seed data; antigravity tickets for any visual mismatch (one route, one width, a screenshot).
 
-## Dependencies to approve before the first build session
+## Dependencies (owner-approved 2026-12-15)
 - backend: express, pg, @electric-sql/pglite, google-auth-library, jose, cookie-parser, multer, exceljs, @aws-sdk/client-s3, zod, dotenv; dev: typescript, tsx, vitest, supertest, oxlint, prettier, @types/*.
 - frontend: react, react-dom, react-router, @tanstack/react-query, lucide-react, @fontsource-variable/inter, @fontsource/jetbrains-mono, tailwindcss + @tailwindcss/vite; dev: vite, typescript, vitest, jsdom, @testing-library/react, @testing-library/jest-dom, @testing-library/user-event, oxlint, prettier.
 - Google sign-in uses the Google Identity Services script at runtime (no package).

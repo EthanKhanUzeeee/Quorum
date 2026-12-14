@@ -5,7 +5,7 @@ Records vault and live budget ledger for an XU baseball & softball organization:
 ## Stack
 - Frontend: React + Vite + TypeScript + Tailwind v4, React Router, TanStack Query, lucide-react, pnpm, Vitest, oxlint, Prettier.
 - Backend: Node + Express + TypeScript, `pg`, plain SQL (no ORM), zod, Vitest + supertest, pnpm.
-- Dependency list (needs the owner's OK before install): `.work/plan.md` → "Dependencies to approve".
+- Dependency list (owner-approved 2026-12-15): `.work/plan.md` → "Dependencies (owner-approved 2026-12-15)".
 
 ## Database
 - Online: Render Postgres (`DATABASE_URL`). Laptop and tests: PGlite (Postgres in-process, `backend/.data/`), no install needed.
