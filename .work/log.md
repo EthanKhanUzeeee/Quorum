@@ -10,3 +10,9 @@
 2026-12-15 01:00 | T001 | codex | ready | retry 2 (high, workspace-write): csrf message, 400/413 JSON handling, README Files fixed; pnpm check passes (8 tests); stray .pnpm-store/ in project root not removed | tokens: 286349
 2026-12-15 01:02 | T001 | hub | done | pnpm check passed, reviewer PASS
 2026-12-15 01:02 | T002 | codex | start | effort xhigh
+2026-12-15 01:14 | T002 | codex | fail | POST /api/auth/google not registered (no route in backend/src; acceptance item missing); Codex reported pnpm check passing (29 tests) but left Google sign-in unverified; result in .work/results/T002.md | tokens: 79217
+2026-12-15 01:14 | T002 | hub | assumption | invalid Google token or unverified email returns 401 UNAUTHENTICATED (contract does not say)
+2026-12-15 01:14 | T002 | hub | retry-1 | POST /api/auth/google not registered
+2026-12-15 01:18 | T002 | codex | ready | retry 1 (xhigh, resumed session): POST /api/auth/google registered via GoogleVerifier with 401 UNAUTHENTICATED for bad token or unverified email; pnpm check passes (39 tests); live Google sign-in not verified | tokens: 173444
+2026-12-15 01:19 | T002 | hub | done | pnpm check passed, reviewer PASS
+2026-12-15 01:19 | T003 | codex | start | effort medium

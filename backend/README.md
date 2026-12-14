@@ -22,6 +22,32 @@ configuration requires a `SESSION_SECRET` of at least 32 characters.
 
 Use `pnpm build` to compile to `dist/` and `pnpm start` to run the compiled API.
 
+## Set up Google sign-in
+
+1. Open [Google Cloud Console](https://console.cloud.google.com/) and select or
+   create a project.
+2. Open Google Auth Platform and configure the consent screen with the app name,
+   support email, and audience. If the app uses an external audience in Testing
+   status, add the XU accounts that should be able to test it under **Test users**.
+3. Under **Clients**, choose **Create client** and select **Web application**.
+4. Under **Authorized JavaScript origins**, add the frontend origin, such as
+   `http://localhost:5174`. Add the HTTPS frontend origin for the deployed app.
+5. Copy the client ID into `GOOGLE_CLIENT_ID` in the backend environment and use
+   the same client ID in the frontend's Google sign-in configuration. Restart
+   the backend after changing its environment.
+
+Sign-in requires a verified `my.xu.edu.ph` or `xu.edu.ph` address on the active
+roster. Use `ADMIN_EMAILS` to list the XU emails that should be added as admins
+and officers on their first sign-in if they are new to the roster.
+
+## Sign in locally without Google
+
+Set `DEV_LOGIN=true` in the local backend environment and restart the API. Send
+`POST /api/auth/dev-login` with `Content-Type: application/json`, `X-OrgTrack: 1`,
+and a JSON body containing `email`. Use an active roster email from the development
+seed or an XU address configured in `ADMIN_EMAILS`. The API sets the session cookie
+on a successful response. The route is available only outside production.
+
 ## Test it
 
 ```powershell
@@ -36,10 +62,9 @@ The tests use fresh in-memory PGlite databases.
 - `src/app.ts` creates the Express app with an injected database.
 - `src/server.ts` starts the API using `src/config.ts`.
 - `src/db/` contains the database adapters and schema setup.
-- `src/routes/` mounts the API routes.
-- `src/middlewares/` contains CSRF protection and error handling.
-- `src/lib/` contains the application error class.
+- `src/routes/` mounts the API routes and `src/controllers/` handles requests.
+- `src/middlewares/` contains authentication, role guards, CSRF protection, and error handling.
+- `src/lib/` contains Google verification, sessions, permissions, and application errors.
+- `src/services/` contains the roster sign-in logic.
 - `src/scripts/db-setup.ts` applies the SQL files from `../sql/`.
 - `test/` contains Vitest and Supertest tests and their fixtures.
-
-Later tickets will add `src/controllers/` and `src/services/`.

@@ -5,7 +5,10 @@ import type { Database } from "../../src/db/index.js";
 import { applySchema } from "../../src/db/setup.js";
 
 export async function createTestDb({ seed = false } = {}) {
-  const db = await createDb({ DATABASE_URL: undefined, PGLITE_DIR: "memory://" });
+  const db = await createDb({
+    DATABASE_URL: undefined,
+    PGLITE_DIR: "memory://",
+  });
   try {
     await applySchema(db, { seed });
     return db;
@@ -15,13 +18,17 @@ export async function createTestDb({ seed = false } = {}) {
   }
 }
 
-type TestAppOverrides = Partial<Pick<AppDeps, "frontendOrigin">> & {
+type TestAppOverrides = Partial<Omit<AppDeps, "db">> & {
   db?: Database;
   seed?: boolean;
 };
 
-export async function createTestApp(overrides: TestAppOverrides = {}) {
-  const frontendOrigin = overrides.frontendOrigin ?? "http://localhost:5174";
-  const db = overrides.db ?? (await createTestDb({ seed: overrides.seed }));
-  return { app: createApp({ db, frontendOrigin }), db };
+export async function createTestApp({
+  db: existingDb,
+  seed,
+  frontendOrigin = "http://localhost:5174",
+  ...overrides
+}: TestAppOverrides = {}) {
+  const db = existingDb ?? (await createTestDb({ seed }));
+  return { app: createApp({ db, frontendOrigin, ...overrides }), db };
 }
