@@ -2,7 +2,7 @@
 
 The OrgTrack website: dashboard, ledger, projects, compliance tracker and admin pages.
 
-> Planned: built by tickets T011-T024. Sections fill in as tickets land.
+> Scaffold ready (T011). Screens are built by the later tickets.
 
 ## Before you start: install these
 - Node.js 22+ and pnpm (see the root README). Start the backend first.
@@ -23,8 +23,17 @@ pnpm dev
 
 Open http://localhost:5174.
 
+Run all checks (lint, typecheck, tests, build):
+
+```powershell
+pnpm check
+```
+
 ## Files
-- `src/pages/` one file per screen · `src/components/` shared pieces · `src/lib/` API client, money format, auth
+- `index.html` page shell · `public/` favicon · `vite.config.ts` dev server, `/api` proxy, tests
+- `src/main.tsx` starts the app and loads fonts · `src/app.tsx` root component · `src/index.css` colors, fonts, shadow
+- `src/lib/money.ts` peso formatting from centavos · `src/test/setup.ts` test setup
+- Planned: `src/pages/` one file per screen · `src/components/` shared pieces
 
 ## How it works
 The site calls the backend at `/api` (Vite forwards it to port 3001 on your laptop).

@@ -32,3 +32,13 @@
 2026-12-15 07:29 | - | hub | assumption | owner asked for speed: T006, T008, T009 effort high -> medium; T007 stays xhigh
 2026-12-15 07:31 | T005 | hub | done | pnpm check passed, reviewer PASS
 2026-12-15 07:31 | T006 | codex | start | effort medium
+2026-12-15 07:31 | T007 | codex | start | effort xhigh, parallel with T006 in a separate worktree
+2026-12-15 07:31 | T011 | claude | start | effort low, parallel with backend (owner asked for simultaneous agents)
+2026-12-15 07:34 | T011 | claude-builder | assumption | Added @types/react and @types/react-dom (needed for typecheck; not named in the approved frontend list)
+2026-12-15 07:34 | T011 | claude-builder | assumption | @testing-library/dom is not listed directly; pnpm installs it as a peer of @testing-library/react
+2026-12-15 07:34 | T011 | claude-builder | assumption | No @vitejs/plugin-react (not approved): Vite compiles JSX itself, so component edits reload the page instead of hot-swapping
+2026-12-15 07:34 | T011 | claude-builder | assumption | TypeScript 5.9 and Vitest 4 pinned to match backend; jest-dom ~6.9.1 because 6.10.0 is deprecated
+2026-12-15 07:34 | T011 | claude-builder | assumption | signedPeso uses the absolute amount; sign comes from entryType; zero deduction shows a minus sign
+2026-12-15 07:34 | T011 | claude-builder | ready | pnpm check exit 0, 9 tests; reviewer pending
+2026-12-15 07:35 | T011 | hub | done | owner approved @types/react and @types/react-dom; pnpm check passed (9 tests); reviewer finding was only that approval
+2026-12-15 07:35 | T012 | claude | start | effort medium
