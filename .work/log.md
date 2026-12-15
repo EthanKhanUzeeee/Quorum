@@ -96,3 +96,4 @@
 2026-12-15 08:57 | T015 | claude-builder | assumption | lines footer total is the sum of line amounts
 2026-12-15 08:57 | T015 | claude-builder | assumption | term filter keeps the API order (newest first)
 2026-12-15 09:02 | T025 | hub | done | pnpm check passed (126 tests), reviewer PASS
+2026-12-15 09:08 | T015 | hub | ready | pnpm check passed (62 tests), reviewer PASS; layout not checked (needs signed-in user)

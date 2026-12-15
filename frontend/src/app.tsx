@@ -6,6 +6,7 @@ import { AppShell } from './layout/app-shell';
 import { RequireAdmin, RequireAuth } from './layout/guards';
 import { createQueryClient } from './lib/api';
 import { AuthProvider } from './lib/auth';
+import { LedgerPage } from './pages/ledger-page';
 import { NotFoundPage } from './pages/not-found-page';
 import { PlaceholderPage } from './pages/placeholder-page';
 import { SignInPage } from './pages/sign-in-page';
@@ -32,8 +33,8 @@ export function AppRoutes() {
       <Route element={<RequireAuth />}>
         <Route element={<AppShell />}>
           <Route index element={<PlaceholderPage title="Dashboard" />} />
-          <Route path="ledger" element={<PlaceholderPage title="Ledger" />} />
-          <Route path="ledger/:entryId" element={<PlaceholderPage title="Ledger" />} />
+          {/* One route, so opening an entry does not remount the list behind the drawer. */}
+          <Route path="ledger/:entryId?" element={<LedgerPage />} />
           <Route path="projects" element={<PlaceholderPage title="Projects" />} />
           <Route path="projects/:projectId/*" element={<PlaceholderPage title="Project" />} />
           <Route path="compliance" element={<PlaceholderPage title="Compliance" />} />
