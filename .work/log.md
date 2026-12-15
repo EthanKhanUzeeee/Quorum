@@ -83,3 +83,6 @@
 2026-12-15 08:39 | T009 | hub | done | rejecting a locked document now returns 409 (reviewer finding), with test
 2026-12-15 08:42 | T009 | hub | done | pnpm check passed, reviewer PASS
 2026-12-15 08:42 | T010 | codex | start | effort medium
+2026-12-15 08:46 | T010 | codex | ready | effort medium; codex reports pnpm check passed (126 tests), dev and start not verified (tsx OS-user lookup error, exceljs named-export error); reviewer pending | tokens: 59219
+2026-12-15 08:48 | T010 | hub | assumption | hub fixed an exceljs import that stopped the server starting (broken since T008) and added a startup step to pnpm check
+2026-12-15 08:52 | T010 | hub | done | pnpm check passed, reviewer PASS

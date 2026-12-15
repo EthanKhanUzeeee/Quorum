@@ -1,6 +1,6 @@
 # Map: orgtrack
 
-Planned, not built (2026-12-15). Run backend commands in `backend/`, frontend commands in `frontend/`.
+Backend T001-T010 and frontend T011-T014 are built (2026-12-15); feature screens T015-T024 are not. Run backend commands in `backend/`, frontend commands in `frontend/`.
 
 ## Top level
 - `CLAUDE.md` — purpose, stack, database, commands, ports (frontend 5174, API 3001), repo format

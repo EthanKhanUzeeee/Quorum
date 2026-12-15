@@ -1,9 +1,9 @@
-﻿import { Workbook } from "exceljs";
+import exceljs from "exceljs";
 import { extractionCategories, rowTypes, templateHeaders } from "./template-parser.js";
 import type { ExtractionKind } from "./template-parser.js";
 
 export async function buildTemplate(kind: ExtractionKind) {
-  const workbook = new Workbook();
+  const workbook = new exceljs.Workbook();
   const sheet = workbook.addWorksheet("OrgTrack");
   sheet.columns = templateHeaders.map((header, index) => ({ header, width: [16, 36, 27, 13, 18][index] }));
   sheet.getRow(1).font = { bold: true };

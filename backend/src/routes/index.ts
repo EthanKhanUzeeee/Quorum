@@ -4,6 +4,7 @@ import { AppError } from "../lib/errors.js";
 import type { Storage } from "../storage/storage.js";
 import { createAuthRouter } from "./auth.js";
 import { createComplianceRouter } from "./compliance.js";
+import { createDashboardRouter } from "./dashboard.js";
 import { createDocumentAuditRouter, createDocumentsRouter } from "./documents.js";
 import { createExtractionsRouter } from "./extractions.js";
 import { createFilesRouter } from "./files.js";
@@ -37,6 +38,7 @@ export function createApiRouter(context: ApiRouterContext) {
   router.use("/projects", createProjectsRouter(db, session));
   router.use("/compliance", createComplianceRouter(db, session));
   router.use("/ledger", createLedgerRouter(db, session));
+  router.use("/dashboard", createDashboardRouter(db, session));
   router.use((_req, _res, next) => {
     next(new AppError(404, "NOT_FOUND", "Route not found"));
   });

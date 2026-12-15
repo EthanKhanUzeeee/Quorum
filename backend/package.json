@@ -13,7 +13,7 @@
     "lint": "oxlint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build",
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build && node -e \"import('./dist/app.js')\"",
     "db:setup": "tsx src/scripts/db-setup.ts"
   },
   "dependencies": {

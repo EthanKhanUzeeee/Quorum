@@ -1,6 +1,7 @@
 ﻿import { extname } from "node:path";
 import { Readable } from "node:stream";
-import { Workbook } from "exceljs";
+// exceljs is CommonJS: Node only offers its default export, although Vitest also accepts named ones.
+import exceljs from "exceljs";
 import type { CellValue, Worksheet } from "exceljs";
 import { ZodError } from "zod";
 import { AppError } from "../lib/errors.js";
@@ -102,7 +103,7 @@ async function readSheet(contents: Buffer, extension: ReturnType<typeof spreadsh
     throw unsupportedType();
   }
 
-  const workbook = new Workbook();
+  const workbook = new exceljs.Workbook();
   let sheet: Worksheet | undefined;
   try {
     if (extension === ".xlsx") {
