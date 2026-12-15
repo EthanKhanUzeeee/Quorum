@@ -1,8 +1,8 @@
 import { Navigate, Route, Routes, useNavigate, useParams } from 'react-router';
-import { EmptyState } from '../../components/empty-state';
 import { PillTabs } from '../../components/pill-tabs';
 import { DocumentsTab } from './documents/documents-tab';
 import type { ProjectWithFiles } from './documents/types';
+import { FiguresTab } from './figures/figures-tab';
 import { NotesTab } from './notes/notes-tab';
 import { OverviewTab } from './overview/overview-tab';
 import type { ProjectDetail } from './use-project';
@@ -40,7 +40,7 @@ export function ProjectTabs({ project }: { project: ProjectDetail }) {
             path="documents"
             element={<DocumentsTab project={project as ProjectWithFiles} />}
           />
-          <Route path="figures" element={<EmptyState message="Figures are not built yet." />} />
+          <Route path="figures" element={<FiguresTab project={project as ProjectWithFiles} />} />
           <Route path="notes" element={<NotesTab project={project} />} />
           <Route path="*" element={<Navigate to={base} replace />} />
         </Routes>

@@ -10,7 +10,7 @@ Run `pnpm dev` in `frontend/`, sign in, then open a project from http://localhos
 - Header and Overview tab: `overview/`
 - Documents tab: `documents/`, `signatures/`
 - Notes & log tab: `notes/`
-- The Figures tab is not built yet.
+- Figures tab: `figures/`
 
 ## Rules
 - Actions come from `canEdit`, `canAudit` and the user's role; they are left out for everyone else.

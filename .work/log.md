@@ -156,3 +156,31 @@
 2026-12-15 10:08 | T021 | claude-builder | ready | pnpm check passed (93 tests); layout not checked
 2026-12-15 10:10 | T021 | hub | ready | pnpm check passed, reviewer PASS; layout not checked
 2026-12-15 10:10 | T022 | claude-builder | start | effort medium
+2026-12-15 10:11 | T020 | claude-builder | assumption | canAudit means Treasurer (gates edit, discard, confirm)
+2026-12-15 10:11 | T020 | claude-builder | assumption | Edit rows swaps the grouped table for an in-place editor
+2026-12-15 10:11 | T020 | claude-builder | assumption | manual entry sends documentId of the latest matching upload
+2026-12-15 10:11 | T020 | claude-builder | assumption | opening_balance and reversal not offered for new rows
+2026-12-15 10:11 | T020 | claude-builder | assumption | new row defaults to expense/project_expense; funding category must be chosen
+2026-12-15 10:11 | T020 | claude-builder | assumption | discarded figures show heading only
+2026-12-15 10:11 | T020 | claude-builder | assumption | Read figures stays offered on cancelled and cleared projects
+2026-12-15 10:11 | T020 | claude-builder | assumption | Discard has no extra confirmation
+2026-12-15 10:11 | T020 | claude-builder | assumption | Posted links show only right after confirming
+2026-12-15 10:11 | T020 | claude-builder | assumption | local status dot for draft/confirmed/discarded
+2026-12-15 10:11 | T020 | claude-builder | ready | pnpm check passed (101 tests); layout not checked
+2026-12-15 10:20 | T024 | deepseek | start | effort low
+2026-12-15 10:13 | T022 | claude-builder | assumption | officer-only tiles mean officer-level (includes admin)
+2026-12-15 10:13 | T022 | claude-builder | assumption | needs-my-action = head/co-head with missing docs or signatures, or approved and event over
+2026-12-15 10:13 | T022 | claude-builder | assumption | status bar: cleared done, pre/approved/post waiting, cancelled left out
+2026-12-15 10:13 | T022 | claude-builder | assumption | phone Updates merges my projects and upcoming, sorted by date
+2026-12-15 10:13 | T022 | claude-builder | assumption | no current term: only term tile / Updates tab shows empty state
+2026-12-15 10:13 | T022 | claude-builder | assumption | phone Home has no To audit or Missing signatures tiles
+2026-12-15 10:13 | T022 | claude-builder | assumption | desktop title Dashboard; phone tab kept in ?tab=
+2026-12-15 10:13 | T022 | claude-builder | fail | pnpm check 104/106; 2 app-shell.test.tsx failures need a mock change outside files_allowed
+2026-12-15 10:28 | T022 | hub | retry-1 | app-shell tests sign out on the dashboard request; added app-shell.test.tsx to files_allowed
+2026-12-15 10:14 | T024 | deepseek-frontend | ready | EXIT=0, 72s; README.md rewritten, pnpm check not run (no shell); model: deepseek-v4.1-flash-free
+2026-12-15 10:14 | T024 | deepseek-frontend | assumption | folding local sign-in content into How it works and Common problems is allowed
+2026-12-15 10:14 | T024 | deepseek-frontend | assumption | Settings quotes each .env.example comment verbatim; .env.example left unchanged
+2026-12-15 10:14 | T024 | deepseek-frontend | assumption | screens described as built match src/pages and src/features
+2026-12-15 10:14 | T022 | claude-builder | ready | retry 1: app-shell mock fixed, pnpm check passes
+2026-12-15 10:36 | T020 | hub | ready | pnpm check passed (106 tests), reviewer PASS; layout not checked
+2026-12-15 10:36 | T024 | hub | retry-1 | reviewer: wrong restart sign-out cause in README; hub edits the line
