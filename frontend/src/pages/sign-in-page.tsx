@@ -1,0 +1,168 @@
+import { useMutation } from '@tanstack/react-query';
+import { useEffect, useRef, useState } from 'react';
+import { Navigate, useLocation, type Location } from 'react-router';
+import { Button } from '../components/button';
+import { Card } from '../components/card';
+import { InlineError } from '../components/inline-error';
+import { cx, monoLabel } from '../components/styles';
+import { Splash } from '../layout/splash';
+import { api, ApiError } from '../lib/api';
+import { useAuth } from '../lib/auth';
+import { loadGoogleIdentity } from '../lib/google-identity';
+import type { User } from '../lib/types';
+
+// Fake people from sql/README.md; they exist only in a local database.
+const sampleUsers = [
+  { role: 'admin', email: 'admin.sample@xu.edu.ph' },
+  { role: 'treasurer', email: 'treasurer.sample@my.xu.edu.ph' },
+  { role: 'officer', email: 'officer.sample@my.xu.edu.ph' },
+  { role: 'member', email: 'member.sample@my.xu.edu.ph' },
+];
+
+type SignInRequest =
+  | { path: '/auth/google'; body: { credential: string } }
+  | { path: '/auth/dev-login'; body: { email: string } };
+
+function errorCopy(error: Error): { label: string; hint?: string } {
+  const code = error instanceof ApiError ? error.code : '';
+  if (code === 'WRONG_DOMAIN') return { label: 'USE YOUR XU ACCOUNT' };
+  if (code === 'NOT_ON_ROSTER') return { label: 'NOT ON THE ROSTER', hint: 'Ask an officer' };
+  return { label: 'SIGN-IN FAILED', hint: 'Try again' };
+}
+
+function SignInError({ error }: { error: Error }) {
+  const { label, hint } = errorCopy(error);
+  return (
+    <p role="alert" className="flex flex-wrap items-center justify-center gap-2">
+      <span aria-hidden className="h-2 w-2 rounded-full bg-wait" />
+      <span className={cx(monoLabel, 'text-wait')}>{label}</span>
+      {hint && (
+        <>
+          <span aria-hidden className="text-ink/50">
+            ·
+          </span>
+          <span className="text-sm text-ink/70">{hint}</span>
+        </>
+      )}
+    </p>
+  );
+}
+
+function GoogleButton({
+  clientId,
+  onCredential,
+}: {
+  clientId: string;
+  onCredential: (credential: string) => void;
+}) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const callbackRef = useRef(onCredential);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+
+  useEffect(() => {
+    callbackRef.current = onCredential;
+  });
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+    let cancelled = false;
+    loadGoogleIdentity()
+      .then((google) => {
+        if (cancelled) return;
+        google.initialize({
+          client_id: clientId,
+          callback: ({ credential }) => callbackRef.current(credential),
+        });
+        google.renderButton(container, {
+          theme: 'outline',
+          size: 'large',
+          shape: 'rectangular',
+          text: 'signin_with',
+          // Google only accepts a pixel width, up to 400.
+          width: Math.min(container.clientWidth || 320, 400),
+        });
+      })
+      .catch(() => {
+        if (!cancelled) setFailed(true);
+      });
+    return () => {
+      cancelled = true;
+      container.replaceChildren();
+    };
+  }, [clientId, attempt]);
+
+  return (
+    <div className="flex w-full flex-col items-center gap-2">
+      <div ref={containerRef} className="flex min-h-11 w-full items-center justify-center" />
+      {failed && (
+        <InlineError
+          what="Google sign-in did not load"
+          onRetry={() => {
+            setFailed(false);
+            setAttempt((count) => count + 1);
+          }}
+        />
+      )}
+    </div>
+  );
+}
+
+export function SignInPage() {
+  const { status, setUser } = useAuth();
+  const location = useLocation();
+  const signIn = useMutation({
+    mutationFn: ({ path, body }: SignInRequest) => api.post<{ user: User }>(path, body),
+    onSuccess: ({ user }) => setUser(user),
+  });
+  const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
+  const devLogin = import.meta.env.VITE_DEV_LOGIN === 'true';
+
+  if (status === 'loading') return <Splash />;
+  if (status === 'signed-in') {
+    const from = (location.state as { from?: Location } | null)?.from;
+    return <Navigate to={from ?? '/'} replace />;
+  }
+
+  return (
+    <main className="flex min-h-dvh items-center justify-center p-4">
+      <Card className="flex w-full max-w-sm flex-col items-center gap-4 text-center">
+        <h1 className="text-[32px] font-bold tracking-[-0.03em] text-navy">OrgTrack</h1>
+        <div aria-hidden className="h-1 w-12 rounded-full bg-blue" />
+        <p className="text-base text-ink/70">Sign in with your XU Google account</p>
+        {clientId ? (
+          <GoogleButton
+            clientId={clientId}
+            onCredential={(credential) =>
+              signIn.mutate({ path: '/auth/google', body: { credential } })
+            }
+          />
+        ) : (
+          <InlineError what="Google sign-in is not set up" />
+        )}
+        {signIn.isPending && (
+          <p role="status" className={cx(monoLabel, 'text-ink/60')}>
+            Signing in
+          </p>
+        )}
+        {signIn.isError && <SignInError error={signIn.error} />}
+        {devLogin && (
+          <div className="flex w-full flex-col gap-2 border-t border-line pt-4">
+            <p className={cx(monoLabel, 'text-ink/60')}>Local sample users</p>
+            {sampleUsers.map(({ role, email }) => (
+              <Button
+                key={email}
+                variant="secondary"
+                disabled={signIn.isPending}
+                onClick={() => signIn.mutate({ path: '/auth/dev-login', body: { email } })}
+              >
+                Sign in as {role}
+              </Button>
+            ))}
+          </div>
+        )}
+      </Card>
+    </main>
+  );
+}

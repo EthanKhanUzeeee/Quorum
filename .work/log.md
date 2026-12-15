@@ -58,3 +58,15 @@
 2026-12-15 08:11 | T008 | codex | start | effort medium
 2026-12-15 08:12 | T012 | hub | done | pnpm check passed (26 tests), gallery checked at 375 and 1440 with no console errors, reviewer PASS
 2026-12-15 08:12 | T013 | claude | start | effort high
+2026-12-15 08:20 | T013 | claude-builder | ready | pnpm check exit 0 (56 tests); browser check at 375/1440 and real Google sign-in not verified
+2026-12-15 08:20 | T013 | claude-builder | assumption | The loading screen keeps an "OrgTrack" h1, so app.test.tsx (outside files_allowed) still passes.
+2026-12-15 08:20 | T013 | claude-builder | assumption | useAuth() also returns setUser and retry; status has an extra 'error' value for non-401 failures of /me.
+2026-12-15 08:20 | T013 | claude-builder | assumption | canEditProject takes { head, coHead } (the API's UserRef objects), not the backend's headId/coHeadId.
+2026-12-15 08:20 | T013 | claude-builder | assumption | On phones the top bar says "Home" for /, and the page h1 is screen-reader only.
+2026-12-15 08:20 | T013 | claude-builder | assumption | The not-found page sits inside the signed-in shell; signed-out visitors go to /sign-in.
+2026-12-15 08:20 | T013 | claude-builder | assumption | After sign-in the user returns to the page they were redirected from, including after a sign-out.
+2026-12-15 08:20 | T013 | claude-builder | assumption | Other sign-in errors show "SIGN-IN FAILED · Try again"; an empty client ID shows "Google sign-in is not set up".
+2026-12-15 08:22 | T008 | reviewer | retry-1 | extraction rows accept category reversal
+2026-12-15 08:22 | T009 | hub | assumption | added projects-service.ts and an extractions bullet to T009 (gap found in T008 review)
+2026-12-15 08:22 | T013 | hub | ready | pnpm check passed (56 tests), reviewer PASS, sign-in page checked at 375 and 1440; not verified: signed-in layout (no local .env for dev login)
+2026-12-15 08:22 | T014 | deepseek | start | effort low
