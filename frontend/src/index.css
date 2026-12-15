@@ -8,8 +8,10 @@
   --color-blue: #2563eb;
   --color-ice: #dbeafe;
   --color-ink: #0f172a;
-  --color-add: #16a34a;
-  --color-deduct: #dc2626;
+  --color-add: #15803d;
+  --color-add-tint: #dcfce7;
+  --color-deduct: #b91c1c;
+  --color-deduct-tint: #fee2e2;
   --color-wait: #b45309;
 
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;

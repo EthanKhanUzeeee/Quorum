@@ -10,7 +10,7 @@
   - `page` #F8FAFC app background · `surface` #FFFFFF cards, drawers, inputs · `line` #E2E8F0 hairlines and card borders.
   - `navy` #1E3A8A sidebar background (white text), page titles · `blue` #2563EB the accent: main action, active tab/nav, progress fill, focus ring, links.
   - `ice` #DBEAFE selected rows, badges, highlight card, hover on white · `ink` #0F172A text (secondary `ink/70`, muted `ink/50`, never lighter).
-  - `add` #16A34A and `deduct` #DC2626: **ledger only** (amount text, 4px row edge, add/deduct pill). Never for status, buttons or errors.
+  - `add` #15803D and `deduct` #B91C1C: **ledger only** (amount text, whole-row tint `add-tint` #DCFCE7 / `deduct-tint` #FEE2E2, add/deduct pill). Never for status, buttons or errors.
   - Status dots (dot + text, never filled backgrounds): `done` navy, `active` blue, `wait` #B45309 amber (also errors and missing items), `off` ink/50 (cancelled).
 - Shape: cards `rounded-2xl` (16px), inputs/buttons `rounded-xl` (12px), chips/tabs/pills full. Cards = `bg-surface border border-line shadow-card` (`--shadow-card: 0 1px 2px rgb(15 23 42 / 0.06)`). No other shadows; drawers may use one `shadow-lg`.
 - Icons: lucide-react, outline, `strokeWidth={1.5}`, 20px (24 in nav). No emoji in UI.
@@ -18,7 +18,7 @@
 - Layout:
   - `<768px`: single column, top bar (avatar + page title), bottom nav Home · Ledger · Projects · More (72px, safe-area padding). Home has top tabs (Updates · Ledger · Projects) and stacked cards with a bold date block (month 12px mono, day 32px bold) and status dot (ref-5).
   - `≥768px`: navy sidebar 248px (logo, nav, user + sign out at bottom), content max 1280px. `≥1024px`: dashboard grid of tiles (ref-4 layout): balance hero tile, reserved/available tiles, projects by status, to-audit, recent ledger, my projects.
-  - Ledger list: 56px rows, date mono left, description + project chip, mono amount right (+ green / − red), hairline dividers; row click → right drawer (desktop) / full sheet (mobile).
+  - Ledger list: 56px rows, date mono left, description + project chip, mono amount right (+ green / − red), hairline dividers, whole row tinted green or red; row click → right drawer (desktop) / full sheet (mobile).
   - Project cards: grid 1/2/3 columns (md/xl), top band `ice` with an outline doc icon, title, term, head, status dot, 2 small segmented bars (pre / post) (ref-2).
   - Compliance board: horizontal columns with header label + count + segmented bar (done blue, waiting amber, empty line), cards beneath (ref-3); scroll horizontally on mobile.
 - Exactly one hero per screen (Dashboard + Ledger: balance; Project: status checklist; Compliance: none — the columns).

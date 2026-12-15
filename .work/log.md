@@ -189,3 +189,5 @@
 2026-12-15 10:28 | T026 | hub | ready | hub edited pill-tabs; seen in browser at 375
 2026-12-15 10:32 | T013-T023 | hub | done | checked in browser against the local backend; unchecked items listed in handoff.md
 2026-12-15 10:32 | T026 | hub | done | pnpm check passed (106 tests), reviewer PASS
+2026-12-15 12:45 | T027 | hub | ready | pnpm check passed (106 tests), rows seen in the browser
+2026-12-15 12:48 | T027 | hub | done | reviewer PASS

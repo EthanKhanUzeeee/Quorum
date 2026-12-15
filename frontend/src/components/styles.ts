@@ -13,3 +13,9 @@ export const monoLabel = 'font-mono text-xs uppercase tracking-[0.08em]';
 export function cx(...classes: (string | false | null | undefined)[]): string {
   return classes.filter(Boolean).join(' ');
 }
+
+// Whole-row tint for ledger entries; green and red stay reserved for money in and out.
+export const ledgerRowTint = {
+  addition: 'bg-add-tint hover:brightness-95',
+  deduction: 'bg-deduct-tint hover:brightness-95',
+} as const;

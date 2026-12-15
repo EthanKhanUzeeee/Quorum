@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { Amount } from '../../components/amount';
-import { cx, monoLabel } from '../../components/styles';
+import { cx, ledgerRowTint, monoLabel } from '../../components/styles';
 import type { LedgerEntry } from '../../lib/types';
 import { dateParts, formatDate } from '../ledger/format';
 import { Tile } from './tile';
@@ -12,8 +12,8 @@ function EntryRow({ entry }: { entry: LedgerEntry }) {
       <Link
         to={`/ledger/${entry.id}`}
         className={cx(
-          'flex h-14 items-center gap-3 border-l-4 pl-3 transition duration-150 ease-out hover:bg-ice focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue active:scale-[0.98] motion-reduce:transition-none',
-          entry.entryType === 'addition' ? 'border-l-add' : 'border-l-deduct',
+          'flex h-14 items-center gap-3 px-3 transition duration-150 ease-out focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue active:scale-[0.98] motion-reduce:transition-none',
+          ledgerRowTint[entry.entryType],
         )}
       >
         <time

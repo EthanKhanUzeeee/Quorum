@@ -3,7 +3,7 @@ import { Amount } from '../../../components/amount';
 import { Card } from '../../../components/card';
 import { InlineError } from '../../../components/inline-error';
 import { Skeleton } from '../../../components/skeleton';
-import { cx, interactive, monoLabel } from '../../../components/styles';
+import { cx, interactive, ledgerRowTint, monoLabel } from '../../../components/styles';
 import { formatDate } from '../../ledger/format';
 import { useProjectEntries } from '../use-project';
 
@@ -21,8 +21,9 @@ export function LedgerLinks({ projectId, count }: { projectId: number; count: nu
             <Link
               to={`/ledger/${entry.id}`}
               className={cx(
-                'flex min-h-14 items-center justify-between gap-3 py-2 hover:bg-ice',
+                'flex min-h-14 items-center justify-between gap-3 px-3 py-2',
                 interactive,
+                ledgerRowTint[entry.entryType],
               )}
             >
               <span className="flex min-w-0 flex-col gap-1">

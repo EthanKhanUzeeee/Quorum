@@ -5,7 +5,7 @@ import { Chip } from '../../components/chip';
 import { EmptyState } from '../../components/empty-state';
 import { InlineError } from '../../components/inline-error';
 import { Skeleton } from '../../components/skeleton';
-import { cx, monoLabel } from '../../components/styles';
+import { cx, ledgerRowTint, monoLabel } from '../../components/styles';
 import type { LedgerEntry } from '../../lib/types';
 import { useLedgerEntries } from './api';
 import { useLedgerFilters } from './filters';
@@ -22,9 +22,8 @@ function EntryRow({ entry, selected }: { entry: LedgerEntry; selected: boolean }
         state={{ fromList: true }}
         aria-current={selected ? 'true' : undefined}
         className={cx(
-          'flex h-14 items-center gap-3 border-l-4 pr-4 pl-3 transition duration-150 ease-out hover:bg-ice focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue active:scale-[0.98] motion-reduce:transition-none',
-          entry.entryType === 'addition' ? 'border-l-add' : 'border-l-deduct',
-          selected && 'bg-ice',
+          'flex h-14 items-center gap-3 px-4 transition duration-150 ease-out focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue active:scale-[0.98] motion-reduce:transition-none',
+          selected ? 'bg-ice' : ledgerRowTint[entry.entryType],
         )}
       >
         <time
