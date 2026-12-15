@@ -46,3 +46,13 @@
 2026-12-15 07:36 | T006 | codex | ready | medium, sandbox workspace-write: upload route (scoped multipart parser, reuses saveUpload), versions with superseded_at, EditLog, status recompute, history with Student Agreement hiding; pnpm check exit 0 (76 tests); reviewer pending | tokens: 41003
 2026-12-15 07:39 | T006 | codex | ready | retry 1 (high, resumed session 01a276e5, sandbox workspace-write): unfiltered history returns all versions newest first with per-row canReadFile; docType optional filter; member regression test; pnpm check exit 0 (76 tests); reviewer pending | tokens: 41003 + 77936 = 118939
 2026-12-15 07:40 | T006 | hub | done | pnpm check passed, reviewer PASS
+2026-12-15 07:42 | T012 | claude-builder | ready | pnpm check passed, 26 tests; browser check not done; reviewer pending
+2026-12-15 07:42 | T012 | claude-builder | assumption | StatusDot tones: draft/cancelled/not_required off; pre_event/post_event active; approved/cleared/audited done; pending/rejected wait.
+2026-12-15 07:42 | T012 | claude-builder | assumption | StatusDot labels: "No audit needed", "Pending audit"; other statuses use their own name.
+2026-12-15 07:42 | T012 | claude-builder | assumption | FileDrop takes one file, checks the extension, allows .jpeg, and uses 10 MiB like the backend.
+2026-12-15 07:42 | T012 | claude-builder | assumption | sm controls are 32px tall with an invisible 44px tap area; primary hover uses navy.
+2026-12-15 07:42 | T012 | claude-builder | assumption | EmptyState's button is optional, so read-only users see none.
+2026-12-15 07:42 | T012 | claude-builder | assumption | Built in `projects/orgtrack` (the given path; the scaffold is only there), not the T006 worktree.
+2026-12-15 07:41 | T007 | codex | ready | xhigh, first run: ledger service, money helper, summary/entries/reverse endpoints, 99 tests; hub ran pnpm check (lint, typecheck, test, build) exit 0; reviewer pending; PostgreSQL server concurrency not verified (PGlite) | tokens: 77128
+2026-12-15 08:11 | T007 | hub | done | pnpm check passed, reviewer PASS
+2026-12-15 08:11 | T008 | codex | start | effort medium

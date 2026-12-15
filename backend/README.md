@@ -86,6 +86,13 @@ on a successful response. The route is available only outside production.
 - `GET /api/projects/:id/documents` returns all versions newest first. Use `docType` to filter by slot. Signed-in users without Student Agreement file access receive `file: null` for every Student Agreement version.
 - `POST /api/files` accepts a multipart `file` up to 10 MB from an officer-level user or a project head or co-head.
 - `GET /api/files/:id` streams a file for signed-in users. Student Agreements require officer-level access or head or co-head access to the associated project.
+- `GET /api/ledger/summary` returns the live balance, active reserves, available balance, entry count, and latest posting time for signed-in users.
+- `GET /api/ledger/entries` lists newest entries first. Filter by `q` (description, project title, or line particular), `type`, `category`, `projectId`, `termId`, `from`, and `to`. Paginate with `page` and `pageSize`.
+- `GET /api/ledger/entries/:id` returns an entry's itemized lines, receipts, creator, and extraction ID.
+- `POST /api/ledger/entries` posts a manual addition or deduction as a treasurer. With lines, the amount is the sum of the rounded line totals. Supply a positive `amountCentavos` when there are no lines.
+- `POST /api/ledger/entries/:id/reverse` posts a compensating entry as a treasurer. Include a `reason`. Each original entry can be reversed once.
+
+Call `postEntries(q, inputs)` with the transaction handle from `db.tx` when a workflow posts entries alongside other writes. Supply `createdById` and `confirmedById` for each input. Posting locks the balance row and appends entries in input order. A deduction can take the balance below zero.
 
 ## Test it
 

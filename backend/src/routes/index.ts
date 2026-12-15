@@ -6,6 +6,7 @@ import { createAuthRouter } from "./auth.js";
 import { createDocumentsRouter } from "./documents.js";
 import { createFilesRouter } from "./files.js";
 import { healthRouter } from "./health.js";
+import { createLedgerRouter } from "./ledger.js";
 import { createProjectsRouter } from "./projects.js";
 import { createTermsRouter } from "./terms.js";
 import { createUsersRouter } from "./users.js";
@@ -26,6 +27,7 @@ export function createApiRouter(context: ApiRouterContext) {
   router.use("/files", createFilesRouter(db, session, context.storage));
   router.use("/projects/:id/documents", createDocumentsRouter(db, session, context.storage));
   router.use("/projects", createProjectsRouter(db, session));
+  router.use("/ledger", createLedgerRouter(db, session));
   router.use((_req, _res, next) => {
     next(new AppError(404, "NOT_FOUND", "Route not found"));
   });
