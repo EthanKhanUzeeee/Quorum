@@ -1,5 +1,6 @@
 import { Router } from "express";
 import multer from "multer";
+import { postAudit } from "../controllers/audit-controller.js";
 import {
   authorizeDocumentUpload,
   getDocumentHistory,
@@ -8,7 +9,7 @@ import {
 import type { Db } from "../db/index.js";
 import { AppError } from "../lib/errors.js";
 import type { Session } from "../lib/session.js";
-import { requireAuth } from "../middlewares/auth.js";
+import { requireAuth, requireRole } from "../middlewares/auth.js";
 import type { Storage } from "../storage/storage.js";
 
 // The standalone file parser accepts zero fields. Document uploads also need docType.
@@ -17,6 +18,12 @@ const parseUpload = multer({
   defParamCharset: "utf8",
   limits: { fileSize: 10 * 1024 * 1024 + 1, files: 1, fields: 1, fieldSize: 64 },
 }).single("file");
+
+export function createDocumentAuditRouter(db: Db, session: Session) {
+  const router = Router();
+  router.post("/:id/audit", requireAuth(db, session), requireRole("treasurer"), (req, res) => postAudit(db, req, res));
+  return router;
+}
 
 export function createDocumentsRouter(db: Db, session: Session, storage: Storage) {
   const router = Router({ mergeParams: true });

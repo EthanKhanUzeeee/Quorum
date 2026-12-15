@@ -4,6 +4,7 @@ import type { Db } from "../db/index.js";
 import { listEditLogs } from "../services/edit-log-service.js";
 import { projectStatuses } from "../services/project-status.js";
 import {
+  cancelProject,
   createProject,
   getProject,
   listProjects,
@@ -37,6 +38,9 @@ const projectFields = z.object({
   endsOn: z.string().date().nullable().optional(),
 });
 const heads = z.object({ headId: positiveId.nullable(), coHeadId: positiveId.nullable() });
+const cancellation = z.object({
+  reason: z.string().refine((value) => value.trim().length > 0, "Required"),
+});
 const newProject = projectFields.extend({ ...heads.partial().shape, termId: positiveId.optional() });
 const projectChanges = projectFields.partial().extend({
   executionNotes: z.string().optional(),
@@ -70,6 +74,12 @@ export async function postStartPostEvent(db: Db, req: Request, res: Response) {
   const { id } = projectId.parse(req.params);
   z.object({}).parse(req.body ?? {});
   res.json(await startPostEvent(db, id, req.user!));
+}
+
+export async function postCancelProject(db: Db, req: Request, res: Response) {
+  const { id } = projectId.parse(req.params);
+  const { reason } = cancellation.parse(req.body);
+  res.json(await cancelProject(db, id, req.user!, reason));
 }
 
 export async function getEditLogs(db: Db, req: Request, res: Response) {

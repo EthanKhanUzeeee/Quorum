@@ -91,12 +91,16 @@ on a successful response. The route is available only outside production.
 - `PATCH /api/terms/:id` updates an academic term as an admin.
 - `GET /api/projects` lists projects for signed-in users. Filter with `termId`, `status` (comma-separated), `q`, or `headId` and paginate with `page` and `pageSize`.
 - `POST /api/projects` creates a draft as an officer, treasurer, or admin. Omit `termId` to use the current term.
-- `GET /api/projects/:id` returns project details, document slots, signatures, reserve, and checklist. Signed-in users can see Student Agreement document metadata. Its file reference requires officer-level or project head access.
+- Project detail responses include document slots, signatures, reserve, checklist, and extractions newest first. Signed-in users can see Student Agreement document metadata. Its file reference requires officer-level or project head access.
 - `PATCH /api/projects/:id` updates narrative fields and dates as an officer-level user or a project head or co-head. Changes appear in `GET /api/projects/:id/edit-logs`, which supports `page` and `pageSize`.
 - `PATCH /api/projects/:id/heads` assigns the head and co-head as an officer-level user. Use `null` to clear an assignment.
 - `POST /api/projects/:id/start-post-event` moves an approved project to post-event as an officer-level user or a project head or co-head.
+- `POST /api/projects/:id/cancel` accepts a `reason` from officer-level users and releases the project's active reserve. Cleared projects reject cancellation.
 - `POST /api/projects/:id/documents` accepts multipart `file` (up to 10 MB) and `docType` from an officer-level user or a project head or co-head. The pre-event slots are `project_proposal`, `budget_proposal`, and `student_agreement`. The post-event slots are `liquidation_report`, `documentation_report`, and `evaluation`. Post-event uploads require an approved or post-event project. Cleared and cancelled projects reject uploads. Each upload creates a version and preserves earlier versions, including locked ones.
 - `GET /api/projects/:id/documents` returns all versions newest first. Use `docType` to filter by slot. Signed-in users without Student Agreement file access receive `file: null` for every Student Agreement version.
+- `POST /api/documents/:id/audit` lets treasurers audit or reject the latest budget proposal or liquidation report. Send `decision` and optionally `note`. An audited budget proposal also requires `reserveCentavos` and creates or updates the active reserve.
+- `PUT /api/projects/:id/signatures/:package/:signatory` logs a signature as a project editor. Send `signedOn` and optionally `photoFileId` as JSON, or send multipart fields with an optional `photo` file. Completing the package locks its latest documents covered by sign-off. Use `DELETE` on the same URL to undo a signature before clearance.
+- `GET /api/compliance?termId` returns the five board columns, checklist progress, and next steps to signed-in users. Omit `termId` to use the current term.
 - `POST /api/files` accepts a multipart `file` up to 10 MB from an officer-level user or a project head or co-head.
 - `GET /api/files/:id` streams a file for signed-in users. Student Agreements require officer-level access or head or co-head access to the associated project.
 - `GET /api/ledger/summary` returns the live balance, active reserves, available balance, entry count, and latest posting time for signed-in users.

@@ -4,9 +4,11 @@ import { AppError } from "../lib/errors.js";
 import { canEditProject, canReadFile, isTreasurer } from "../lib/permissions.js";
 import { writeEditLog } from "./edit-log-service.js";
 import type { EditChanges, Pagination } from "./edit-log-service.js";
+import { listProjectExtractions } from "./extractions-service.js";
 import type { FileRef } from "./files-service.js";
 import { computeChecklist, confirmedLiquidation, latestProjectDocuments, recomputeStatus } from "./project-status.js";
-import type { AuditStatus, DocType, ProjectStatus, Signatory, Stage } from "./project-status.js";
+import type { AuditStatus, DocType, ProjectFacts, ProjectStatus, Signatory, Stage } from "./project-status.js";
+import { releaseCancelledReserve } from "./reserves-service.js";
 import { findCurrentTerm } from "./terms-service.js";
 import type { User } from "./users-service.js";
 
@@ -116,8 +118,9 @@ const cardColumns = `p.id, p.title, p.venue, p.status,
   json_build_object('id', t.id, 'label', t.label, 'isCurrent', t.is_current,
                     'startsOn', ${dateSql("t.starts_on")}, 'endsOn', ${dateSql("t.ends_on")}) AS term,
   ${userRefSql("h")} AS head, ${userRefSql("ch")} AS "coHead",
-  json_build_object('preDocs', docs.pre, 'preDocsTotal', 3, 'postDocs', docs.post, 'postDocsTotal', 3,
-                    'signaturesPre', sigs.pre, 'signaturesPost', sigs.post) AS progress`;
+  json_build_object('preDocs', COALESCE(docs.pre, 0), 'preDocsTotal', 3,
+                    'postDocs', COALESCE(docs.post, 0), 'postDocsTotal', 3,
+                    'signaturesPre', COALESCE(sigs.pre, 0), 'signaturesPost', COALESCE(sigs.post, 0)) AS progress`;
 
 const cardJoins = `
   JOIN terms t ON t.id = p.term_id
@@ -159,6 +162,45 @@ export async function listProjects(db: Db, filters: ProjectFilters) {
     [termId ?? null, status ?? null, pattern, headId ?? null, pageSize, (page - 1) * pageSize],
   );
   return { items: result.items, page, pageSize, total: result.total };
+}
+
+export async function listComplianceProjects(db: Db, termId: number) {
+  const { rows } = await db.query<ProjectCard & ProjectFacts>(
+    `WITH matching AS (
+       SELECT * FROM projects WHERE term_id = $1 AND status <> 'cancelled'
+     ), latest AS (
+       SELECT DISTINCT ON (d.project_id, d.doc_type) d.project_id, d.stage, d.doc_type, d.audit_status
+       FROM documents d JOIN matching p ON p.id = d.project_id
+       ORDER BY d.project_id, d.doc_type, d.version DESC
+     ), docs AS (
+       SELECT project_id, count(*) FILTER (WHERE stage = 'pre') AS pre,
+              count(*) FILTER (WHERE stage = 'post') AS post,
+              json_agg(json_build_object('docType', doc_type, 'auditStatus', audit_status)
+                       ORDER BY doc_type) AS facts
+       FROM latest GROUP BY project_id
+     ), sigs AS (
+       SELECT s.project_id, count(*) FILTER (WHERE s.package = 'pre') AS pre,
+              count(*) FILTER (WHERE s.package = 'post') AS post,
+              json_agg(json_build_object('package', s.package, 'signatory', s.signatory)) AS facts
+       FROM signatures s JOIN matching p ON p.id = s.project_id GROUP BY s.project_id
+     ), liquidations AS (
+       SELECT DISTINCT e.project_id FROM extractions e JOIN matching p ON p.id = e.project_id
+       WHERE e.kind = 'liquidation' AND e.status = 'confirmed'
+     )
+     SELECT ${cardColumns},
+            COALESCE(docs.facts, '[]'::json) AS documents,
+            COALESCE(sigs.facts, '[]'::json) AS signatures,
+            (r.project_id IS NOT NULL) AS "hasActiveReserve",
+            (l.project_id IS NOT NULL) AS "hasConfirmedLiquidation"
+     FROM matching p JOIN terms t ON t.id = p.term_id
+     LEFT JOIN users h ON h.id = p.head_id LEFT JOIN users ch ON ch.id = p.co_head_id
+     LEFT JOIN docs ON docs.project_id = p.id LEFT JOIN sigs ON sigs.project_id = p.id
+     LEFT JOIN reserves r ON r.project_id = p.id AND r.status = 'active'
+     LEFT JOIN liquidations l ON l.project_id = p.id
+     ORDER BY p.starts_on DESC NULLS LAST, p.id DESC`,
+    [termId],
+  );
+  return rows;
 }
 
 export async function getProject(db: Db, id: number, actor: User) {
@@ -232,7 +274,7 @@ export async function getProject(db: Db, id: number, actor: User) {
     checklist: computeChecklist({
       documents, signatures, hasActiveReserve: reserve?.status === "active", hasConfirmedLiquidation,
     }),
-    extractions: [],
+    extractions: await listProjectExtractions(db, id),
     canEdit: canEditProject(actor, heads),
     canAudit: isTreasurer(actor),
   };
@@ -297,6 +339,19 @@ export async function startPostEvent(db: Db, id: number, editor: User) {
       throw new AppError(409, "CONFLICT", "Only an approved project can start post-event");
     }
     await recomputeStatus(tx, id, editor, { startPostEvent: true });
+    return getProject(tx, id, editor);
+  });
+}
+
+export async function cancelProject(db: Db, id: number, editor: User, reason: string) {
+  return db.tx(async (tx) => {
+    const { status } = await lockProject(tx, id);
+    if (status === "cleared") throw new AppError(409, "CONFLICT", "Cleared projects cannot be cancelled");
+    await releaseCancelledReserve(tx, id);
+    if (status !== "cancelled") {
+      await tx.query("UPDATE projects SET status = 'cancelled', updated_at = now() WHERE id = $1", [id]);
+      await writeEditLog(tx, id, editor, `CANCEL · ${reason}`, { status: { from: status, to: "cancelled" } });
+    }
     return getProject(tx, id, editor);
   });
 }

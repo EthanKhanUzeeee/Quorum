@@ -79,3 +79,7 @@
 2026-12-15 08:26 | T008 | codex | ready | retry 1, high: reversal rejected in manual/edited rows (400), skipped with warning in uploads, removed from template dropdown; 119 tests; hub ran pnpm check exit 0; reviewer pending | tokens: 181518
 2026-12-15 08:28 | T008 | hub | done | pnpm check passed, reviewer PASS
 2026-12-15 08:28 | T009 | codex | start | effort medium
+2026-12-15 08:35 | T009 | codex | ready | effort medium; codex reports pnpm check passed (123 tests), hub tests pending; tokens: 75561
+2026-12-15 08:39 | T009 | hub | done | rejecting a locked document now returns 409 (reviewer finding), with test
+2026-12-15 08:42 | T009 | hub | done | pnpm check passed, reviewer PASS
+2026-12-15 08:42 | T010 | codex | start | effort medium

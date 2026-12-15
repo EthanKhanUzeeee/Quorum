@@ -5,6 +5,7 @@ import {
   getProjects,
   patchProject,
   patchProjectHeads,
+  postCancelProject,
   postProject,
   postStartPostEvent,
 } from "../controllers/projects-controller.js";
@@ -20,6 +21,7 @@ export function createProjectsRouter(db: Db, session: Session) {
   router.get("/:id", (req, res) => getProjectDetail(db, req, res));
   router.patch("/:id", (req, res) => patchProject(db, req, res));
   router.patch("/:id/heads", requireOfficerLevel, (req, res) => patchProjectHeads(db, req, res));
+  router.post("/:id/cancel", requireOfficerLevel, (req, res) => postCancelProject(db, req, res));
   router.post("/:id/start-post-event", (req, res) => postStartPostEvent(db, req, res));
   router.get("/:id/edit-logs", (req, res) => getEditLogs(db, req, res));
   return router;
