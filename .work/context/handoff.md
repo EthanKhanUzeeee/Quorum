@@ -7,32 +7,32 @@
   audits/signatures/compliance, dashboard. All under `backend/`.
 - 2026-12-15 Frontend T011-T014 built and committed (not pushed): scaffold, shared components,
   shell + sign-in, status pages. All under `frontend/`.
-- 2026-12-15 Feature screens T015-T024 and T025 (count single missing signatures) built,
-  reviewed and committed on `main` (not pushed). Last full checks: backend 126 tests, frontend
-  106 tests.
+- 2026-12-15 Feature screens T015-T024, T025 (count single missing signatures) and T026 (phone
+  tab scrollbar) built, reviewed and committed on `main` (not pushed). Last full checks: backend
+  126 tests, frontend 106 tests.
+- 2026-12-15 Browser check against the real local backend: every screen at 375 and 1440 px,
+  dashboard also at 768, compliance also at 1024. Tried for real: add and reverse a ledger
+  entry, upload a budget file, read and confirm its figures, audit with the pre-filled reserve.
 
 ## Next
-- Browser checks of every signed-in screen at 375 and 1440 px (below), then set the `review`
-  tickets to `pass`.
+- Owner tries the app and lists changes.
 - Then deploy (skill `deploy-render`, asks before pushing).
 
-## Ready for visual QA (route + viewport, 375 and 1440 px)
-- Checked: `/sign-in`, `/_ui` (dev only).
-- Not checked (needs a signed-in user). All these tickets are `review`, not `pass`:
-  - shell and sidebar/bottom nav (T013), not-found and no-access (T014)
-  - `/` dashboard (T022), also 768 and 1024 px
-  - `/ledger`, `/ledger/:id`, add and reverse entry (T015, T016)
-  - `/projects` and New project (T017)
-  - `/projects/:id` overview, notes, documents, figures (T018-T020)
-  - `/compliance` (T021), also 1024 px: columns are only about 130px wide there
-  - `/admin/roster`, `/admin/terms` (T023)
+## Not yet checked in a browser
+- Saving: new project, add/edit person, add term, set current term, edit details, assign heads,
+  cancel project, notes, signatures, liquidation confirm.
+- Layout: Edit person, Add term, Edit details, Assign heads, Cancel project and Log signature
+  dialogs; notes tab at 375 px.
 
 ## Known issues
-- No `.env` files yet, so sample-user sign-in is off locally (copy each `.env.example`). A deny
-  rule blocks agents from those files, so the owner copies them.
-- One frontend test failed once (105/106) on a full `pnpm check`; three reruns passed 106/106.
+- The local database now holds test data: ledger entries #2 and #3 (₱0.30 and its reversal) and
+  an audited `test-budget.csv` with a ₱301.00 reserve on Fall Tryouts.
+- "Missing signatures" counts only projects whose documents are done and audited, so a project
+  still missing documents adds 0.
+- Sample data: "Intramurals Softball Clinic" is cleared but has no documents (checklist 0/8).
+- Dashboard at 768 px is mostly one column (T022 asked for two).
+- One frontend test failed once (105/106) on a full `pnpm check`; later runs passed 106/106.
   The failing test's name was not captured.
-- The frontend has never run against the real backend; its tests mock the API.
 - Real Google sign-in and Cloudflare R2 are not tested against the live services.
 - Ledger concurrency is tested on PGlite only, not a real PostgreSQL server.
 - `signatures-service.ts`: PUT can still change a sign-off on a cleared or cancelled project

@@ -40,7 +40,11 @@ export function PillTabs<T extends string>({
       aria-label={label}
       onKeyDown={handleKeyDown}
       // The padding leaves room for the focus ring inside the scroll container.
-      className={cx('flex gap-2 overflow-x-auto p-1', className)}
+      // The bar is hidden because it reads as a broken underline on narrow screens.
+      className={cx(
+        'flex gap-2 overflow-x-auto p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
+        className,
+      )}
     >
       {tabs.map((tab) => {
         const selected = tab.id === value;
@@ -55,7 +59,7 @@ export function PillTabs<T extends string>({
             disabled={tab.disabled}
             onClick={() => onChange(tab.id)}
             className={cx(
-              'h-11 shrink-0 rounded-full px-4 text-sm',
+              'h-11 shrink-0 rounded-full px-3 text-sm sm:px-4',
               selected
                 ? 'bg-blue text-surface enabled:hover:bg-navy'
                 : 'text-ink enabled:hover:bg-ice',
