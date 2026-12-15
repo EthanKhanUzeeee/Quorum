@@ -1,6 +1,8 @@
 import { Navigate, Route, Routes, useNavigate, useParams } from 'react-router';
 import { EmptyState } from '../../components/empty-state';
 import { PillTabs } from '../../components/pill-tabs';
+import { DocumentsTab } from './documents/documents-tab';
+import type { ProjectWithFiles } from './documents/types';
 import { NotesTab } from './notes/notes-tab';
 import { OverviewTab } from './overview/overview-tab';
 import type { ProjectDetail } from './use-project';
@@ -33,7 +35,11 @@ export function ProjectTabs({ project }: { project: ProjectDetail }) {
       <div role="tabpanel" aria-label={tabs.find((tab) => tab.id === current)?.label}>
         <Routes>
           <Route index element={<OverviewTab project={project} />} />
-          <Route path="documents" element={<EmptyState message="Documents are not built yet." />} />
+          {/* The API sends the whole ProjectDetail; the shared type lists only part of it. */}
+          <Route
+            path="documents"
+            element={<DocumentsTab project={project as ProjectWithFiles} />}
+          />
           <Route path="figures" element={<EmptyState message="Figures are not built yet." />} />
           <Route path="notes" element={<NotesTab project={project} />} />
           <Route path="*" element={<Navigate to={base} replace />} />

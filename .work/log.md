@@ -145,3 +145,6 @@
 2026-12-15 10:03 | T019 | claude-builder | ready | pnpm check passed (90 tests); layout not checked
 2026-12-15 09:58 | T019 | hub | checked | pnpm check passed (90 tests), reviewer pending
 2026-12-15 09:59 | T023 | hub | ready | pnpm check passed (90 tests), reviewer PASS; layout not checked
+2026-12-15 10:02 | T019 | hub | ready | reviewer PASS; layout not checked
+2026-12-15 10:02 | T020 | claude-builder | start | effort high
+2026-12-15 10:02 | T021 | claude-builder | start | effort medium
