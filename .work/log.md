@@ -56,3 +56,5 @@
 2026-12-15 07:41 | T007 | codex | ready | xhigh, first run: ledger service, money helper, summary/entries/reverse endpoints, 99 tests; hub ran pnpm check (lint, typecheck, test, build) exit 0; reviewer pending; PostgreSQL server concurrency not verified (PGlite) | tokens: 77128
 2026-12-15 08:11 | T007 | hub | done | pnpm check passed, reviewer PASS
 2026-12-15 08:11 | T008 | codex | start | effort medium
+2026-12-15 08:12 | T012 | hub | done | pnpm check passed (26 tests), gallery checked at 375 and 1440 with no console errors, reviewer PASS
+2026-12-15 08:12 | T013 | claude | start | effort high
