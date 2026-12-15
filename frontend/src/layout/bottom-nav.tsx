@@ -7,6 +7,7 @@ import { isAdmin } from '../lib/permissions';
 import type { User } from '../lib/types';
 import { navItems } from './nav-items';
 import { SignOutButton } from './sign-out-button';
+import { ThemeToggle } from './theme-toggle';
 
 const tab = 'flex flex-1 flex-col items-center justify-center gap-1 text-xs';
 const idle = 'text-ink/70 hover:bg-ice';
@@ -73,6 +74,7 @@ export function BottomNav({ user }: { user: User }) {
             </NavLink>
           ))}
           <div className="mt-2 border-t border-line pt-2">
+            <ThemeToggle className="hover:bg-ice" />
             <SignOutButton className="enabled:hover:bg-ice" />
           </div>
         </div>

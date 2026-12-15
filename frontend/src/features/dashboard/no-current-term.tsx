@@ -13,7 +13,7 @@ export function NoCurrentTerm() {
         <Link
           to="/admin/terms"
           className={cx(
-            '-mt-8 mb-4 inline-flex h-11 items-center rounded-xl bg-blue px-4 text-base font-semibold text-surface hover:bg-navy active:scale-[0.98]',
+            '-mt-8 mb-4 inline-flex h-11 items-center rounded-xl bg-blue px-4 text-base font-semibold text-on-accent hover:bg-blue-strong active:scale-[0.98]',
             interactive,
           )}
         >

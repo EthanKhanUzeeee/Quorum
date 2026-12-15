@@ -6,6 +6,9 @@
   --color-line: #e2e8f0;
   --color-navy: #1e3a8a;
   --color-blue: #2563eb;
+  --color-blue-strong: #1e3a8a;
+  --color-on-accent: #ffffff;
+  --color-sidebar: #1e3a8a;
   --color-ice: #dbeafe;
   --color-ink: #0f172a;
   --color-add: #15803d;
@@ -21,7 +24,37 @@
 }
 
 @layer base {
+  :root {
+    color-scheme: light;
+  }
+
   body {
     @apply bg-page font-sans text-ink tabular-nums antialiased;
   }
+}
+
+/* Outside any layer so these win over the @theme values above. */
+html[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-page: #0b0f17;
+  --color-surface: #141a26;
+  --color-line: #273043;
+  --color-navy: #bfdbfe;
+  --color-blue: #3b82f6;
+  --color-blue-strong: #2563eb;
+  --color-on-accent: #ffffff;
+  --color-sidebar: #101a35;
+  --color-ice: #1e2a44;
+  --color-ink: #e5e9f2;
+  --color-add: #4ade80;
+  --color-add-tint: #17352a;
+  --color-deduct: #f87171;
+  --color-deduct-tint: #3a1d23;
+  --color-wait: #fbbf24;
+}
+
+/* Ink is light in the dark theme, so the dialog and drawer backdrops would turn into a white haze. */
+html[data-theme='dark'] .bg-ink\/40 {
+  background-color: rgb(0 0 0 / 0.6);
 }

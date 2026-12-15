@@ -6,6 +6,24 @@
     <meta name="theme-color" content="#1E3A8A" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>OrgTrack</title>
+    <script>
+      // Sets the theme before the first paint so a dark device never flashes white.
+      // Same key and rule as src/lib/theme.ts.
+      (function () {
+        var saved = null;
+        try {
+          saved = localStorage.getItem('orgtrack-theme');
+        } catch (error) {
+          // Storage can be blocked; the device setting then decides.
+        }
+        var dark =
+          saved === 'dark' ||
+          (saved !== 'light' &&
+            !!window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

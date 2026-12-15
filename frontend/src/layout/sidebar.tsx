@@ -4,13 +4,14 @@ import { isAdmin } from '../lib/permissions';
 import type { User } from '../lib/types';
 import { navItems } from './nav-items';
 import { SignOutButton } from './sign-out-button';
+import { ThemeToggle } from './theme-toggle';
 
 export function Sidebar({ user }: { user: User }) {
   const items = navItems.filter((item) => !item.adminOnly || isAdmin(user));
   return (
     <aside
       aria-label="Sidebar"
-      className="fixed inset-y-0 left-0 hidden w-62 flex-col gap-8 overflow-y-auto bg-navy p-4 text-surface md:flex"
+      className="fixed inset-y-0 left-0 hidden w-62 flex-col gap-8 overflow-y-auto bg-sidebar p-4 text-on-accent md:flex"
     >
       <p className="px-4 pt-2 text-xl font-semibold">OrgTrack</p>
       <nav aria-label="Main" className="flex flex-col gap-1">
@@ -23,7 +24,7 @@ export function Sidebar({ user }: { user: User }) {
               cx(
                 'flex h-11 shrink-0 items-center gap-3 rounded-full px-4 active:scale-[0.98]',
                 interactive,
-                isActive ? 'bg-blue' : 'hover:bg-surface/10',
+                isActive ? 'bg-blue' : 'hover:bg-on-accent/10',
               )
             }
           >
@@ -35,9 +36,10 @@ export function Sidebar({ user }: { user: User }) {
       <div className="mt-auto flex flex-col gap-2">
         <div className="px-4">
           <p className="truncate text-sm">{user.name || user.email}</p>
-          <p className={cx(monoLabel, 'text-surface/70')}>{user.roles.join(' · ')}</p>
+          <p className={cx(monoLabel, 'text-on-accent/70')}>{user.roles.join(' · ')}</p>
         </div>
-        <SignOutButton className="enabled:hover:bg-surface/10" />
+        <ThemeToggle className="hover:bg-on-accent/10" />
+        <SignOutButton className="enabled:hover:bg-on-accent/10" />
       </div>
     </aside>
   );

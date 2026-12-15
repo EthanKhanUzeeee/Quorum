@@ -9,7 +9,7 @@ export type ButtonProps = ComponentProps<'button'> & {
 };
 
 const variants = {
-  primary: 'bg-blue text-surface enabled:hover:bg-navy',
+  primary: 'bg-blue text-on-accent enabled:hover:bg-blue-strong',
   secondary: 'border border-line bg-surface text-ink enabled:hover:bg-ice',
   ghost: 'text-ink enabled:hover:bg-ice',
 };

@@ -191,3 +191,9 @@
 2026-12-15 10:32 | T026 | hub | done | pnpm check passed (106 tests), reviewer PASS
 2026-12-15 12:45 | T027 | hub | ready | pnpm check passed (106 tests), rows seen in the browser
 2026-12-15 12:48 | T027 | hub | done | reviewer PASS
+2026-12-15 12:58 | T028 | claude-builder | start | effort medium
+2026-12-15 12:55 | T028 | claude-builder | assumption | dark theme overrides the bg-ink/40 dialog/drawer backdrop in index.css with black 60%
+2026-12-15 12:55 | T028 | claude-builder | assumption | if storage refuses the write, the theme pick holds until reload
+2026-12-15 12:55 | T028 | claude-builder | assumption | theme-color meta stays #1E3A8A in both themes
+2026-12-15 12:55 | T028 | claude-builder | ready | pnpm check passed (111 tests); browser check of both themes left to hub
+2026-12-15 13:02 | T028 | hub | done | review 1 FAIL (missing space), fixed, review 2 PASS

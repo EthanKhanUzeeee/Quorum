@@ -29,7 +29,7 @@ function Pages({
           className={cx(
             'h-11 min-w-11 rounded-full px-3 text-sm',
             number === page
-              ? 'bg-blue text-surface enabled:hover:bg-navy'
+              ? 'bg-blue text-on-accent enabled:hover:bg-blue-strong'
               : 'text-ink enabled:hover:bg-ice',
             interactive,
           )}

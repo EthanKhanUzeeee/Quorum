@@ -1,6 +1,6 @@
 # OrgTrack UI spec (read by every builder) — from `Agents/WebAgent/design-profile.md` + owner brief, 2026-12-15
 - Stack: React 19 + Vite + TS + Tailwind v4 (tokens in `frontend/src/index.css` `@theme`), React Router, TanStack Query, lucide-react icons.
-- Mood: transparent, organized, trustworthy. **Light only** (brief overrides the profile's dark rule); profile type, spacing, states and Do/Don't still apply.
+- Mood: transparent, organized, trustworthy. **Light and dark** (owner asked for dark 2026-12-15; follows the device until switched); profile type, spacing, states and Do/Don't still apply.
 - References in `design/` (style only, never copy brands or text): ref-1 ledger, ref-2 project cards, ref-3 compliance columns, ref-4 desktop dashboard grid (recolor light), ref-5 mobile home. Index: `design/references.md`.
 - Fonts: Inter Variable (`font-sans`, all text) + JetBrains Mono (`font-mono`, labels, amounts, dates in lists) via @fontsource.
 - Type scale (px, nothing else): 12 label · 14 body small · 16 body · 20 section · 32 title · 56 hero (72 at `lg`). Bold 700 only at 32+, 600 for 16-20 headings, 400 body. Tracking -0.03em at 32+.
@@ -12,6 +12,7 @@
   - `ice` #DBEAFE selected rows, badges, highlight card, hover on white · `ink` #0F172A text (secondary `ink/70`, muted `ink/50`, never lighter).
   - `add` #15803D and `deduct` #B91C1C: **ledger only** (amount text, whole-row tint `add-tint` #DCFCE7 / `deduct-tint` #FEE2E2, add/deduct pill). Never for status, buttons or errors.
   - Status dots (dot + text, never filled backgrounds): `done` navy, `active` blue, `wait` #B45309 amber (also errors and missing items), `off` ink/50 (cancelled).
+- Dark theme (same tokens, new values): `page` #0B0F17, `surface` #141A26, `line` #273043, `ice` #1E2A44, `ink` #E5E9F2, `navy` #BFDBFE (titles, done dot), `blue` #3B82F6, `blue-strong` #2563EB, `on-accent` #FFFFFF, `sidebar` #101A35, `add` #4ADE80, `add-tint` #17352A, `deduct` #F87171, `deduct-tint` #3A1D23, `wait` #FBBF24. Light values of the new tokens: `blue-strong` = navy, `on-accent` #FFFFFF, `sidebar` = navy.
 - Shape: cards `rounded-2xl` (16px), inputs/buttons `rounded-xl` (12px), chips/tabs/pills full. Cards = `bg-surface border border-line shadow-card` (`--shadow-card: 0 1px 2px rgb(15 23 42 / 0.06)`). No other shadows; drawers may use one `shadow-lg`.
 - Icons: lucide-react, outline, `strokeWidth={1.5}`, 20px (24 in nav). No emoji in UI.
 - Geometric accent: max one per screen (a thin blue rule under the hero, or the segmented bar).
