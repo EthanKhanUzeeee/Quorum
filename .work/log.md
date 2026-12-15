@@ -116,3 +116,14 @@
 2026-12-15 09:20 | T017 | hub | ready | pnpm check passed (74 tests), reviewer PASS; layout not checked
 2026-12-15 09:20 | T018 | claude-builder | start | effort medium
 2026-12-15 09:35 | T016 | hub | ready | pnpm check passed (74 tests), reviewer PASS; layout not checked
+2026-12-15 09:54 | T018 | claude-builder | assumption | current checklist stage is post only for post_event and cleared; cancelled shows post if any post item done
+2026-12-15 09:54 | T018 | claude-builder | assumption | cancelled projects offer no edit actions and read-only notes
+2026-12-15 09:54 | T018 | claude-builder | assumption | officer actions use isOfficerLevel(user)
+2026-12-15 09:54 | T018 | claude-builder | assumption | clearing a date sends null (backend zod)
+2026-12-15 09:54 | T018 | claude-builder | assumption | edit-log head ids are shown as names from /users/options
+2026-12-15 09:54 | T018 | claude-builder | assumption | project ledger list uses entries?projectId with pageSize 100
+2026-12-15 09:54 | T018 | claude-builder | assumption | description has its own card on Overview
+2026-12-15 09:54 | T018 | claude-builder | ready | pnpm check passed (79 tests); layout not checked
+2026-12-15 09:45 | T018 | hub | ready | pnpm check passed (79 tests), reviewer PASS; layout not checked
+2026-12-15 09:45 | T019 | claude-builder | start | effort high
+2026-12-15 09:45 | T023 | claude-builder | start | effort medium

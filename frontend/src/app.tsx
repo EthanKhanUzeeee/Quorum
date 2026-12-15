@@ -9,6 +9,7 @@ import { AuthProvider } from './lib/auth';
 import { LedgerPage } from './pages/ledger-page';
 import { NotFoundPage } from './pages/not-found-page';
 import { PlaceholderPage } from './pages/placeholder-page';
+import { ProjectPage } from './pages/project-page';
 import { ProjectsPage } from './pages/projects-page';
 import { SignInPage } from './pages/sign-in-page';
 
@@ -37,7 +38,7 @@ export function AppRoutes() {
           {/* One route, so opening an entry does not remount the list behind the drawer. */}
           <Route path="ledger/:entryId?" element={<LedgerPage />} />
           <Route path="projects" element={<ProjectsPage />} />
-          <Route path="projects/:projectId/*" element={<PlaceholderPage title="Project" />} />
+          <Route path="projects/:projectId/*" element={<ProjectPage />} />
           <Route path="compliance" element={<PlaceholderPage title="Compliance" />} />
           <Route element={<RequireAdmin />}>
             <Route path="admin/*" element={<PlaceholderPage title="Admin" />} />
