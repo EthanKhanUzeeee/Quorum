@@ -1,0 +1,7 @@
+﻿type,particular,category,quantity,unit_price
+expense,Supplies,project_expense,1,50.00
+,,,,
+returned,Change,returned_cash,1,20
+expense,More supplies,project_expense,1,10
+
+expense,Invalid,project_expense,unknown,12.50

@@ -22,6 +22,19 @@ configuration requires a `SESSION_SECRET` of at least 32 characters.
 
 Use `pnpm build` to compile to `dist/` and `pnpm start` to run the compiled API.
 
+## Budget templates
+
+Download the budget or liquidation workbook from `/api/templates/budget.xlsx`
+or `/api/templates/liquidation.xlsx`. In the `OrgTrack` sheet, replace the three
+examples with your rows and keep the header
+`type, particular, category, quantity, unit_price`. Use the dropdowns to select
+a type and category. Enter quantity as a number and unit price in pesos, such as
+`150.50`. Use `returned` only in a liquidation to record unspent cash returned.
+
+Upload the filled workbook, or a CSV with the same header, as a project document
+and create an extraction draft from it. For PDFs, enter the rows manually. The
+Treasurer reviews the rows and any import warnings before confirming.
+
 ## Settings
 
 Set `STORAGE_DRIVER=local` to save uploads to `UPLOAD_DIR`, which defaults to

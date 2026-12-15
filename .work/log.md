@@ -75,3 +75,7 @@
 2026-12-15 08:24 | T014 | deepseek-frontend | assumption | Empty-state action uses useNavigate('/') via onAction; tests check landing on /
 2026-12-15 08:24 | T014 | deepseek-frontend | assumption | Uppercase is CSS only so accessible names stay "Page not found" / "No access" (app-shell.test.tsx asserts them)
 2026-12-15 08:26 | T014 | hub | ready | pnpm check passed (58 tests), reviewer PASS; not verified: both pages in the browser (need a signed-in user)
+2026-12-15 08:20 | T008 | codex | ready | medium, first run: templates, extractions routes/service, confirm-to-ledger in one transaction, 117 tests; hub ran pnpm check (lint, typecheck, test, build) exit 0; reviewer pending | tokens: 63455
+2026-12-15 08:26 | T008 | codex | ready | retry 1, high: reversal rejected in manual/edited rows (400), skipped with warning in uploads, removed from template dropdown; 119 tests; hub ran pnpm check exit 0; reviewer pending | tokens: 181518
+2026-12-15 08:28 | T008 | hub | done | pnpm check passed, reviewer PASS
+2026-12-15 08:28 | T009 | codex | start | effort medium

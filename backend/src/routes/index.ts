@@ -4,10 +4,12 @@ import { AppError } from "../lib/errors.js";
 import type { Storage } from "../storage/storage.js";
 import { createAuthRouter } from "./auth.js";
 import { createDocumentsRouter } from "./documents.js";
+import { createExtractionsRouter } from "./extractions.js";
 import { createFilesRouter } from "./files.js";
 import { healthRouter } from "./health.js";
 import { createLedgerRouter } from "./ledger.js";
 import { createProjectsRouter } from "./projects.js";
+import { createTemplatesRouter } from "./templates.js";
 import { createTermsRouter } from "./terms.js";
 import { createUsersRouter } from "./users.js";
 
@@ -25,6 +27,8 @@ export function createApiRouter(context: ApiRouterContext) {
   router.use("/users", createUsersRouter(db, session));
   router.use("/terms", createTermsRouter(db, session));
   router.use("/files", createFilesRouter(db, session, context.storage));
+  router.use("/templates", createTemplatesRouter(db, session));
+  router.use(createExtractionsRouter(db, session, context.storage));
   router.use("/projects/:id/documents", createDocumentsRouter(db, session, context.storage));
   router.use("/projects", createProjectsRouter(db, session));
   router.use("/ledger", createLedgerRouter(db, session));
