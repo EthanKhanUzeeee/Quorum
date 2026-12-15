@@ -6,6 +6,7 @@ import { AppShell } from './layout/app-shell';
 import { RequireAdmin, RequireAuth } from './layout/guards';
 import { createQueryClient } from './lib/api';
 import { AuthProvider } from './lib/auth';
+import { AdminPage } from './pages/admin-page';
 import { LedgerPage } from './pages/ledger-page';
 import { NotFoundPage } from './pages/not-found-page';
 import { PlaceholderPage } from './pages/placeholder-page';
@@ -41,7 +42,7 @@ export function AppRoutes() {
           <Route path="projects/:projectId/*" element={<ProjectPage />} />
           <Route path="compliance" element={<PlaceholderPage title="Compliance" />} />
           <Route element={<RequireAdmin />}>
-            <Route path="admin/*" element={<PlaceholderPage title="Admin" />} />
+            <Route path="admin/*" element={<AdminPage />} />
           </Route>
           <Route path="*" element={<NotFoundPage />} />
         </Route>

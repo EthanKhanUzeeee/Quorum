@@ -127,3 +127,21 @@
 2026-12-15 09:45 | T018 | hub | ready | pnpm check passed (79 tests), reviewer PASS; layout not checked
 2026-12-15 09:45 | T019 | claude-builder | start | effort high
 2026-12-15 09:45 | T023 | claude-builder | start | effort medium
+2026-12-15 09:59 | T023 | claude-builder | assumption | GET /api/users is paginated like other lists; not checked against backend
+2026-12-15 09:59 | T023 | claude-builder | assumption | add person requires a role, preselects member and current term
+2026-12-15 09:59 | T023 | claude-builder | assumption | edit sends only changed fields; PATCH user 409 means last admin
+2026-12-15 09:59 | T023 | claude-builder | assumption | editing yourself refetches /auth/me
+2026-12-15 09:59 | T023 | claude-builder | assumption | roster rows stack below xl
+2026-12-15 09:59 | T023 | claude-builder | assumption | local state-dot.tsx for active/current since StatusDot lacks them
+2026-12-15 09:59 | T023 | claude-builder | assumption | formatDate reused from features/ledger/format
+2026-12-15 09:59 | T023 | claude-builder | ready | pnpm check passed (84 tests); layout not checked
+2026-12-15 10:03 | T019 | claude-builder | assumption | cancelled and cleared projects offer no uploads (backend 409)
+2026-12-15 10:03 | T019 | claude-builder | assumption | cancelled and cleared projects offer no Log signature or Undo
+2026-12-15 10:03 | T019 | claude-builder | assumption | post-event signatures can be logged before approval (any order)
+2026-12-15 10:03 | T019 | claude-builder | assumption | latest confirmed budget extraction is the first confirmed one, newest first
+2026-12-15 10:03 | T019 | claude-builder | assumption | audit decision starts on Audited; note optional, also when rejecting
+2026-12-15 10:03 | T019 | claude-builder | assumption | signature photo accepts any allowed file type, PDF included
+2026-12-15 10:03 | T019 | claude-builder | assumption | signed date is not limited to today or earlier
+2026-12-15 10:03 | T019 | claude-builder | ready | pnpm check passed (90 tests); layout not checked
+2026-12-15 09:58 | T019 | hub | checked | pnpm check passed (90 tests), reviewer pending
+2026-12-15 09:59 | T023 | hub | ready | pnpm check passed (90 tests), reviewer PASS; layout not checked
