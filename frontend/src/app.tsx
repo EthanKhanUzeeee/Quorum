@@ -7,6 +7,7 @@ import { RequireAdmin, RequireAuth } from './layout/guards';
 import { createQueryClient } from './lib/api';
 import { AuthProvider } from './lib/auth';
 import { AdminPage } from './pages/admin-page';
+import { CompliancePage } from './pages/compliance-page';
 import { LedgerPage } from './pages/ledger-page';
 import { NotFoundPage } from './pages/not-found-page';
 import { PlaceholderPage } from './pages/placeholder-page';
@@ -40,7 +41,7 @@ export function AppRoutes() {
           <Route path="ledger/:entryId?" element={<LedgerPage />} />
           <Route path="projects" element={<ProjectsPage />} />
           <Route path="projects/:projectId/*" element={<ProjectPage />} />
-          <Route path="compliance" element={<PlaceholderPage title="Compliance" />} />
+          <Route path="compliance" element={<CompliancePage />} />
           <Route element={<RequireAdmin />}>
             <Route path="admin/*" element={<AdminPage />} />
           </Route>

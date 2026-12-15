@@ -148,3 +148,11 @@
 2026-12-15 10:02 | T019 | hub | ready | reviewer PASS; layout not checked
 2026-12-15 10:02 | T020 | claude-builder | start | effort high
 2026-12-15 10:02 | T021 | claude-builder | start | effort medium
+2026-12-15 10:08 | T021 | claude-builder | assumption | Pending audit document is read from the compliance card nextStep wording
+2026-12-15 10:08 | T021 | claude-builder | assumption | Columns grow and the page scrolls; no inner column scrollbars
+2026-12-15 10:08 | T021 | claude-builder | assumption | Audit button is shown to the treasurer role
+2026-12-15 10:08 | T021 | claude-builder | assumption | Compliance term choice is kept in the URL; without it the API picks the current term
+2026-12-15 10:08 | T021 | claude-builder | assumption | Card StatusDot shows the project status
+2026-12-15 10:08 | T021 | claude-builder | ready | pnpm check passed (93 tests); layout not checked
+2026-12-15 10:10 | T021 | hub | ready | pnpm check passed, reviewer PASS; layout not checked
+2026-12-15 10:10 | T022 | claude-builder | start | effort medium
