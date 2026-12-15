@@ -1,20 +1,18 @@
-import { Link } from 'react-router';
-import { cx, interactive } from '../components/styles';
+import { useNavigate } from 'react-router';
+import { EmptyState } from '../components/empty-state';
 
 export function NoAccessPage() {
+  const navigate = useNavigate();
+
   return (
-    <div className="flex flex-col items-center gap-4 py-12 text-center">
-      <h1 className="text-[32px] font-bold tracking-[-0.03em] text-navy">No access</h1>
-      <p className="text-base text-ink/70">Only admins can open this page.</p>
-      <Link
-        to="/"
-        className={cx(
-          'inline-flex h-11 items-center rounded-xl bg-blue px-4 font-semibold text-surface hover:bg-navy active:scale-[0.98]',
-          interactive,
-        )}
-      >
-        Go to dashboard
-      </Link>
-    </div>
+    <>
+      {/* Uppercase is styling only, so screen readers keep the sentence-case name. */}
+      <h1 className="text-[32px] font-bold tracking-[-0.03em] text-navy uppercase">No access</h1>
+      <EmptyState
+        message="Only admins can open this page."
+        actionLabel="Go to dashboard"
+        onAction={() => navigate('/')}
+      />
+    </>
   );
 }

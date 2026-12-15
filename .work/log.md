@@ -70,3 +70,8 @@
 2026-12-15 08:22 | T009 | hub | assumption | added projects-service.ts and an extractions bullet to T009 (gap found in T008 review)
 2026-12-15 08:22 | T013 | hub | ready | pnpm check passed (56 tests), reviewer PASS, sign-in page checked at 375 and 1440; not verified: signed-in layout (no local .env for dev login)
 2026-12-15 08:22 | T014 | deepseek | start | effort low
+2026-12-15 08:24 | T014 | deepseek-frontend | ready | EXIT=0, 114 s, session ses_d88eb5e01ffeLyYcGofLHwA5T1; one internal edit tool Error line ("No changes to apply", no-op reformat) in run output, file state ok; tests not run (no shell); model: deepseek-v4.1-flash-free
+2026-12-15 08:24 | T014 | deepseek-frontend | assumption | EmptyState has no title prop, so the title is an h1 above it (same as placeholder-page.tsx); empty-state.tsx not edited
+2026-12-15 08:24 | T014 | deepseek-frontend | assumption | Empty-state action uses useNavigate('/') via onAction; tests check landing on /
+2026-12-15 08:24 | T014 | deepseek-frontend | assumption | Uppercase is CSS only so accessible names stay "Page not found" / "No access" (app-shell.test.tsx asserts them)
+2026-12-15 08:26 | T014 | hub | ready | pnpm check passed (58 tests), reviewer PASS; not verified: both pages in the browser (need a signed-in user)
