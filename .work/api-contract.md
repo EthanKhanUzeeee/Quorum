@@ -95,7 +95,7 @@ type Extraction = { id: number; projectId: number; documentId: number | null; ki
 - `POST /api/terms` `{ label, startsOn?, endsOn?, isCurrent? }` → `201 Term`. `PATCH /api/terms/:id` same fields. Setting `isCurrent: true` unsets the others in one transaction.
 
 ## Projects
-- `GET /api/projects?termId&status&q&headId&page&pageSize` → list of `ProjectCard`. `q` matches title, venue, description (case-insensitive). Sorted `startsOn desc nulls last, id desc`.
+- `GET /api/projects?termId&status&q&headId&page&pageSize` → list of `ProjectCard`. `status` takes one status or a comma list. `q` matches title, venue, description (case-insensitive). Sorted `startsOn desc nulls last, id desc`.
 - `POST /api/projects` (officer-level) `{ title, termId?, description?, venue?, startsOn?, endsOn?, headId?, coHeadId? }` → `201 ProjectDetail`. `termId` defaults to the current term (none → 400). Status starts `draft`.
 - `GET /api/projects/:id` → `ProjectDetail`:
   `ProjectCard & { description, executionNotes, budgetGapNotes, createdBy: UserRef, createdAt, updatedAt,

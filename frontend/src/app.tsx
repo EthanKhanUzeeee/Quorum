@@ -9,6 +9,7 @@ import { AuthProvider } from './lib/auth';
 import { LedgerPage } from './pages/ledger-page';
 import { NotFoundPage } from './pages/not-found-page';
 import { PlaceholderPage } from './pages/placeholder-page';
+import { ProjectsPage } from './pages/projects-page';
 import { SignInPage } from './pages/sign-in-page';
 
 // The DEV check is replaced at build time, so the gallery is left out of production bundles.
@@ -35,7 +36,7 @@ export function AppRoutes() {
           <Route index element={<PlaceholderPage title="Dashboard" />} />
           {/* One route, so opening an entry does not remount the list behind the drawer. */}
           <Route path="ledger/:entryId?" element={<LedgerPage />} />
-          <Route path="projects" element={<PlaceholderPage title="Projects" />} />
+          <Route path="projects" element={<ProjectsPage />} />
           <Route path="projects/:projectId/*" element={<PlaceholderPage title="Project" />} />
           <Route path="compliance" element={<PlaceholderPage title="Compliance" />} />
           <Route element={<RequireAdmin />}>

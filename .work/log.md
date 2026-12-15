@@ -97,3 +97,21 @@
 2026-12-15 08:57 | T015 | claude-builder | assumption | term filter keeps the API order (newest first)
 2026-12-15 09:02 | T025 | hub | done | pnpm check passed (126 tests), reviewer PASS
 2026-12-15 09:08 | T015 | hub | ready | pnpm check passed (62 tests), reviewer PASS; layout not checked (needs signed-in user)
+2026-12-15 09:08 | T016 | claude-builder | start | effort medium
+2026-12-15 09:08 | T017 | claude-builder | start | effort medium
+2026-12-15 09:03 | T017 | claude-builder | assumption | status filter accepts a comma list (backend behavior, not in contract)
+2026-12-15 09:03 | T017 | claude-builder | assumption | Mine includes co-head projects (backend headId filter)
+2026-12-15 09:03 | T017 | claude-builder | assumption | URL params status, q, termId (absent = current term, all = every term), mine, page; no current term = all terms
+2026-12-15 09:03 | T017 | claude-builder | assumption | optional page size switch left out
+2026-12-15 09:03 | T017 | claude-builder | assumption | empty message varies when filters are applied or All terms is chosen
+2026-12-15 09:03 | T017 | claude-builder | assumption | head and co-head pickers exclude each other's choice
+2026-12-15 09:03 | T017 | claude-builder | ready | pnpm check passed (74 tests); layout not checked
+2026-12-15 09:04 | T016 | claude-builder | ready | pnpm check passed (74 tests); layout not checked; reviewer pending
+2026-12-15 09:04 | T016 | claude-builder | assumption | only the entry receipt can be attached, no per-line receipts
+2026-12-15 09:04 | T016 | claude-builder | assumption | ledger is empty means summary entryCount is 0
+2026-12-15 09:04 | T016 | claude-builder | assumption | project picker lists all current-term projects, 100 per search
+2026-12-15 09:04 | T016 | claude-builder | assumption | lines quantity is sent as a string
+2026-12-15 09:04 | T016 | claude-builder | assumption | amount inputs accept thousands commas
+2026-12-15 09:04 | T016 | claude-builder | assumption | a failed save has no Retry button to avoid double posting
+2026-12-15 09:20 | T017 | hub | ready | pnpm check passed (74 tests), reviewer PASS; layout not checked
+2026-12-15 09:20 | T018 | claude-builder | start | effort medium
