@@ -1,6 +1,6 @@
 # Map: orgtrack
 
-Backend T001-T010 and frontend T011-T014 are built (2026-12-15); feature screens T015-T024 are not. Run backend commands in `backend/`, frontend commands in `frontend/`.
+Backend T001-T010 and frontend T011-T025 are built (2026-12-15); signed-in layouts are not browser-checked. Run backend commands in `backend/`, frontend commands in `frontend/`.
 
 ## Top level
 - `CLAUDE.md` — purpose, stack, database, commands, ports (frontend 5174, API 3001), repo format
@@ -24,7 +24,7 @@ Backend T001-T010 and frontend T011-T014 are built (2026-12-15); feature screens
 - `src/storage/` local + R2 drivers · `src/lib/` errors, session, google-verifier, permissions, money
 - `test/` Vitest + supertest; `test/helpers/` createTestDb, createTestApp
 
-## frontend/ (after T011-T024)
+## frontend/ (after T011-T025)
 - `src/main.tsx`, `src/app.tsx` routes · `src/index.css` tokens
 - `src/lib/` api (CSRF header, ApiError), types (mirror contract), auth, permissions, money, google-identity
 - `src/layout/` navy sidebar ≥768, bottom nav <768

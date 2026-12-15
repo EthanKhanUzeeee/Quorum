@@ -2,7 +2,7 @@
 
 OrgTrack keeps every project proposal, budget, liquidation report and receipt of our XU baseball & softball organization in one place, together with a live budget ledger. Officers upload documents, the Treasurer audits them and confirms the money in and out, and every member can see the balance and exactly where the funds went. Records stay after each year's officers hand over.
 
-> Status: the backend is built. The frontend has sign-in and navigation; the feature screens are not built yet.
+> Status: the backend and the feature screens are built and tested. Signed-in screens are not yet checked in a browser, and nothing is deployed.
 
 ## Step 0: Install the tools (one time only)
 - Node.js 22 or newer: https://nodejs.org
