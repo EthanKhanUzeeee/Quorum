@@ -1,13 +1,16 @@
 # frontend
 
-The OrgTrack website: dashboard, ledger, projects, compliance tracker and admin pages.
+The OrgTrack website: dashboard, ledger, projects, compliance board and admin pages.
 
-> Sign-in, navigation and permissions work (T013). Most screens still say "not built yet".
+> Status: every screen is built. Sign-in, navigation, permissions, ledger, projects, compliance and admin work.
 
 ## Before you start: install these
-- Node.js 22+ and pnpm (see the root README). Start the backend first.
+- Node.js 22 or newer: https://nodejs.org
+- pnpm (see the root README for the one-time install command).
+- Start the backend first (root README, Steps 2 and 3): the site has nothing to show without it.
 
 ## Run it
+In `frontend/`:
 
 ```powershell
 pnpm install
@@ -23,37 +26,60 @@ pnpm dev
 
 Open http://localhost:5174.
 
-Run all checks (lint, typecheck, tests, build):
+The other scripts (each run from `frontend/`):
 
+```powershell
+pnpm build
+```
+Makes the production site in `dist/`.
+
+```powershell
+pnpm preview
+```
+Serves the `dist/` build locally to check it before uploading.
+
+```powershell
+pnpm lint
+```
+```powershell
+pnpm typecheck
+```
+```powershell
+pnpm test
+```
 ```powershell
 pnpm check
 ```
-
-## Sign in on your laptop
-- Keep `VITE_DEV_LOGIN=true` here and set `DEV_LOGIN=true` in the backend.
-- Load the sample data once (`pnpm db:setup` in `backend/`).
-- Click a "Sign in as ..." button. The four fake people are listed in `sql/README.md`.
+Runs lint, typecheck, tests and build in one go.
 
 ## Files
-- `index.html` page shell · `public/` favicon · `vite.config.ts` dev server, `/api` proxy, tests
+- `index.html` page shell · `public/` favicon · `vite.config.ts` dev server port, `/api` proxy, tests
 - `src/main.tsx` starts the app and loads fonts · `src/app.tsx` routes · `src/index.css` colors, fonts, shadow
-- `src/lib/` `api.ts` talks to the backend · `types.ts` data shapes (copy of the API contract) · `auth.tsx` who is signed in · `permissions.ts` who sees which buttons · `google-identity.ts` loads Google sign-in · `money.ts` peso formatting
-- `src/layout/` navy sidebar (wide screens), top bar and bottom nav (phones), pages that need sign-in or admin
-- `src/pages/` one file per screen · `src/components/` shared pieces
-- `src/test/setup.ts` test setup
+- `src/components/` shared pieces (buttons, cards, drawers, fields, money, status dots)
+- `src/features/` the real screens: `admin/`, `audit/`, `compliance/`, `dashboard/`, `ledger/`, `project/`, `projects/`
+- `src/layout/` navy sidebar (wide screens), top bar and bottom nav (phones), sign-in and admin guards
+- `src/lib/` `api.ts` talks to the backend · `types.ts` data shapes · `auth.tsx` who is signed in · `permissions.ts` who sees which buttons · `google-identity.ts` loads Google sign-in · `money.ts` peso formatting
+- `src/pages/` one file per screen, each built from a folder in `src/features/`
+- `src/test/` test setup
 
 ## How it works
-- The site calls the backend at `/api` (Vite forwards it to port 3001 on your laptop).
-- On load it asks the backend who you are. Signed out means you go to `/sign-in`.
-- Hidden buttons are only for tidiness; the backend checks every permission itself.
+- Pages call the backend at `/api`, and Vite forwards that to port 3001 on your laptop while you develop.
+- Signing in sets a cookie, so the site can ask the backend "who am I?" on every load. Signed out means you land on `/sign-in`.
+- Roles decide what you can do: members read, officers and Project Heads edit their projects, the Treasurer audits, admins manage people. Read-only users never see edit buttons at all.
+- The backend checks every permission itself, so hiding a button is only for tidiness.
+- Locally, `VITE_DEV_LOGIN=true` adds "Sign in as ..." buttons for the sample people listed in `sql/README.md`.
 
 ## Settings (.env)
-See `.env.example`. Restart `pnpm dev` after changing `.env`.
+Copy `.env.example` to `.env`, then restart `pnpm dev` after any change.
+
+- `VITE_GOOGLE_CLIENT_ID` — # OAuth client ID from Google Cloud Console (same one as the backend's GOOGLE_CLIENT_ID)
+- `VITE_DEV_LOGIN` — # true shows the sample-user sign-in buttons (only works if the backend has DEV_LOGIN=true) · # Laptop only: leave it unset on the live site.
 
 ## Put it online
-Render static site (deploy-render skill).
+Render static site: build command `pnpm build`, publish directory `dist`, plus a `VITE_GOOGLE_CLIENT_ID` setting (deploy-render skill).
 
 ## Common problems
-- "Could not reach the server": the backend is not running.
-- "Google sign-in is not set up": `VITE_GOOGLE_CLIENT_ID` is empty in `.env`.
-- Sample-user buttons say "Sign-in failed": set `DEV_LOGIN=true` in the backend and run `pnpm db:setup`.
+- "Could not reach the server": the backend is not running. Start it in `backend/` with `pnpm dev` and leave that window open.
+- Asked to sign in again: the sign-in cookie lasts 7 days, and changing `SESSION_SECRET` in the backend settings also signs everyone out.
+- No Google button on the sign-in page: `VITE_GOOGLE_CLIENT_ID` is empty in `.env`. Set it and restart `pnpm dev`.
+- Sample-user buttons say "Sign-in failed": set `DEV_LOGIN=true` in the backend and run `pnpm db:setup` once.
