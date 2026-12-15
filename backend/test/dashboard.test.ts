@@ -25,6 +25,8 @@ test("combines the Manila agenda, project cards, compliance and latest ledger en
       (5, 'pre', 'project_proposal', 1, $1, 3, 'not_required'),
       (5, 'pre', 'student_agreement', 1, $1, 3, 'not_required'),
       (5, 'pre', 'budget_proposal', 1, $1, 3, 'audited')`, [fileId]);
+    await db.query(`INSERT INTO signatures (project_id, package, signatory, signed_on, logged_by) VALUES
+      (5, 'pre', 'president', '2026-12-15', 3)`);
 
     await request(app).get("/api/dashboard").expect(401);
     const treasurer = request.agent(app).set("X-OrgTrack", "1");
@@ -49,12 +51,21 @@ test("combines the Manila agenda, project cards, compliance and latest ledger en
       currentTerm,
       projectsByStatus: { draft: 3, pre_event: 2, approved: 1, post_event: 0, cleared: 0, cancelled: 1 },
       toAuditCount: 1,
-      missingSignatures: 1,
+      missingSignatures: 2,
       recentEntries: entries.items,
       myProjects: [8, 5, 4, 3, 9].map(card),
       upcoming: [4, 5, 6, 7, 8].map(card),
     });
     expect(body.recentEntries).toHaveLength(5);
+
+    await db.query(`INSERT INTO documents (project_id, stage, doc_type, version, file_id, uploaded_by, audit_status) VALUES
+      (4, 'pre', 'project_proposal', 1, $1, 3, 'not_required'),
+      (4, 'pre', 'student_agreement', 1, $1, 3, 'not_required'),
+      (4, 'pre', 'budget_proposal', 2, $1, 3, 'audited')`, [fileId]);
+    await db.query(`INSERT INTO signatures (project_id, package, signatory, signed_on, logged_by) VALUES
+      (4, 'pre', 'president', '2026-12-15', 3)`);
+    const { body: twoAwaitingSignatures } = await member.get("/api/dashboard").expect(200);
+    expect(twoAwaitingSignatures.missingSignatures).toBe(4);
 
     await db.query("UPDATE terms SET is_current = false WHERE is_current");
     const { body: noCurrentTerm } = await member.get("/api/dashboard").expect(200);

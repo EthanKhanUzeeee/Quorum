@@ -86,3 +86,13 @@
 2026-12-15 08:46 | T010 | codex | ready | effort medium; codex reports pnpm check passed (126 tests), dev and start not verified (tsx OS-user lookup error, exceljs named-export error); reviewer pending | tokens: 59219
 2026-12-15 08:48 | T010 | hub | assumption | hub fixed an exceljs import that stopped the server starting (broken since T008) and added a startup step to pnpm check
 2026-12-15 08:52 | T010 | hub | done | pnpm check passed, reviewer PASS
+2026-12-15 08:55 | T015 | claude-builder | start | effort medium
+2026-12-15 09:00 | T025 | codex | start | effort low
+2026-12-15 08:56 | T025 | codex | ready | effort low; codex reports pnpm check passed (126 tests); reviewer pending | tokens: 15330
+2026-12-15 08:57 | T015 | claude-builder | ready | pnpm check passed (62 tests); reviewer pending
+2026-12-15 08:57 | T015 | claude-builder | assumption | ledger list dates show month and day only; year is in the drawer and tooltip
+2026-12-15 08:57 | T015 | claude-builder | assumption | ledger URL filter keys match API names (q, type, category, termId)
+2026-12-15 08:57 | T015 | claude-builder | assumption | line receipts get a link; only the entry receipt is previewed inline
+2026-12-15 08:57 | T015 | claude-builder | assumption | lines footer total is the sum of line amounts
+2026-12-15 08:57 | T015 | claude-builder | assumption | term filter keeps the API order (newest first)
+2026-12-15 09:02 | T025 | hub | done | pnpm check passed (126 tests), reviewer PASS

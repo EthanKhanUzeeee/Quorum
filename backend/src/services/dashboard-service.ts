@@ -31,7 +31,13 @@ export async function getDashboard(db: Db, userId: number) {
 
   const columns = currentTerm ? (await getCompliance(db, currentTerm.id)).columns : [];
   const toAuditCount = columns.find(({ key }) => key === "to_audit")?.projects.length ?? 0;
-  const missingSignatures = columns.find(({ key }) => key === "signatures")?.projects.length ?? 0;
+  const signatureProjects = columns.find(({ key }) => key === "signatures")?.projects ?? [];
+  const missingSignatures = signatureProjects.reduce((total, { status, progress }) => {
+    const signed = status === "draft" || status === "pre_event"
+      ? progress.signaturesPre
+      : progress.signaturesPost;
+    return total + (3 - signed);
+  }, 0);
   const myProjects = projects.filter(({ status, head, coHead }) =>
     status !== "cleared" && status !== "cancelled" && (head?.id === userId || coHead?.id === userId),
   );

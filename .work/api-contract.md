@@ -167,7 +167,7 @@ type Extraction = { id: number; projectId: number; documentId: number | null; ki
 - `ComplianceCard = ProjectCard & { segments: { done: number; waiting: number; total: number }, nextStep: string /* "AUDIT · Budget proposal" */ }`.
 
 ## Dashboard
-- `GET /api/dashboard` → `{ summary: LedgerSummary, currentTerm: Term | null, projectsByStatus: Record<ProjectStatus, number> /* current term */, toAuditCount: number, missingSignatures: number, recentEntries: LedgerEntry[] /* 5 */, myProjects: ProjectCard[] /* head or co-head, not cleared/cancelled */, upcoming: ProjectCard[] /* startsOn >= today, 5 */ }`.
+- `GET /api/dashboard` → `{ summary: LedgerSummary, currentTerm: Term | null, projectsByStatus: Record<ProjectStatus, number> /* current term */, toAuditCount: number, missingSignatures: number /* unsigned slots across the "signatures" column, current term */, recentEntries: LedgerEntry[] /* 5 */, myProjects: ProjectCard[] /* head or co-head, not cleared/cancelled */, upcoming: ProjectCard[] /* startsOn >= today, 5 */ }`.
 
 ## Health
 - `GET /api/health` → `{ ok: true }` (no auth).
