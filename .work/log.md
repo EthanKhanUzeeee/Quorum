@@ -185,3 +185,4 @@
 2026-12-15 10:36 | T020 | hub | ready | pnpm check passed (106 tests), reviewer PASS; layout not checked
 2026-12-15 10:36 | T024 | hub | retry-1 | reviewer: wrong restart sign-out cause in README; hub edits the line
 2026-12-15 10:42 | T024 | hub | done | pnpm check passed (106 tests), reviewer PASS
+2026-12-15 10:45 | T022 | hub | ready | pnpm check passed (106 tests), reviewer PASS; layout not checked

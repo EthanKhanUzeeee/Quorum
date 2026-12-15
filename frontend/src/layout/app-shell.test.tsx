@@ -40,6 +40,8 @@ function mockSession(user: User | null) {
       return new Response(null, { status: 204 });
     }
     if (url === '/api/auth/me' && user) return Response.json({ user });
+    // The dashboard stays loading, so its own 401 does not sign the user out mid-test.
+    if (url === '/api/dashboard') return new Promise<Response>(() => {});
     return unauthenticated();
   });
   vi.stubGlobal('fetch', fetchMock);
