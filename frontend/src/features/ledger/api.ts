@@ -1,6 +1,13 @@
-import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
+import {
+  keepPreviousData,
+  useInfiniteQuery,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from '@tanstack/react-query';
 import { api } from '../../lib/api';
-import type { FileRef, LedgerEntry, LedgerLine, Term, UserRef } from '../../lib/types';
+import type { FileRef, LedgerEntry, LedgerLine, ProjectCard, Term, UserRef } from '../../lib/types';
+import type { NewEntry } from './entry-form';
 import type { LedgerFilterValues } from './filters';
 
 const PAGE_SIZE = 25;
@@ -65,5 +72,49 @@ export function useTerms() {
   return useQuery({
     queryKey: ['terms'],
     queryFn: ({ signal }) => api.get<Term[]>('/terms', { signal }),
+  });
+}
+
+export function useProjectOptions(termId: number | undefined, q: string) {
+  const params = new URLSearchParams({ termId: String(termId), pageSize: '100' });
+  if (q.trim()) params.set('q', q.trim());
+  return useQuery({
+    queryKey: ['ledger', 'project-options', params.toString()],
+    queryFn: ({ signal }) => api.get<Page<ProjectCard>>(`/projects?${params}`, { signal }),
+    enabled: termId !== undefined,
+    placeholderData: keepPreviousData,
+  });
+}
+
+// Refreshed on failure too: a lost answer or a 409 means the ledger may already have changed.
+function useRefreshLedger() {
+  const queryClient = useQueryClient();
+  return () => void queryClient.invalidateQueries({ queryKey: ['ledger'] });
+}
+
+export function useAddEntry() {
+  const refresh = useRefreshLedger();
+  return useMutation({
+    mutationFn: (entry: NewEntry) => api.post<LedgerEntry>('/ledger/entries', entry),
+    onSettled: refresh,
+  });
+}
+
+export function useReverseEntry(id: number) {
+  const refresh = useRefreshLedger();
+  return useMutation({
+    mutationFn: (reason: string) =>
+      api.post<LedgerEntry>(`/ledger/entries/${id}/reverse`, { reason }),
+    onSettled: refresh,
+  });
+}
+
+export function useUploadFile() {
+  return useMutation({
+    mutationFn: (file: File) => {
+      const form = new FormData();
+      form.append('file', file);
+      return api.upload<FileRef>('/files', form);
+    },
   });
 }

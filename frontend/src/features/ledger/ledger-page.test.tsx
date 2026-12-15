@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
 import { afterEach, expect, test, vi } from 'vitest';
 import { createQueryClient } from '../../lib/api';
+import { AuthProvider } from '../../lib/auth';
 import type { LedgerEntry } from '../../lib/types';
 import { LedgerPage } from '../../pages/ledger-page';
 import type { LedgerEntryDetail } from './api';
@@ -76,6 +77,7 @@ function mockApi(items: LedgerEntry[]) {
       });
     }
     if (url === '/api/terms') return Response.json([]);
+    if (url === '/api/auth/me') return Response.json({ user: { ...treasurer, roles: ['member'] } });
     if (url === '/api/ledger/entries/7') return Response.json(detail);
     return Response.json({ items, page: 1, pageSize: 25, total: items.length });
   });
@@ -91,12 +93,14 @@ function CurrentUrl() {
 function renderAt(path: string) {
   render(
     <QueryClientProvider client={createQueryClient()}>
-      <MemoryRouter initialEntries={[path]}>
-        <Routes>
-          <Route path="ledger/:entryId?" element={<LedgerPage />} />
-        </Routes>
-        <CurrentUrl />
-      </MemoryRouter>
+      <AuthProvider>
+        <MemoryRouter initialEntries={[path]}>
+          <Routes>
+            <Route path="ledger/:entryId?" element={<LedgerPage />} />
+          </Routes>
+          <CurrentUrl />
+        </MemoryRouter>
+      </AuthProvider>
     </QueryClientProvider>,
   );
 }

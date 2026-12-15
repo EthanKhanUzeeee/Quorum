@@ -8,10 +8,13 @@ import { Label } from '../../components/label';
 import { Skeleton } from '../../components/skeleton';
 import { cx } from '../../components/styles';
 import { ApiError } from '../../lib/api';
+import { useAuth } from '../../lib/auth';
 import { formatPeso } from '../../lib/money';
+import { isTreasurer } from '../../lib/permissions';
 import type { FileRef, LedgerLine } from '../../lib/types';
 import { useLedgerEntry, type LedgerEntryDetail } from './api';
 import { categoryLabels, formatDate, formatDateTime } from './format';
+import { ReverseEntry } from './reverse-entry';
 
 const link =
   'rounded-xl text-blue underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue';
@@ -109,6 +112,13 @@ function Receipt({ file }: { file: FileRef }) {
 
 function EntryDetail({ entry }: { entry: LedgerEntryDetail }) {
   const { search, state } = useLocation();
+  const { user } = useAuth();
+  const canReverse =
+    user !== null &&
+    isTreasurer(user) &&
+    entry.category !== 'reversal' &&
+    entry.reversesEntryId === null &&
+    entry.reversedByEntryId === null;
   // Replacing keeps one history step for the drawer, so Close still returns to the list.
   const related = (id: number, text: string) => (
     <Link to={{ pathname: `/ledger/${id}`, search }} state={state} replace className={tapLink}>
@@ -172,6 +182,8 @@ function EntryDetail({ entry }: { entry: LedgerEntryDetail }) {
           {entry.reversedByEntryId !== null && related(entry.reversedByEntryId, 'Reversed by')}
         </div>
       )}
+
+      {canReverse && <ReverseEntry entryId={entry.id} />}
     </div>
   );
 }
@@ -190,7 +202,7 @@ export function EntryDrawer({ entryId }: { entryId: string | undefined }) {
   }
 
   let body: ReactNode;
-  if (data) body = <EntryDetail entry={data} />;
+  if (data) body = <EntryDetail key={data.id} entry={data} />;
   else if (missing) body = <InlineError what="Entry not found" />;
   else if (error) {
     body = <InlineError what="Entry failed to load" onRetry={() => void refetch()} />;

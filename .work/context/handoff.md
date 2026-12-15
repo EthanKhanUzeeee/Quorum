@@ -9,7 +9,8 @@
   shell + sign-in, status pages. All under `frontend/`.
 
 ## Next
-- T015-T024 (feature screens).
+- Committed: T015, T016, T017, T025 (layouts not browser-checked).
+- T018 building, then T019-T024.
 
 ## Ready for visual QA (route + viewport, 375 and 1440 px)
 - Checked: `/sign-in`, `/_ui` (dev only).
@@ -28,5 +29,4 @@
 - Codex wrapper: its retry command lacks the sandbox setting (see `lessons.md`).
 - Leftovers to delete once the owner agrees: `../orgtrack-t006`, `-t007`, `-t008`
   (merged build copies) and `.pnpm-store/`.
-- api-contract does not define `missingSignatures`: the dashboard counts projects, not single
-  signatures. Confirm before building the T022 tile.
+- `missingSignatures` counts single signatures (owner decision, built in T025).
