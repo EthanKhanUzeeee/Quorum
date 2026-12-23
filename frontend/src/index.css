@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import '@fontsource/cormorant-sc/500.css';
 
 @theme {
   --color-page: #ffffff;
@@ -27,6 +28,7 @@
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
   --font-display: 'Space Grotesk Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-wordmark: 'Cormorant SC', 'Times New Roman', serif;
 
   --shadow-card: 0 1px 2px rgb(10 10 10 / 0.06);
 }

@@ -6,7 +6,7 @@ export function MoneyHero({ centavos, className }: { centavos: number; className
   return (
     <p
       className={cx(
-        'font-display text-[56px] leading-none font-bold tracking-[-0.03em] tabular-nums lg:text-[72px]',
+        'font-display text-purple text-[56px] leading-none font-bold tracking-[-0.03em] tabular-nums lg:text-[72px]',
         className,
       )}
     >

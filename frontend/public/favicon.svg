@@ -1,4 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="8" fill="#1E3A8A" />
-  <circle cx="16" cy="16" r="8" fill="none" stroke="#FFFFFF" stroke-width="3" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-80 -80 170 170">
+  <path d="M-24.46 -73.43A77.4 77.4 0 0 1 24.46 -73.43L16.86 -55.08A57.6 57.6 0 0 0 -16.86 -55.08Z" fill="#FF5300" stroke="#FF5300" stroke-width="3" stroke-linejoin="round" />
+  <path d="M34.63 -69.22A77.4 77.4 0 0 1 69.22 -34.63L50.87 -27.02A57.6 57.6 0 0 0 27.02 -50.87Z" fill="#7C4DFF" stroke="#7C4DFF" stroke-width="3" stroke-linejoin="round" />
+  <path d="M73.43 -24.46A77.4 77.4 0 0 1 73.43 24.46L55.08 16.86A57.6 57.6 0 0 0 55.08 -16.86Z" fill="#7C4DFF" stroke="#7C4DFF" stroke-width="3" stroke-linejoin="round" />
+  <path d="M24.46 73.43A77.4 77.4 0 0 1 -24.46 73.43L-16.86 55.08A57.6 57.6 0 0 0 16.86 55.08Z" fill="#FF5300" stroke="#FF5300" stroke-width="3" stroke-linejoin="round" />
+  <path d="M-34.63 69.22A77.4 77.4 0 0 1 -69.22 34.63L-50.87 27.02A57.6 57.6 0 0 0 -27.02 50.87Z" fill="#FF5300" stroke="#FF5300" stroke-width="3" stroke-linejoin="round" />
+  <path d="M-73.43 24.46A77.4 77.4 0 0 1 -73.43 -24.46L-55.08 -16.86A57.6 57.6 0 0 0 -55.08 16.86Z" fill="#FF5300" stroke="#FF5300" stroke-width="3" stroke-linejoin="round" />
+  <path d="M-69.22 -34.63A77.4 77.4 0 0 1 -34.63 -69.22L-27.02 -50.87A57.6 57.6 0 0 0 -50.87 -27.02Z" fill="#FF5300" stroke="#FF5300" stroke-width="3" stroke-linejoin="round" />
+  <path d="M-26.67 -35.87A44.7 44.7 0 0 1 18.28 -40.79L10.36 -27.73A29.6 29.6 0 0 0 -16.12 -24.83Z" fill="#FF5300" stroke="#FF5300" stroke-width="3" stroke-linejoin="round" />
+  <path d="M27.68 -35.1A44.7 44.7 0 0 1 42.69 13.24L28.77 6.96A29.6 29.6 0 0 0 19.77 -22.03Z" fill="#7C4DFF" stroke="#7C4DFF" stroke-width="3" stroke-linejoin="round" />
+  <path d="M12.72 42.85A44.7 44.7 0 0 1 -35.43 27.25L-22.27 19.5A29.6 29.6 0 0 0 6.6 28.85Z" fill="#FF5300" stroke="#FF5300" stroke-width="3" stroke-linejoin="round" />
+  <path d="M-41.01 17.78A44.7 44.7 0 0 1 -34.62 -28.27L-24.07 -17.23A29.6 29.6 0 0 0 -27.85 10.02Z" fill="#FF5300" stroke="#FF5300" stroke-width="3" stroke-linejoin="round" />
+  <path d="M25.17 17.25L84 68.59L68.59 84L17.25 25.17Z" fill="#F4F0E8" stroke="#F4F0E8" stroke-width="3" stroke-linejoin="round" />
 </svg>

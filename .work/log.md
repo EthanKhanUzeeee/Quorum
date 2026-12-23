@@ -201,3 +201,7 @@
 2026-12-24 00:33 | T029 | claude-builder | assumption | sidebar text uses ink; light sidebar #F5F5F5
 2026-12-24 00:33 | T029 | claude-builder | assumption | light ink-2/ink-3/line-strong/glass values chosen by builder
 2026-12-24 00:33 | T029 | claude-builder | assumption | removed all motion too (owner request, ui-spec)
+- 2026-12-24 00:57 claude-builder T031 ready: logo, wordmark, purple balance; pnpm check passes
+- 2026-12-24 01:02 claude-builder T031 ready (retry of owner corrections): logo matched to reference by pixel measurement, orange #FF5300
+- 2026-12-24 01:02 claude-builder T031 assumption: reference image overrides ticket seat counts (7 outer, 4 inner, no third ring)
+- 2026-12-24 01:11 claude-builder T031 ready (retry1): logo diffed against reference by render, 1.5% pixel mismatch; purple now #7C4DFF

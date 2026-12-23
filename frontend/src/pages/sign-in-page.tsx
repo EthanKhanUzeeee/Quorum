@@ -4,6 +4,7 @@ import { Navigate, useLocation, type Location } from 'react-router';
 import { Button } from '../components/button';
 import { Card } from '../components/card';
 import { InlineError } from '../components/inline-error';
+import { QuorumLogo } from '../components/quorum-logo';
 import { cx, monoLabel } from '../components/styles';
 import { Splash } from '../layout/splash';
 import { api, ApiError } from '../lib/api';
@@ -128,10 +129,14 @@ export function SignInPage() {
   return (
     <main className="flex min-h-dvh items-center justify-center p-4">
       <Card className="flex w-full max-w-sm flex-col items-center gap-4 text-center">
-        <h1 className="font-display text-[32px] font-bold tracking-[-0.03em] text-navy">
-          Quorum
-        </h1>
-        <div aria-hidden className="h-1 w-12 rounded-full bg-blue" />
+        <QuorumLogo variant="mark" size={96} />
+        <h1 className="sr-only">Quorum</h1>
+        <p className="font-display text-[32px] font-bold tracking-[-0.03em] text-navy">
+          Every decision, on record.
+        </p>
+        <p className="text-sm text-ink-2">
+          Budgets, documents and sign-offs, readable by every member.
+        </p>
         <p className="text-base text-ink-2">Sign in with your XU Google account</p>
         {clientId ? (
           <GoogleButton
