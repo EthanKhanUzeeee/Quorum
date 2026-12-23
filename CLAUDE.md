@@ -1,6 +1,6 @@
-# OrgTrack
+# Quorum
 
-Records vault and live budget ledger for an XU baseball & softball organization: project documents, Treasurer audits, OSA sign-offs and every peso in or out, readable by all members. Plan: `.work/plan.md`. API and data shapes: `.work/api-contract.md` (+ `sql/schema.sql`).
+Records vault and live budget ledger for a student organization: project documents, Treasurer audits, OSA sign-offs and every peso in or out, readable by all members. Plan: `.work/plan.md`. API and data shapes: `.work/api-contract.md` (+ `sql/schema.sql`).
 
 ## Stack
 - Frontend: React + Vite + TypeScript + Tailwind v4, React Router, TanStack Query, lucide-react, pnpm, Vitest, oxlint, Prettier.
@@ -20,10 +20,10 @@ Records vault and live budget ledger for an XU baseball & softball organization:
 
 ## Design
 - No Figma. References: `.work/context/design/` (ref-1..5 + `references.md`, from `brief.pdf`).
-- Rules: `.work/context/ui-spec.md` (light white/blue; green/red only for ledger amounts).
+- Rules: `.work/context/ui-spec.md` (black and orange, dark by default; green/red only for ledger amounts; no animation).
 
 ## Repo format
-- Branch `main` only. Remote `origin` = https://github.com/EthanKhanUzeeee/OrgTrack.git (push only with the owner's OK).
+- Branch `main` only. Remote `origin` = https://github.com/EthanKhanUzeeee/Quorum.git (push only with the owner's OK).
 - Commits are plain imperative sentences with no prefix ("Add ledger page").
 - Every folder has its own README with the sections in the WebAgent `repo-format.md`.
 - Update the matching README and `.env.example` in the same change as the code.

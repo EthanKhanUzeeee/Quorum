@@ -1,8 +1,8 @@
-# OrgTrack
+# Quorum
 
-OrgTrack keeps every project proposal, budget, liquidation report and receipt of our XU baseball & softball organization in one place, together with a live budget ledger. Officers upload documents, the Treasurer audits them and confirms the money in and out, and every member can see the balance and exactly where the funds went. Records stay after each year's officers hand over.
+Quorum keeps every project proposal, budget, liquidation report and receipt of a student organization in one place, together with a live budget ledger. Officers upload documents, the Treasurer audits them and confirms the money in and out, and every member can see the balance and exactly where the funds went. Records stay after each year's officers hand over.
 
-> Status: the backend and the feature screens are built and tested. Signed-in screens are not yet checked in a browser, and nothing is deployed.
+> Status: the backend and the screens are built and tested, and the screens have been checked in a browser at phone, tablet and desktop widths with local sample data. Google sign-in, Cloudflare R2 and a real PostgreSQL database are not tried yet, and nothing is deployed.
 
 ## Step 0: Install the tools (one time only)
 - Node.js 22 or newer: https://nodejs.org
@@ -31,11 +31,11 @@ git --version
 ## Step 1: Download this project
 
 ```powershell
-git clone https://github.com/EthanKhanUzeeee/OrgTrack.git
+git clone https://github.com/EthanKhanUzeeee/Quorum.git
 ```
 
 ```powershell
-cd OrgTrack
+cd Quorum
 ```
 
 ## Step 2: Set up the database
@@ -111,4 +111,4 @@ Go to http://localhost:5174. Locally you can sign in with a sample user (see `sq
 Later, with the deploy-render skill: a Render static site (frontend), a Render web service (backend), Render Postgres, Cloudflare R2 for files and a Google OAuth client ID.
 
 ## Using Claude Code?
-Open a session in `Agents/WebAgent` and say "projects/orgtrack: ...". The plan is in `.work/plan.md`, tickets in `.work/tasks/`.
+The plan is in `.work/plan.md`, tickets in `.work/tasks/`.

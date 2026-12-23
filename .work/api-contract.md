@@ -1,6 +1,6 @@
 v0 — 2026-12-15 — first contract, written with the owner's interview answers (plan.md). Tables: `sql/schema.sql`.
 
-# OrgTrack API contract
+# Quorum API contract
 
 ## Conventions
 - Base path `/api`. JSON in and out, camelCase keys. Dates `YYYY-MM-DD`, times ISO 8601 UTC.

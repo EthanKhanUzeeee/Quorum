@@ -1,4 +1,4 @@
--- OrgTrack database schema (PostgreSQL 16; also runs on PGlite for local dev and tests).
+-- Quorum database schema (PostgreSQL 16; also runs on PGlite for local dev and tests).
 -- Source of truth for data shapes together with .work/api-contract.md. Only the hub changes it.
 -- Money is integer centavos (bigint). Ledger rows are never updated or deleted.
 
@@ -90,7 +90,7 @@ create table if not exists signatures (
   unique (project_id, package, signatory)
 );
 
--- Figures read from an OrgTrack template (or typed in) waiting for the Treasurer.
+-- Figures read from a Quorum template (or typed in) waiting for the Treasurer.
 create table if not exists extractions (
   id            serial primary key,
   project_id    integer not null references projects(id),

@@ -1,4 +1,4 @@
-# OrgTrack backend
+# Quorum backend
 
 ## Run it
 
@@ -51,7 +51,7 @@ Set these values in the backend environment and restart the backend.
 - `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` come from the R2 credentials.
 - `R2_BUCKET` is the bucket name. It defaults to `orgtrack-files`.
 
-Clients download files through the OrgTrack API using their session cookie.
+Clients download files through the Quorum API using their session cookie.
 
 ## Set up Google sign-in
 

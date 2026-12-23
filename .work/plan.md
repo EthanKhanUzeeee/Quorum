@@ -1,7 +1,7 @@
-# OrgTrack plan (v1) — 2026-12-15
+# Quorum plan (v1) — 2026-12-15
 
 ## What and who
-Records vault + live budget ledger for one XU baseball & softball organization (25-50 members, 5-8 officers).
+Records vault + live budget ledger for one student organization (25-50 members, 5-8 officers).
 Project documents, Treasurer audits, OSA sign-offs and every peso added or spent live in one place that survives
 leadership turnover. All members read everything (except Student Agreement Form files); officers and project heads write.
 Brief: `.work/context/design/brief.pdf`. Mood: transparent, organized, trustworthy. Desktop first, responsive to phones.
@@ -12,7 +12,7 @@ Brief: `.work/context/design/brief.pdf`. Mood: transparent, organized, trustwort
 3. Files: Cloudflare R2 online (private bucket, streamed by the backend); local `backend/uploads/` in dev. PDF, XLSX, CSV, JPG, PNG; max 10 MB.
 4. Access: Google sign-in, XU domains only (@my.xu.edu.ph, @xu.edu.ph), and only emails on the roster. First admin from `ADMIN_EMAILS`.
 5. Roles: admin, treasurer, officer, member (several per person). Project Head / Co-Head per project, may be members; they edit their own project.
-6. Extraction v1: OrgTrack Excel/CSV template is read automatically; PDFs are stored and their figures typed into the same review form. Treasurer always confirms. PDF parsing is v2.
+6. Extraction v1: Quorum Excel/CSV template is read automatically; PDFs are stored and their figures typed into the same review form. Treasurer always confirms. PDF parsing is v2.
 7. Reserves: auditing a Budget Proposal reserves its amount (Balance / Reserved / Available). Confirming the liquidation posts the real entries and releases the reserve.
 8. Ledger is append-only; fixes are reversing entries. Entries may have no project (dues, opening balance).
 9. Audited or fully signed documents lock; corrections are new versions, history stays. Narrative notes stay editable; each save writes an Edit Log.
@@ -22,7 +22,7 @@ Brief: `.work/context/design/brief.pdf`. Mood: transparent, organized, trustwort
 13. Dues v1 = lump-sum "dues" additions; per-member dues is v2.
 14. Status flow: draft → pre_event → approved → post_event → cleared (+ cancelled). Exact rules in `api-contract.md`.
 15. Signatures: President, Moderator, OSA-SACDEV Coordinator; each a check with date, logger, optional photo; any order; on the pre package and on the Liquidation Report.
-16. GitHub: origin = https://github.com/EthanKhanUzeeee/OrgTrack.git; no push until the owner says so. License MIT. Not online yet.
+16. GitHub: origin = https://github.com/EthanKhanUzeeee/Quorum.git; no push until the owner says so. License MIT. Not online yet.
 
 ## Screens (v1)
 - Sign in (Google button; "not on roster" and "wrong domain" states).

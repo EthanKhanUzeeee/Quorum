@@ -29,7 +29,7 @@
   an audited `test-budget.csv` with a ₱301.00 reserve on Fall Tryouts.
 - "Missing signatures" counts only projects whose documents are done and audited, so a project
   still missing documents adds 0.
-- Sample data: "Intramurals Softball Clinic" is cleared but has no documents (checklist 0/8).
+- Sample data: "Intramurals Skills Clinic" is cleared but has no documents (checklist 0/8).
 - Dashboard at 768 px is mostly one column (T022 asked for two).
 - One frontend test failed once (105/106) on a full `pnpm check`; later runs passed 106/106.
   The failing test's name was not captured.
