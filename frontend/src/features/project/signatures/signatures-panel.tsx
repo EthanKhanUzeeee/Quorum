@@ -50,7 +50,7 @@ function SignatureRow({
           </span>
           <div className="min-w-0">
             <p className={cx('text-base', !signature && 'font-semibold')}>{name}</p>
-            <p className="text-sm break-words text-ink/70">
+            <p className="text-sm break-words text-ink-2">
               {signature ? (
                 <>
                   <span className="font-mono tabular-nums">{formatDate(signature.signedOn)}</span>
@@ -99,7 +99,7 @@ export function SignaturesPanel({
   const titleId = useId();
   return (
     <Card role="group" aria-labelledby={titleId} className="flex flex-col gap-3">
-      <h3 id={titleId} className={cx(monoLabel, 'text-ink/60')}>
+      <h3 id={titleId} className={cx(monoLabel, 'text-ink-3')}>
         {title}
       </h3>
       <ul className="flex flex-col">

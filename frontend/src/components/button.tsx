@@ -1,4 +1,3 @@
-import { LoaderCircle } from 'lucide-react';
 import type { ComponentProps } from 'react';
 import { cx, interactive, tapArea } from './styles';
 
@@ -43,15 +42,7 @@ export function Button({
       )}
       {...props}
     >
-      {busy && (
-        <LoaderCircle
-          aria-hidden
-          size={16}
-          strokeWidth={1.5}
-          className="animate-spin motion-reduce:animate-none"
-        />
-      )}
-      {children}
+      {busy ? 'Working…' : children}
     </button>
   );
 }

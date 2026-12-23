@@ -1,6 +1,6 @@
 # frontend
 
-The OrgTrack website: dashboard, ledger, projects, compliance board and admin pages.
+The OpenQuorum website: dashboard, ledger, projects, compliance board and admin pages.
 
 > Status: every screen is built. Sign-in, navigation, permissions, ledger, projects, compliance and admin work.
 
@@ -67,7 +67,7 @@ Runs lint, typecheck, tests and build in one go.
 - Signing in sets a cookie, so the site can ask the backend "who am I?" on every load. Signed out means you land on `/sign-in`.
 - Roles decide what you can do: members read, officers and Project Heads edit their projects, the Treasurer audits, admins manage people. Read-only users never see edit buttons at all.
 - The backend checks every permission itself, so hiding a button is only for tidiness.
-- The site has a light and a dark theme: it follows your device until you press "Dark mode" or "Light mode" (sidebar, or "More" on a phone), and this browser remembers the pick.
+- The site has a light and a dark theme: dark is the default until you press "Dark mode" or "Light mode" (sidebar, or "More" on a phone), and this browser remembers the pick.
 - Locally, `VITE_DEV_LOGIN=true` adds "Sign in as ..." buttons for the sample people listed in `sql/README.md`.
 
 ## Settings (.env)

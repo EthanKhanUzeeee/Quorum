@@ -32,7 +32,7 @@ function Fact({ label, children }: { label: string; children: ReactNode }) {
 }
 
 function Lines({ lines }: { lines: LedgerLine[] }) {
-  if (lines.length === 0) return <p className="text-sm text-ink/70">No itemized lines.</p>;
+  if (lines.length === 0) return <p className="text-sm text-ink-2">No itemized lines.</p>;
   const total = lines.reduce((sum, line) => sum + line.amountCentavos, 0);
   const number = 'py-2 pl-2 text-right font-mono whitespace-nowrap';
   const head = 'py-2 pl-2 text-right font-normal';
@@ -140,7 +140,7 @@ function EntryDetail({ entry }: { entry: LedgerEntryDetail }) {
         <Amount
           entryType={entry.entryType}
           centavos={entry.amountCentavos}
-          className="text-[32px] font-bold tracking-[-0.03em]"
+          className="font-display text-[32px] font-bold tracking-[-0.03em]"
         />
       </div>
 
@@ -171,7 +171,7 @@ function EntryDetail({ entry }: { entry: LedgerEntryDetail }) {
       <Lines lines={entry.lines} />
       {entry.receipt && <Receipt file={entry.receipt} />}
 
-      <p className="text-sm text-ink/70">
+      <p className="text-sm text-ink-2">
         Confirmed by {entry.confirmedBy.name} ·{' '}
         <time dateTime={entry.confirmedAt}>{formatDateTime(entry.confirmedAt)}</time>
       </p>

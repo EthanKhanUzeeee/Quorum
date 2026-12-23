@@ -14,7 +14,7 @@ export function Tile({
 }) {
   return (
     <Card role="region" aria-label={title} className={cx('flex min-w-0 flex-col gap-4', className)}>
-      <h2 className={cx(monoLabel, 'text-ink/60')}>{title}</h2>
+      <h2 className={cx(monoLabel, 'text-ink-3')}>{title}</h2>
       {children}
     </Card>
   );

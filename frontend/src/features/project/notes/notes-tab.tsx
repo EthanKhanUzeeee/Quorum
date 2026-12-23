@@ -53,7 +53,7 @@ export function NotesTab({ project }: { project: ProjectDetail }) {
         ) : (
           fields.map(({ key, label }) => (
             <section key={key} className="flex flex-col gap-1">
-              <h2 className={cx(monoLabel, 'text-ink/60')}>{label}</h2>
+              <h2 className={cx(monoLabel, 'text-ink-3')}>{label}</h2>
               <p className="text-base break-words whitespace-pre-wrap">
                 {project[key] || 'No notes yet.'}
               </p>

@@ -7,49 +7,41 @@ afterEach(() => {
   stop?.();
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
+  localStorage.clear();
 });
 
 /** A device whose dark setting the test can change. */
 function mockDevice(dark: boolean) {
-  const changes = new EventTarget();
   const device = { dark };
   vi.stubGlobal('matchMedia', () => ({
     get matches() {
       return device.dark;
     },
-    addEventListener: changes.addEventListener.bind(changes),
-    removeEventListener: changes.removeEventListener.bind(changes),
+    addEventListener: () => {},
+    removeEventListener: () => {},
   }));
-  return (next: boolean) => {
-    device.dark = next;
-    changes.dispatchEvent(new Event('change'));
-  };
 }
 
 const theme = () => document.documentElement.dataset.theme;
 
-test('follows the device by default, including live changes', () => {
-  const setDeviceDark = mockDevice(true);
+test('is dark by default, whatever the device says', () => {
+  mockDevice(false);
   stop = watchTheme();
   expect(theme()).toBe('dark');
-  setDeviceDark(false);
-  expect(theme()).toBe('light');
 });
 
-test('a saved choice wins over the device', () => {
+test('a saved choice wins', () => {
   localStorage.setItem('orgtrack-theme', 'light');
-  const setDeviceDark = mockDevice(true);
+  mockDevice(true);
   stop = watchTheme();
-  expect(theme()).toBe('light');
-  setDeviceDark(true);
   expect(theme()).toBe('light');
 });
 
 test('picking a theme applies and stores it', () => {
   mockDevice(false);
-  setTheme('dark');
-  expect(theme()).toBe('dark');
-  expect(localStorage.getItem('orgtrack-theme')).toBe('dark');
+  setTheme('light');
+  expect(theme()).toBe('light');
+  expect(localStorage.getItem('orgtrack-theme')).toBe('light');
 });
 
 test('storage that throws keeps the pick until reload without breaking', () => {
@@ -57,10 +49,8 @@ test('storage that throws keeps the pick until reload without breaking', () => {
     throw new Error('blocked');
   };
   vi.stubGlobal('localStorage', { getItem: blocked, setItem: blocked });
-  const setDeviceDark = mockDevice(false);
   stop = watchTheme();
-  expect(theme()).toBe('light');
-  setTheme('dark');
-  setDeviceDark(false);
   expect(theme()).toBe('dark');
+  setTheme('light');
+  expect(theme()).toBe('light');
 });

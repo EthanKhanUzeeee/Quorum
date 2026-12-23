@@ -17,7 +17,9 @@ export function LedgerPage() {
   const canAdd = user !== null && isTreasurer(user);
   // On phones the top bar already shows the title.
   const title = (
-    <h1 className="text-[32px] font-bold tracking-[-0.03em] text-navy max-md:sr-only">Ledger</h1>
+    <h1 className="font-display text-[32px] font-bold tracking-[-0.03em] text-navy max-md:sr-only">
+      Ledger
+    </h1>
   );
   return (
     <div className="flex flex-col gap-8">

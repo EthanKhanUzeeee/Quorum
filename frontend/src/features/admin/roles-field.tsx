@@ -14,7 +14,7 @@ export function RolesField({ value, onChange, error }: RolesFieldProps) {
   const errorId = useId();
   return (
     <fieldset aria-describedby={error ? errorId : undefined}>
-      <legend className={cx(monoLabel, 'text-ink/60')}>Roles</legend>
+      <legend className={cx(monoLabel, 'text-ink-3')}>Roles</legend>
       <div className="grid grid-cols-2 gap-x-4">
         {allRoles.map((role) => (
           <Checkbox

@@ -63,7 +63,7 @@ export function FileDrop({ onFile, label = 'Upload file', disabled, className }:
       >
         <Upload aria-hidden size={20} strokeWidth={1.5} />
         <span className="text-base font-semibold">{label}</span>
-        <span className="text-sm text-ink/70">
+        <span className="text-sm text-ink-2">
           Click or drop · PDF, XLSX, CSV, JPG, PNG · 10 MB max
         </span>
       </button>

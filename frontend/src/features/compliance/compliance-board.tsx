@@ -37,13 +37,13 @@ function Column({
   return (
     <section aria-label={column.label} className={columnWidth}>
       {/* Room for two lines, so the bars stay level when one label wraps. */}
-      <h2 className={cx(monoLabel, 'flex min-h-8 items-end justify-between gap-2 text-ink/60')}>
+      <h2 className={cx(monoLabel, 'flex min-h-8 items-end justify-between gap-2 text-ink-3')}>
         <span>{column.label}</span>
         <span className="tabular-nums">{column.projects.length}</span>
       </h2>
       <SegmentedBar done={sum.done} waiting={sum.waiting} total={sum.total} />
       {column.projects.length === 0 ? (
-        <p className="text-sm text-ink/50">Nothing here</p>
+        <p className="text-sm text-ink-3">Nothing here</p>
       ) : (
         <ul className="flex flex-col gap-3">
           {column.projects.map((card) => {

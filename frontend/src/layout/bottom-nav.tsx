@@ -10,7 +10,7 @@ import { SignOutButton } from './sign-out-button';
 import { ThemeToggle } from './theme-toggle';
 
 const tab = 'flex flex-1 flex-col items-center justify-center gap-1 text-xs';
-const idle = 'text-ink/70 hover:bg-ice';
+const idle = 'text-ink-2 hover:bg-ice';
 
 export function BottomNav({ user }: { user: User }) {
   const { pathname } = useLocation();
@@ -35,9 +35,7 @@ export function BottomNav({ user }: { user: User }) {
               key={to}
               to={to}
               end={to === '/'}
-              className={({ isActive }) =>
-                cx(tab, 'active:scale-[0.98]', interactive, isActive ? 'text-blue' : idle)
-              }
+              className={({ isActive }) => cx(tab, interactive, isActive ? 'text-blue' : idle)}
             >
               <Icon aria-hidden size={24} strokeWidth={1.5} />
               {shortLabel}
@@ -63,7 +61,7 @@ export function BottomNav({ user }: { user: User }) {
               onClick={close}
               className={({ isActive }) =>
                 cx(
-                  'flex h-11 shrink-0 items-center gap-3 rounded-xl px-4 hover:bg-ice active:scale-[0.98]',
+                  'flex h-11 shrink-0 items-center gap-3 rounded-xl px-4 hover:bg-ice',
                   interactive,
                   isActive && 'bg-ice',
                 )

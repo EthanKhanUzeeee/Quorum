@@ -54,7 +54,7 @@ export function HomeTabs({ data, user }: { data: DashboardData; user: User }) {
               />
             ))}
             {projects.length === 0 && data.currentTerm && (
-              <p className="py-8 text-center text-base text-ink/70">Nothing coming up.</p>
+              <p className="py-8 text-center text-base text-ink-2">Nothing coming up.</p>
             )}
           </>
         )}
@@ -68,7 +68,7 @@ export function HomeTabs({ data, user }: { data: DashboardData; user: User }) {
           (data.myProjects.length > 0 ? (
             data.myProjects.map((project) => <MyProjectItem key={project.id} project={project} />)
           ) : (
-            <p className="py-8 text-center text-base text-ink/70">No projects assigned to you.</p>
+            <p className="py-8 text-center text-base text-ink-2">No projects assigned to you.</p>
           ))}
       </div>
     </div>

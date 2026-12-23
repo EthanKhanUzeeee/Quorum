@@ -26,7 +26,7 @@ export function DocumentHistory({ projectId, docType }: { projectId: number; doc
             {version.auditStatus !== 'not_required' && <StatusDot status={version.auditStatus} />}
             {version.locked && <LockedMark />}
           </div>
-          <p className="text-sm break-words text-ink/70">
+          <p className="text-sm break-words text-ink-2">
             {version.uploadedBy.name} · {formatDateTime(version.uploadedAt)}
           </p>
           <FileDetails file={version.file} />

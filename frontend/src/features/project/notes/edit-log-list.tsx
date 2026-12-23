@@ -36,12 +36,12 @@ function Entry({ log, users }: { log: EditLog; users: UserRef[] }) {
       <span className="text-sm font-semibold break-words">{log.editorName}</span>
       <span className="text-sm break-words">{log.note}</span>
       {Object.entries(log.changes).map(([field, { from, to }]) => (
-        <span key={field} className="text-sm break-words text-ink/70">
+        <span key={field} className="text-sm break-words text-ink-2">
           {fieldLabels[field] ?? field}: {formatValue(field, from, users)} →{' '}
           {formatValue(field, to, users)}
         </span>
       ))}
-      <time dateTime={log.createdAt} className="font-mono text-xs text-ink/70 tabular-nums">
+      <time dateTime={log.createdAt} className="font-mono text-xs text-ink-2 tabular-nums">
         {formatDateTime(log.createdAt)}
       </time>
     </li>
@@ -55,8 +55,8 @@ export function EditLogList({ projectId }: { projectId: number }) {
 
   return (
     <Card className="flex min-w-0 flex-col gap-3">
-      <h2 className={cx(monoLabel, 'text-ink/60')}>Edit log</h2>
-      {items && items.length === 0 && <p className="text-sm text-ink/70">No edits yet.</p>}
+      <h2 className={cx(monoLabel, 'text-ink-3')}>Edit log</h2>
+      {items && items.length === 0 && <p className="text-sm text-ink-2">No edits yet.</p>}
       {items && items.length > 0 && (
         <ul aria-label="Edit log" className="flex flex-col">
           {items.map((log) => (

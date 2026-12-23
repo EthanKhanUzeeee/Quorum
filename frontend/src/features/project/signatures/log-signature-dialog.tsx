@@ -59,7 +59,7 @@ export function LogSignatureDialog({
       }
     >
       <form id={formId} onSubmit={submit} noValidate className="flex flex-col gap-4">
-        <p className="text-sm text-ink/70">
+        <p className="text-sm text-ink-2">
           {signatoryName}. The third signature of a package locks its documents.
         </p>
         <TextField

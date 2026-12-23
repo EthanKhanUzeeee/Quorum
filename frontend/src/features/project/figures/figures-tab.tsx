@@ -37,7 +37,7 @@ export function FiguresTab({ project }: { project: ProjectWithFiles }) {
             </a>
           ))}
         </div>
-        <p className="text-sm text-ink/70">
+        <p className="text-sm text-ink-2">
           Fill in a template, upload it on the Documents tab, then read its figures here.
         </p>
       </div>

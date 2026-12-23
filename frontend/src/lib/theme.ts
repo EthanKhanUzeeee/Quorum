@@ -4,7 +4,6 @@ export type Theme = 'light' | 'dark';
 
 // The inline script in index.html repeats this key and rule to set the theme before first paint.
 const THEME_KEY = 'orgtrack-theme';
-const DARK_QUERY = '(prefers-color-scheme: dark)';
 
 // Only set when storage refuses the write, so the pick still holds until a reload.
 let unsavedChoice: Theme | null = null;
@@ -26,15 +25,13 @@ function apply(theme: Theme) {
 }
 
 function applyCurrent() {
-  apply(chosenTheme() ?? (window.matchMedia?.(DARK_QUERY).matches ? 'dark' : 'light'));
+  apply(chosenTheme() ?? 'dark');
 }
 
-/** Applies the theme and keeps following the device setting while nothing has been picked. */
+/** Applies the saved theme, or dark when nothing has been picked. */
 export function watchTheme(): () => void {
-  const media = window.matchMedia?.(DARK_QUERY);
-  media?.addEventListener('change', applyCurrent);
   applyCurrent();
-  return () => media?.removeEventListener('change', applyCurrent);
+  return () => {};
 }
 
 /** Switches the theme and remembers it on this device. */

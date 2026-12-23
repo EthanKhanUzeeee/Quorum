@@ -36,10 +36,10 @@ export function ChecklistHero({ stage, items }: { stage: Stage; items: Checklist
   const done = doneCount(items);
   return (
     <Card className="flex flex-col gap-4">
-      <h2 className={cx(monoLabel, 'text-ink/60')}>{titles[stage]}</h2>
-      <p className="text-[56px] leading-none font-bold tracking-[-0.03em] tabular-nums lg:text-[72px]">
+      <h2 className={cx(monoLabel, 'text-ink-3')}>{titles[stage]}</h2>
+      <p className="font-display text-[56px] leading-none font-bold tracking-[-0.03em] tabular-nums lg:text-[72px]">
         {done}
-        <span className="text-ink/50">/{items.length}</span>
+        <span className="text-ink-3">/{items.length}</span>
       </p>
       <SegmentedBar done={done} total={items.length} />
       <Items items={items} />
@@ -57,7 +57,7 @@ export function CollapsedChecklist({ stage, items }: { stage: Stage; items: Chec
             interactive,
           )}
         >
-          <span className={cx(monoLabel, 'text-ink/60 tabular-nums')}>
+          <span className={cx(monoLabel, 'text-ink-3 tabular-nums')}>
             {titles[stage]} · {doneCount(items)}/{items.length}
           </span>
           <ChevronDown

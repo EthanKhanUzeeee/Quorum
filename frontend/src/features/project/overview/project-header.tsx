@@ -40,7 +40,7 @@ export function ProjectHeader({ project }: { project: ProjectDetail }) {
   return (
     <header className="flex flex-col gap-4">
       <div className="flex flex-col gap-2">
-        <h1 className="text-[32px] font-bold tracking-[-0.03em] break-words text-navy">
+        <h1 className="font-display text-[32px] font-bold tracking-[-0.03em] break-words text-navy">
           {project.title}
         </h1>
         <StatusDot status={project.status} />
@@ -48,7 +48,7 @@ export function ProjectHeader({ project }: { project: ProjectDetail }) {
       <dl className="flex flex-wrap gap-x-8 gap-y-3">
         {facts.map(([term, value]) => (
           <div key={term} className="flex min-w-0 flex-col gap-1">
-            <dt className={cx(monoLabel, 'text-ink/60')}>{term}</dt>
+            <dt className={cx(monoLabel, 'text-ink-3')}>{term}</dt>
             <dd className="text-sm break-words tabular-nums">{value}</dd>
           </div>
         ))}

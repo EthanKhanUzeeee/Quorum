@@ -6,7 +6,7 @@ import { groupRows } from './rows';
 
 // Narrow screens keep particular and amount; the other columns move under the particular.
 const wide = 'hidden lg:table-cell';
-const head = cx(monoLabel, 'px-2 py-2 font-normal text-ink/60');
+const head = cx(monoLabel, 'px-2 py-2 font-normal text-ink-3');
 const cell = 'px-2 py-3 align-top text-sm';
 const number = 'text-right font-mono tabular-nums';
 
@@ -18,7 +18,7 @@ export function RowsTable({ rows }: { rows: ExtractionRow[] }) {
         <table key={group.type} className="w-full table-fixed border-collapse">
           <caption className="px-2 pb-2 text-left">
             <span className="flex items-center justify-between gap-4">
-              <span className={cx(monoLabel, 'text-ink/60')}>{group.label}</span>{' '}
+              <span className={cx(monoLabel, 'text-ink-3')}>{group.label}</span>{' '}
               <span className="font-mono font-semibold tabular-nums">
                 {formatPeso(group.totalCentavos)}
               </span>
@@ -52,7 +52,7 @@ export function RowsTable({ rows }: { rows: ExtractionRow[] }) {
                 <td className={cx(cell, wide)}>{group.typeLabel}</td>
                 <td className={cx(cell, 'break-words')}>
                   {row.particular}
-                  <span className="block text-ink/70 lg:hidden">
+                  <span className="block text-ink-2 lg:hidden">
                     {categoryLabels[row.category]} · {row.quantity} ×{' '}
                     {formatPeso(row.unitPriceCentavos)}
                   </span>

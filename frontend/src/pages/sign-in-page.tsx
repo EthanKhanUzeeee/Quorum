@@ -38,10 +38,10 @@ function SignInError({ error }: { error: Error }) {
       <span className={cx(monoLabel, 'text-wait')}>{label}</span>
       {hint && (
         <>
-          <span aria-hidden className="text-ink/50">
+          <span aria-hidden className="text-ink-3">
             ·
           </span>
-          <span className="text-sm text-ink/70">{hint}</span>
+          <span className="text-sm text-ink-2">{hint}</span>
         </>
       )}
     </p>
@@ -128,9 +128,11 @@ export function SignInPage() {
   return (
     <main className="flex min-h-dvh items-center justify-center p-4">
       <Card className="flex w-full max-w-sm flex-col items-center gap-4 text-center">
-        <h1 className="text-[32px] font-bold tracking-[-0.03em] text-navy">OrgTrack</h1>
+        <h1 className="font-display text-[32px] font-bold tracking-[-0.03em] text-navy">
+          OpenQuorum
+        </h1>
         <div aria-hidden className="h-1 w-12 rounded-full bg-blue" />
-        <p className="text-base text-ink/70">Sign in with your XU Google account</p>
+        <p className="text-base text-ink-2">Sign in with your XU Google account</p>
         {clientId ? (
           <GoogleButton
             clientId={clientId}
@@ -142,14 +144,14 @@ export function SignInPage() {
           <InlineError what="Google sign-in is not set up" />
         )}
         {signIn.isPending && (
-          <p role="status" className={cx(monoLabel, 'text-ink/60')}>
+          <p role="status" className={cx(monoLabel, 'text-ink-3')}>
             Signing in
           </p>
         )}
         {signIn.isError && <SignInError error={signIn.error} />}
         {devLogin && (
           <div className="flex w-full flex-col gap-2 border-t border-line pt-4">
-            <p className={cx(monoLabel, 'text-ink/60')}>Local sample users</p>
+            <p className={cx(monoLabel, 'text-ink-3')}>Local sample users</p>
             {sampleUsers.map(({ role, email }) => (
               <Button
                 key={email}

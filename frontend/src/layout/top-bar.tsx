@@ -19,7 +19,7 @@ export function TopBar({ user }: { user: User }) {
       >
         {initials(user)}
       </span>
-      <p className="text-xl font-semibold text-navy">{pageTitle(pathname)}</p>
+      <p className="font-display text-xl font-semibold text-navy">{pageTitle(pathname)}</p>
     </header>
   );
 }

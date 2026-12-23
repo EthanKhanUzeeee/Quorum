@@ -42,7 +42,7 @@ export function CancelProjectDialog({
       }
     >
       <form id={formId} onSubmit={submit} noValidate className="flex flex-col gap-4">
-        <p className="text-sm text-ink/70">This cannot be undone. An active reserve is released.</p>
+        <p className="text-sm text-ink-2">This cannot be undone. An active reserve is released.</p>
         <TextArea
           label="Reason"
           required

@@ -27,9 +27,9 @@ export function Dialog({ open, onClose, title, children, actions }: DialogProps)
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className="flex max-h-full w-full max-w-md flex-col gap-4 overflow-y-auto rounded-2xl border border-line bg-surface p-6 shadow-card transition-opacity duration-200 ease-out starting:opacity-0 motion-reduce:transition-none"
+        className="flex max-h-full w-full max-w-md flex-col gap-4 overflow-y-auto rounded-2xl border border-line bg-glass p-6 shadow-card backdrop-blur-md"
       >
-        <h2 id={titleId} className="text-xl font-semibold">
+        <h2 id={titleId} className="font-display text-xl font-semibold">
           {title}
         </h2>
         <div className="text-base">{children}</div>

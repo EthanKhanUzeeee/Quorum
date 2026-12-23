@@ -18,7 +18,7 @@ export function SearchInput({ label, className, ...props }: SearchInputProps) {
         aria-hidden
         size={20}
         strokeWidth={1.5}
-        className="pointer-events-none absolute top-3 left-4 text-ink/50 peer-disabled:opacity-40"
+        className="pointer-events-none absolute top-3 left-4 text-ink-3 peer-disabled:opacity-40"
       />
     </div>
   );

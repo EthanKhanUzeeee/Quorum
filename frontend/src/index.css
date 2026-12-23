@@ -1,16 +1,23 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-page: #f8fafc;
+  --color-page: #ffffff;
   --color-surface: #ffffff;
-  --color-line: #e2e8f0;
-  --color-navy: #1e3a8a;
-  --color-blue: #2563eb;
-  --color-blue-strong: #1e3a8a;
+  --color-line: #e5e5e5;
+  --color-line-strong: #cfcfcf;
+  --color-navy: #0a0a0a;
+  --color-blue: #c24100;
+  --color-blue-strong: #c24100;
   --color-on-accent: #ffffff;
-  --color-sidebar: #1e3a8a;
-  --color-ice: #dbeafe;
-  --color-ink: #0f172a;
+  --color-sidebar: #f5f5f5;
+  --color-ice: #f5f5f5;
+  --color-ink: #0a0a0a;
+  --color-ink-2: #404040;
+  --color-ink-3: #595959;
+  --color-active-border: rgb(194 65 0 / 0.45);
+  --color-glass: rgb(255 255 255 / 0.8);
+  --color-purple: #7c3aed;
+  --color-purple-strong: #6d28d9;
   --color-add: #15803d;
   --color-add-tint: #dcfce7;
   --color-deduct: #b91c1c;
@@ -19,8 +26,9 @@
 
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-display: 'Space Grotesk Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
 
-  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.06);
+  --shadow-card: 0 1px 2px rgb(10 10 10 / 0.06);
 }
 
 @layer base {
@@ -37,16 +45,23 @@
 html[data-theme='dark'] {
   color-scheme: dark;
 
-  --color-page: #0b0f17;
-  --color-surface: #141a26;
-  --color-line: #273043;
-  --color-navy: #bfdbfe;
-  --color-blue: #3b82f6;
-  --color-blue-strong: #2563eb;
-  --color-on-accent: #ffffff;
-  --color-sidebar: #101a35;
-  --color-ice: #1e2a44;
-  --color-ink: #e5e9f2;
+  --color-page: #000000;
+  --color-surface: #0a0a0a;
+  --color-line: #2a2a2a;
+  --color-line-strong: #3a3a3a;
+  --color-navy: #ffffff;
+  --color-blue: #ff5300;
+  --color-blue-strong: #ff5300;
+  --color-on-accent: #000000;
+  --color-sidebar: #0a0a0a;
+  --color-ice: #121212;
+  --color-ink: #ffffff;
+  --color-ink-2: #a0a0a0;
+  --color-ink-3: #888888;
+  --color-active-border: rgb(255 83 0 / 0.45);
+  --color-glass: rgb(42 18 10 / 0.72);
+  --color-purple: #c4a2fc;
+  --color-purple-strong: #a875ff;
   --color-add: #4ade80;
   --color-add-tint: #17352a;
   --color-deduct: #f87171;
@@ -57,4 +72,13 @@ html[data-theme='dark'] {
 /* Ink is light in the dark theme, so the dialog and drawer backdrops would turn into a white haze. */
 html[data-theme='dark'] .bg-ink\/40 {
   background-color: rgb(0 0 0 / 0.6);
+}
+
+/* Owner asked for no animation anywhere (2026-12-24). */
+*,
+*::before,
+*::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
 }

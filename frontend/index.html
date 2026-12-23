@@ -3,24 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#1E3A8A" />
+    <meta name="theme-color" content="#000000" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>OrgTrack</title>
+    <title>OpenQuorum</title>
     <script>
-      // Sets the theme before the first paint so a dark device never flashes white.
+      // Sets the theme before the first paint so the page never flashes the wrong theme.
       // Same key and rule as src/lib/theme.ts.
       (function () {
         var saved = null;
         try {
           saved = localStorage.getItem('orgtrack-theme');
         } catch (error) {
-          // Storage can be blocked; the device setting then decides.
+          // Storage can be blocked; dark is used.
         }
-        var dark =
-          saved === 'dark' ||
-          (saved !== 'light' &&
-            !!window.matchMedia &&
-            window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var dark = saved !== 'light';
         document.documentElement.dataset.theme = dark ? 'dark' : 'light';
       })();
     </script>

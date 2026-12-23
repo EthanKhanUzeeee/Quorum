@@ -32,7 +32,7 @@ export function ProjectPicker({ value, onChange, error }: ProjectPickerProps) {
   const listed = value && !found.some((p) => p.id === value.id) ? [value, ...found] : found;
 
   if (terms.data && termId === undefined) {
-    return <p className="text-sm text-ink/70">No current term, so no project can be picked.</p>;
+    return <p className="text-sm text-ink-2">No current term, so no project can be picked.</p>;
   }
 
   return (

@@ -20,10 +20,10 @@ const statuses: Record<ProjectStatus | AuditStatus, { label: string; tone: Tone 
 };
 
 const dots: Record<Tone, string> = {
-  done: 'bg-navy',
+  done: 'bg-purple',
   active: 'bg-blue',
   wait: 'bg-wait',
-  off: 'bg-ink/50',
+  off: 'bg-ink-3',
 };
 
 export function StatusDot({
@@ -35,7 +35,7 @@ export function StatusDot({
 }) {
   const { label, tone } = statuses[status];
   return (
-    <span className={cx('inline-flex items-center gap-2 text-ink/70', monoLabel, className)}>
+    <span className={cx('inline-flex items-center gap-2 text-ink-2', monoLabel, className)}>
       <span aria-hidden data-tone={tone} className={cx('h-2 w-2 rounded-full', dots[tone])} />
       {label}
     </span>

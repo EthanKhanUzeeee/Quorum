@@ -147,7 +147,7 @@ export function NewProjectDialog({ terms, onClose }: { terms: Term[]; onClose: (
         {create.isError && (
           <div>
             <InlineError what="Project not created" />
-            <p className="text-sm text-ink/70">{create.error.message}</p>
+            <p className="text-sm text-ink-2">{create.error.message}</p>
           </div>
         )}
       </form>

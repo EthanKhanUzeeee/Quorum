@@ -29,10 +29,10 @@ export function Drawer({ open, onClose, title, children }: DrawerProps) {
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className="flex h-full w-full flex-col bg-surface pb-[env(safe-area-inset-bottom)] transition-transform duration-200 ease-out starting:translate-y-full motion-reduce:transition-none md:w-120 md:border-l md:border-line md:starting:translate-x-full md:starting:translate-y-0"
+        className="flex h-full w-full flex-col bg-glass backdrop-blur-md pb-[env(safe-area-inset-bottom)] md:w-120 md:border-l md:border-line"
       >
         <header className="flex items-center justify-between gap-4 border-b border-line px-4 py-2 md:px-6">
-          <h2 id={titleId} className="text-xl font-semibold">
+          <h2 id={titleId} className="font-display text-xl font-semibold">
             {title}
           </h2>
           <IconButton icon={X} label="Close" onClick={onClose} />

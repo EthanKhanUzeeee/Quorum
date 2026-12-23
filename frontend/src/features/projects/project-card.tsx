@@ -14,7 +14,7 @@ function dateRange(startsOn: string | null, endsOn: string | null): string {
 function Progress({ label, done, total }: { label: string; done: number; total: number }) {
   return (
     <div className="flex flex-1 flex-col gap-1">
-      <span className={cx(monoLabel, 'text-ink/60 tabular-nums')}>
+      <span className={cx(monoLabel, 'text-ink-3 tabular-nums')}>
         {label} {done}/{total}
       </span>
       <SegmentedBar done={done} total={total} />
@@ -28,7 +28,7 @@ export function ProjectCard({ project }: { project: Project }) {
     <Link
       to={`/projects/${project.id}`}
       className={cx(
-        'flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-card hover:border-ink/50 active:scale-[0.98]',
+        'flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-card hover:border-line-strong',
         interactive,
       )}
     >
@@ -37,15 +37,15 @@ export function ProjectCard({ project }: { project: Project }) {
       </div>
       <div className="flex flex-1 flex-col gap-3 p-4">
         <div className="flex flex-col gap-1">
-          <h2 className="text-xl font-semibold break-words">{project.title}</h2>
-          <span className={cx(monoLabel, 'text-ink/60')}>{project.term.label}</span>
+          <h2 className="font-display text-xl font-semibold break-words">{project.title}</h2>
+          <span className={cx(monoLabel, 'text-ink-3')}>{project.term.label}</span>
         </div>
-        <div className="flex flex-col gap-1 font-mono text-xs text-ink/70 tabular-nums">
+        <div className="flex flex-col gap-1 font-mono text-xs text-ink-2 tabular-nums">
           <span className="break-words">{project.venue || 'No venue'}</span>
           <span>{dateRange(project.startsOn, project.endsOn)}</span>
         </div>
         <div className="mt-auto flex flex-wrap items-center justify-between gap-2">
-          <span className="text-sm text-ink/70">{project.head?.name ?? 'No head yet'}</span>
+          <span className="text-sm text-ink-2">{project.head?.name ?? 'No head yet'}</span>
           <StatusDot status={project.status} />
         </div>
         <div className="flex gap-3">

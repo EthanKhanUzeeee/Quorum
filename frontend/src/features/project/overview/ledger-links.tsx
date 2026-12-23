@@ -12,7 +12,7 @@ export function LedgerLinks({ projectId, count }: { projectId: number; count: nu
 
   let body;
   if (count === 0) {
-    body = <p className="text-sm text-ink/70">No ledger entries for this project yet.</p>;
+    body = <p className="text-sm text-ink-2">No ledger entries for this project yet.</p>;
   } else if (entries.data) {
     body = (
       <ul className="flex flex-col">
@@ -28,7 +28,7 @@ export function LedgerLinks({ projectId, count }: { projectId: number; count: nu
             >
               <span className="flex min-w-0 flex-col gap-1">
                 <span className="text-sm break-words">{entry.description}</span>
-                <span className="font-mono text-xs text-ink/70 tabular-nums">
+                <span className="font-mono text-xs text-ink-2 tabular-nums">
                   {formatDate(entry.occurredOn)}
                 </span>
               </span>
@@ -46,7 +46,7 @@ export function LedgerLinks({ projectId, count }: { projectId: number; count: nu
 
   return (
     <Card className="flex flex-col gap-3">
-      <h2 className={cx(monoLabel, 'text-ink/60')}>Ledger entries</h2>
+      <h2 className={cx(monoLabel, 'text-ink-3')}>Ledger entries</h2>
       {body}
     </Card>
   );

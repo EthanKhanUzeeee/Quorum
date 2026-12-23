@@ -190,7 +190,7 @@ export function AddEntryDialog({ onClose }: { onClose: () => void }) {
               <Button variant="ghost" onClick={() => upload.reset()}>
                 Remove receipt
               </Button>
-              <p className="w-full text-sm text-ink/70">{upload.error.message}</p>
+              <p className="w-full text-sm text-ink-2">{upload.error.message}</p>
             </div>
           )}
           {errors.receiptFileId && <p className="text-sm text-wait">{errors.receiptFileId}</p>}
@@ -206,7 +206,7 @@ export function AddEntryDialog({ onClose }: { onClose: () => void }) {
           // No Retry button: the server may have posted it, and posting is not repeatable.
           <div className="flex flex-col gap-1">
             <InlineError what="Save failed" />
-            <p className="text-sm text-ink/70">
+            <p className="text-sm text-ink-2">
               {add.error.message}. Check the ledger before saving again.
             </p>
           </div>

@@ -58,7 +58,7 @@ export function DocumentSlot({ project, stage, docType, label, document }: Docum
             {document.auditStatus !== 'not_required' && <StatusDot status={document.auditStatus} />}
           </div>
           <FileDetails file={document.file} />
-          <p className="text-sm break-words text-ink/70">
+          <p className="text-sm break-words text-ink-2">
             Uploaded by {document.uploadedBy.name} · {formatDateTime(document.uploadedAt)}
           </p>
           {document.auditNote && (
@@ -92,7 +92,7 @@ export function DocumentSlot({ project, stage, docType, label, document }: Docum
       )}
 
       {!document && !canUpload && (
-        <p className="rounded-xl border border-dashed border-line px-4 py-8 text-center text-sm text-ink/70">
+        <p className="rounded-xl border border-dashed border-line px-4 py-8 text-center text-sm text-ink-2">
           Not uploaded yet
         </p>
       )}
@@ -100,10 +100,10 @@ export function DocumentSlot({ project, stage, docType, label, document }: Docum
       {canUpload && (
         <div className="flex flex-col gap-2">
           {notOpenYet && (
-            <p className="text-sm text-ink/70">Uploads open once the project is approved.</p>
+            <p className="text-sm text-ink-2">Uploads open once the project is approved.</p>
           )}
           {document?.locked && (
-            <p className="text-sm text-ink/70">
+            <p className="text-sm text-ink-2">
               v{document.version} is locked and stays in history. A correction is added as a new
               version.
             </p>
@@ -122,7 +122,7 @@ export function DocumentSlot({ project, stage, docType, label, document }: Docum
             what="Upload failed"
             onRetry={canUpload ? () => upload.mutate(upload.variables) : undefined}
           />
-          <p className="text-sm text-ink/70">{upload.error.message}</p>
+          <p className="text-sm text-ink-2">{upload.error.message}</p>
         </div>
       )}
 

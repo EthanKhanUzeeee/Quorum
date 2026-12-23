@@ -45,7 +45,7 @@ function TermList({ onSetCurrent }: { onSetCurrent: (term: Term) => void }) {
         >
           <div className="flex min-w-0 flex-1 flex-col">
             <span className="truncate text-sm">{term.label}</span>
-            <span className="font-mono text-sm text-ink/70 tabular-nums">{termDates(term)}</span>
+            <span className="font-mono text-sm text-ink-2 tabular-nums">{termDates(term)}</span>
           </div>
           {term.isCurrent ? (
             <StateDot label="Current" tone="active" />

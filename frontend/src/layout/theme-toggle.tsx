@@ -12,7 +12,7 @@ export function ThemeToggle({ className }: { className: string }) {
       type="button"
       onClick={() => setTheme(next)}
       className={cx(
-        'flex h-11 w-full shrink-0 items-center gap-3 rounded-xl px-4 active:scale-[0.98]',
+        'flex h-11 w-full shrink-0 items-center gap-3 rounded-xl px-4',
         interactive,
         className,
       )}

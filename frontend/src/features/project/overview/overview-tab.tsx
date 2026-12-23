@@ -38,7 +38,7 @@ export function OverviewTab({ project }: { project: ProjectDetail }) {
         )}
         <LedgerLinks projectId={project.id} count={project.ledgerEntryIds.length} />
         <Card className="flex flex-col gap-3">
-          <h2 className={cx(monoLabel, 'text-ink/60')}>Description</h2>
+          <h2 className={cx(monoLabel, 'text-ink-3')}>Description</h2>
           <p className="text-sm break-words whitespace-pre-wrap">
             {project.description || 'No description yet.'}
           </p>

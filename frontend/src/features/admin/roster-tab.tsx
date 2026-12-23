@@ -37,14 +37,14 @@ function PersonRow({ person, onEdit }: { person: User; onEdit: () => void }) {
     <li className="flex min-h-14 flex-wrap items-center gap-x-4 gap-y-2 border-b border-line px-4 py-2 last:border-b-0 xl:grid xl:grid-cols-[minmax(0,1fr)_16rem_8rem_6rem_auto]">
       <div className="flex w-full min-w-0 flex-col">
         <span className="truncate text-sm">{person.name || 'No name yet'}</span>
-        <span className="truncate font-mono text-sm text-ink/70">{person.email}</span>
+        <span className="truncate font-mono text-sm text-ink-2">{person.email}</span>
       </div>
       <div className="flex flex-wrap gap-1">
         {person.roles.map((role) => (
           <Chip key={role}>{roleLabels[role]}</Chip>
         ))}
       </div>
-      <span className="font-mono text-xs text-ink/70 tabular-nums">
+      <span className="font-mono text-xs text-ink-2 tabular-nums">
         <span className="xl:sr-only">Last login </span>
         {lastLogin(person.lastLoginAt)}
       </span>

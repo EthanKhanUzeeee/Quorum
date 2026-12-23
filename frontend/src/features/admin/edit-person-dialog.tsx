@@ -70,7 +70,7 @@ export function EditPersonDialog({ person, onClose }: { person: User; onClose: (
       }
     >
       <form id={formId} onSubmit={submit} noValidate className="flex flex-col gap-4">
-        <p className="font-mono text-sm break-all text-ink/70">{person.email}</p>
+        <p className="font-mono text-sm break-all text-ink-2">{person.email}</p>
         <TextField
           label="Name"
           value={name}
@@ -88,7 +88,7 @@ export function EditPersonDialog({ person, onClose }: { person: User; onClose: (
         {update.isError && !lastAdmin && (
           <div>
             <InlineError what="Changes not saved" />
-            <p className="text-sm text-ink/70">{update.error.message}</p>
+            <p className="text-sm text-ink-2">{update.error.message}</p>
           </div>
         )}
       </form>

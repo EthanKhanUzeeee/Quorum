@@ -52,7 +52,7 @@ function ReverseDialog({ entryId, onClose }: { entryId: number; onClose: () => v
       }
     >
       <form id={formId} noValidate onSubmit={submit} className="flex flex-col gap-4">
-        <p className="text-sm text-ink/70">
+        <p className="text-sm text-ink-2">
           This posts an opposite entry for the same amount. The original stays in the ledger.
         </p>
         <TextArea
@@ -65,7 +65,7 @@ function ReverseDialog({ entryId, onClose }: { entryId: number; onClose: () => v
         {reverse.error && !fieldError && (
           <div className="flex flex-col gap-1">
             <InlineError what="Reversal failed" />
-            <p className="text-sm text-ink/70">{reverse.error.message}</p>
+            <p className="text-sm text-ink-2">{reverse.error.message}</p>
           </div>
         )}
       </form>

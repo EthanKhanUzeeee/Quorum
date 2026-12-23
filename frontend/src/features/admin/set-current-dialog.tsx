@@ -30,7 +30,7 @@ export function SetCurrentDialog({ term, onClose }: { term: Term; onClose: () =>
       {setCurrent.isError && (
         <div>
           <InlineError what="Term not changed" />
-          <p className="text-sm text-ink/70">{setCurrent.error.message}</p>
+          <p className="text-sm text-ink-2">{setCurrent.error.message}</p>
         </div>
       )}
     </Dialog>

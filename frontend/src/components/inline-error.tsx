@@ -14,7 +14,7 @@ export function InlineError({ what, onRetry, className }: InlineErrorProps) {
       <span className={cx(monoLabel, 'text-wait')}>{what}</span>
       {onRetry && (
         <>
-          <span aria-hidden className="text-ink/50">
+          <span aria-hidden className="text-ink-3">
             ·
           </span>
           <button

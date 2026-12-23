@@ -14,8 +14,10 @@ export function StatTile({ label, value, sub, className }: StatTileProps) {
   return (
     <Card className={cx('flex flex-col gap-2', className)}>
       <Label>{label}</Label>
-      <span className="text-[32px] font-bold tracking-[-0.03em] break-words">{value}</span>
-      {sub != null && <span className="text-sm text-ink/70">{sub}</span>}
+      <span className="font-display text-[32px] font-bold tracking-[-0.03em] break-words">
+        {value}
+      </span>
+      {sub != null && <span className="text-sm text-ink-2">{sub}</span>}
     </Card>
   );
 }

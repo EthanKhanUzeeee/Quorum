@@ -20,7 +20,7 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
   const titleId = useId();
   return (
     <section aria-labelledby={titleId} className="flex flex-col gap-4">
-      <h2 id={titleId} className={cx(monoLabel, 'text-ink/60')}>
+      <h2 id={titleId} className={cx(monoLabel, 'text-ink-3')}>
         {title}
       </h2>
       {children}

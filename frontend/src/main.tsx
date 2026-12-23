@@ -1,3 +1,4 @@
+import '@fontsource-variable/space-grotesk';
 import '@fontsource-variable/inter';
 import '@fontsource/jetbrains-mono/400.css';
 import { StrictMode } from 'react';

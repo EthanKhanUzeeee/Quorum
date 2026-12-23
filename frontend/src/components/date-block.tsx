@@ -7,8 +7,10 @@ export function DateBlock({ date, className }: { date: string | null; className?
   const [, month, day] = date?.split('-') ?? [];
   const content = (
     <>
-      <span className={cx(monoLabel, 'text-ink/60')}>{months[Number(month) - 1] ?? 'Date'}</span>
-      <span className="text-[32px] leading-none font-bold tracking-[-0.03em]">{day ?? '--'}</span>
+      <span className={cx(monoLabel, 'text-ink-3')}>{months[Number(month) - 1] ?? 'Date'}</span>
+      <span className="font-display text-[32px] leading-none font-bold tracking-[-0.03em]">
+        {day ?? '--'}
+      </span>
     </>
   );
   const classes = cx('inline-flex w-12 shrink-0 flex-col items-center gap-1', className);

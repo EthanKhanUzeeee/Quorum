@@ -19,14 +19,14 @@ import { RowsTable } from './rows-table';
 
 const statuses = {
   draft: { label: 'Draft', dot: 'bg-wait' },
-  confirmed: { label: 'Confirmed', dot: 'bg-navy' },
-  discarded: { label: 'Discarded', dot: 'bg-ink/50' },
+  confirmed: { label: 'Confirmed', dot: 'bg-purple' },
+  discarded: { label: 'Discarded', dot: 'bg-ink-3' },
 };
 
 /** Looks like StatusDot, which only knows project and audit statuses. */
 function Dot({ dot, label }: { dot: string; label: string }) {
   return (
-    <span className={cx('inline-flex items-center gap-2 text-ink/70', monoLabel)}>
+    <span className={cx('inline-flex items-center gap-2 text-ink-2', monoLabel)}>
       <span aria-hidden className={cx('h-2 w-2 shrink-0 rounded-full', dot)} />
       {label}
     </span>
@@ -115,12 +115,12 @@ export function ExtractionView({
   return (
     <section aria-labelledby={titleId} className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 id={titleId} className="text-xl font-semibold">
+        <h2 id={titleId} className="font-display text-xl font-semibold">
           {kind === 'budget' ? 'Budget figures' : 'Liquidation figures'}
         </h2>
         <Dot {...statuses[status]} />
       </div>
-      <p className="text-sm text-ink/70">
+      <p className="text-sm text-ink-2">
         Entered by {extraction.createdBy.name} · {formatDateTime(extraction.createdAt)}
         {extraction.confirmedBy && ` · Confirmed by ${extraction.confirmedBy.name}`}
       </p>
@@ -165,7 +165,7 @@ export function ExtractionView({
       {canDecide && !editing && (
         <div className="flex flex-col gap-3">
           {kind === 'budget' && (
-            <p className="text-sm text-ink/70">
+            <p className="text-sm text-ink-2">
               Confirming posts nothing to the ledger. The expense total becomes the suggested
               reserve at the Budget Proposal audit.
             </p>
@@ -227,7 +227,7 @@ export function ExtractionView({
         }
       >
         <div className="flex flex-col gap-3">
-          <p className="text-sm text-ink/70">
+          <p className="text-sm text-ink-2">
             These entries are dated {occurredOn && formatDate(occurredOn)}. Entries cannot be
             edited, only reversed. An active reserve is released.
           </p>

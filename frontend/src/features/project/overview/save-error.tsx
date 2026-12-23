@@ -6,7 +6,7 @@ export function SaveError({ what, error }: { what: string; error: Error | null }
   return (
     <div>
       <InlineError what={what} />
-      <p className="text-sm text-ink/70">{error.message}</p>
+      <p className="text-sm text-ink-2">{error.message}</p>
     </div>
   );
 }

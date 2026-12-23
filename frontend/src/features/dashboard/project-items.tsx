@@ -5,15 +5,12 @@ import { StatusDot } from '../../components/status-dot';
 import { cx, interactive, monoLabel } from '../../components/styles';
 import type { ProjectCard } from '../../lib/types';
 
-const link = cx(
-  'flex min-w-0 hover:bg-ice active:scale-[0.98] motion-reduce:active:scale-100',
-  interactive,
-);
+const link = cx('flex min-w-0 hover:bg-ice', interactive);
 
 function Progress({ label, done, total }: { label: string; done: number; total: number }) {
   return (
     <span className="flex flex-1 flex-col gap-1">
-      <span className={cx(monoLabel, 'text-ink/60 tabular-nums')}>
+      <span className={cx(monoLabel, 'text-ink-3 tabular-nums')}>
         {label} {done}/{total}
       </span>
       <SegmentedBar done={done} total={total} />
@@ -47,7 +44,7 @@ function DatedSummary({ project }: { project: ProjectCard }) {
       <DateBlock date={project.startsOn} />
       <span className="flex min-w-0 flex-1 flex-col gap-1">
         <span className="text-base font-semibold break-words">{project.title}</span>
-        <span className="text-sm break-words text-ink/70">{project.venue || 'No venue'}</span>
+        <span className="text-sm break-words text-ink-2">{project.venue || 'No venue'}</span>
         <StatusDot status={project.status} />
       </span>
     </>

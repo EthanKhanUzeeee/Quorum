@@ -18,13 +18,13 @@ export function EmptyState({ message, actionLabel, onAction }: EmptyStateProps) 
         fill="none"
         stroke="currentColor"
         strokeWidth="1.5"
-        className="text-ink/50"
+        className="text-ink-3"
       >
         <rect x="4" y="20" width="32" height="32" rx="4" />
         <circle cx="54" cy="24" r="16" />
         <path d="M60 56 76 28l16 28Z" strokeLinejoin="round" />
       </svg>
-      <p className="text-base text-ink/70">{message}</p>
+      <p className="text-base text-ink-2">{message}</p>
       {actionLabel && onAction && <Button onClick={onAction}>{actionLabel}</Button>}
     </div>
   );

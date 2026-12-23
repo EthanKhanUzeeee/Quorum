@@ -118,7 +118,7 @@ function AuditForm({
               error={invalid ? 'Enter an amount of 0 or more, with up to 2 decimals' : undefined}
               onChange={(event) => setAmount(event.target.value)}
             />
-            <p className="text-sm text-ink/70">
+            <p className="text-sm text-ink-2">
               {suggested === null
                 ? 'No confirmed budget figures yet.'
                 : 'Pre-filled from the confirmed budget expenses.'}

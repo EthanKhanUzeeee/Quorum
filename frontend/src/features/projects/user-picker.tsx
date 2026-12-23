@@ -102,11 +102,11 @@ export function UserPicker({ label, users, value, onChange, error }: UserPickerP
                 )}
               >
                 <span className="text-sm">{user.name}</span>
-                <span className="text-xs break-all text-ink/70">{user.email}</span>
+                <span className="text-xs break-all text-ink-2">{user.email}</span>
               </li>
             ))}
             {matches.length === 0 && (
-              <li role="presentation" className="px-3 py-3 text-sm text-ink/70">
+              <li role="presentation" className="px-3 py-3 text-sm text-ink-2">
                 No match
               </li>
             )}

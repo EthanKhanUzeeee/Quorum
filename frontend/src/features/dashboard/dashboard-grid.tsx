@@ -23,12 +23,12 @@ export function DashboardGrid({ data, officer }: { data: DashboardData; officer:
           <Link
             to="/compliance"
             className={cx(
-              'flex min-w-0 flex-col gap-2 rounded-2xl border border-line bg-surface p-4 shadow-card hover:bg-ice active:scale-[0.98] md:p-6 lg:col-span-6',
+              'flex min-w-0 flex-col gap-2 rounded-2xl border border-line bg-surface p-4 shadow-card hover:bg-ice md:p-6 lg:col-span-6',
               interactive,
             )}
           >
-            <span className={cx(monoLabel, 'text-ink/60')}>To audit</span>
-            <span className="text-[32px] font-bold tracking-[-0.03em] tabular-nums">
+            <span className={cx(monoLabel, 'text-ink-3')}>To audit</span>
+            <span className="font-display text-[32px] font-bold tracking-[-0.03em] tabular-nums">
               {data.toAuditCount}
             </span>
           </Link>
@@ -48,7 +48,7 @@ export function DashboardGrid({ data, officer }: { data: DashboardData; officer:
             ))}
           </div>
         ) : (
-          <p className="text-sm text-ink/70">No projects assigned to you.</p>
+          <p className="text-sm text-ink-2">No projects assigned to you.</p>
         )}
       </Tile>
       <Tile title="Upcoming" className="col-span-1 lg:col-span-12">
@@ -61,7 +61,7 @@ export function DashboardGrid({ data, officer }: { data: DashboardData; officer:
             ))}
           </ul>
         ) : (
-          <p className="text-sm text-ink/70">Nothing coming up.</p>
+          <p className="text-sm text-ink-2">Nothing coming up.</p>
         )}
       </Tile>
     </div>

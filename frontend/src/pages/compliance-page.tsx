@@ -21,7 +21,7 @@ export function CompliancePage() {
     <div className="flex flex-col gap-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         {/* On phones the top bar already shows the title. */}
-        <h1 className="text-[32px] font-bold tracking-[-0.03em] text-navy max-md:sr-only">
+        <h1 className="font-display text-[32px] font-bold tracking-[-0.03em] text-navy max-md:sr-only">
           Compliance
         </h1>
         <Select

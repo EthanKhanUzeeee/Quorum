@@ -44,7 +44,7 @@ const terms = [
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="flex flex-col gap-4">
-      <h2 className="text-xl font-semibold">{title}</h2>
+      <h2 className="font-display text-xl font-semibold">{title}</h2>
       {children}
     </section>
   );
@@ -64,8 +64,10 @@ export function UiGalleryPage() {
   return (
     <main className="mx-auto flex max-w-7xl flex-col gap-12 p-4 md:p-8">
       <header className="flex flex-col gap-2">
-        <h1 className="text-[32px] font-bold tracking-[-0.03em] text-navy">Component gallery</h1>
-        <p className="text-sm text-ink/70">
+        <h1 className="font-display text-[32px] font-bold tracking-[-0.03em] text-navy">
+          Component gallery
+        </h1>
+        <p className="text-sm text-ink-2">
           Development only. Hover, press and Tab through controls to see those states.
         </p>
       </header>
@@ -160,7 +162,7 @@ export function UiGalleryPage() {
           <FileDrop label="Upload proposal" onFile={(file) => setFileName(file.name)} />
           <FileDrop label="Upload disabled" onFile={() => {}} disabled />
         </div>
-        {fileName && <p className="text-sm text-ink/70">Accepted: {fileName}</p>}
+        {fileName && <p className="text-sm text-ink-2">Accepted: {fileName}</p>}
       </Section>
 
       <Section title="Overlays">

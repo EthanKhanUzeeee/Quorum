@@ -197,3 +197,7 @@
 2026-12-15 12:55 | T028 | claude-builder | assumption | theme-color meta stays #1E3A8A in both themes
 2026-12-15 12:55 | T028 | claude-builder | ready | pnpm check passed (111 tests); browser check of both themes left to hub
 2026-12-15 13:02 | T028 | hub | done | review 1 FAIL (missing space), fixed, review 2 PASS
+2026-12-24 00:33 | T029 | claude-builder | ready | pnpm check passes
+2026-12-24 00:33 | T029 | claude-builder | assumption | sidebar text uses ink; light sidebar #F5F5F5
+2026-12-24 00:33 | T029 | claude-builder | assumption | light ink-2/ink-3/line-strong/glass values chosen by builder
+2026-12-24 00:33 | T029 | claude-builder | assumption | removed all motion too (owner request, ui-spec)

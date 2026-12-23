@@ -30,10 +30,10 @@ export function TermTile({
     <Tile title="Current term" className={className}>
       {term ? (
         <>
-          <p className="text-xl font-semibold break-words">{term.label}</p>
+          <p className="font-display text-xl font-semibold break-words">{term.label}</p>
           <div className="flex flex-col gap-2">
             <SegmentedBar done={counts.cleared} waiting={inProgress} total={total} />
-            <p className={cx(monoLabel, 'text-ink/60')}>
+            <p className={cx(monoLabel, 'text-ink-3')}>
               {counts.cleared} cleared · {inProgress} in progress
             </p>
           </div>

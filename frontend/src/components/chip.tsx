@@ -25,7 +25,7 @@ export function Chip({ children, onClick, selected = false, disabled, className 
       className={cx(
         shape,
         'border text-ink',
-        selected ? 'border-blue bg-ice' : 'border-line bg-surface enabled:hover:bg-ice',
+        selected ? 'border-active-border bg-ice' : 'border-line bg-surface enabled:hover:bg-ice',
         interactive,
         tapArea,
         className,

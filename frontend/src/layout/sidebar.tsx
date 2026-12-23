@@ -11,9 +11,9 @@ export function Sidebar({ user }: { user: User }) {
   return (
     <aside
       aria-label="Sidebar"
-      className="fixed inset-y-0 left-0 hidden w-62 flex-col gap-8 overflow-y-auto bg-sidebar p-4 text-on-accent md:flex"
+      className="fixed inset-y-0 left-0 hidden w-62 flex-col gap-8 overflow-y-auto bg-sidebar p-4 text-ink md:flex"
     >
-      <p className="px-4 pt-2 text-xl font-semibold">OrgTrack</p>
+      <p className="font-display px-4 pt-2 text-xl font-semibold">OpenQuorum</p>
       <nav aria-label="Main" className="flex flex-col gap-1">
         {items.map(({ to, label, icon: Icon }) => (
           <NavLink
@@ -22,9 +22,11 @@ export function Sidebar({ user }: { user: User }) {
             end={to === '/'}
             className={({ isActive }) =>
               cx(
-                'flex h-11 shrink-0 items-center gap-3 rounded-full px-4 active:scale-[0.98]',
+                'flex h-11 shrink-0 items-center gap-3 rounded-full px-4',
                 interactive,
-                isActive ? 'bg-blue' : 'hover:bg-on-accent/10',
+                isActive
+                  ? 'border border-active-border bg-ice'
+                  : 'border border-transparent hover:bg-ice',
               )
             }
           >
@@ -36,10 +38,10 @@ export function Sidebar({ user }: { user: User }) {
       <div className="mt-auto flex flex-col gap-2">
         <div className="px-4">
           <p className="truncate text-sm">{user.name || user.email}</p>
-          <p className={cx(monoLabel, 'text-on-accent/70')}>{user.roles.join(' · ')}</p>
+          <p className={cx(monoLabel, 'text-ink-2')}>{user.roles.join(' · ')}</p>
         </div>
-        <ThemeToggle className="hover:bg-on-accent/10" />
-        <SignOutButton className="enabled:hover:bg-on-accent/10" />
+        <ThemeToggle className="hover:bg-ice" />
+        <SignOutButton className="enabled:hover:bg-ice" />
       </div>
     </aside>
   );

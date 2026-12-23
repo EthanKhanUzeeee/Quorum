@@ -32,7 +32,7 @@ function Source({
 }) {
   const file = document?.file;
   if (!document || !file) {
-    return <p className="text-sm text-ink/70">No {sources[kind]} uploaded yet.</p>;
+    return <p className="text-sm text-ink-2">No {sources[kind]} uploaded yet.</p>;
   }
   const readable = isSpreadsheet(file.name);
   let reason = 'Not a spreadsheet · enter figures manually';
@@ -47,7 +47,7 @@ function Source({
           Read uploaded file
         </Button>
       ) : (
-        <p className="text-sm text-ink/70">{reason}</p>
+        <p className="text-sm text-ink-2">{reason}</p>
       )}
     </div>
   );
@@ -72,7 +72,7 @@ export function ReadFigures({
 
   return (
     <Card role="group" aria-labelledby={titleId} className="flex min-w-0 flex-col gap-4">
-      <h2 id={titleId} className="text-xl font-semibold">
+      <h2 id={titleId} className="font-display text-xl font-semibold">
         {manual ? `Enter ${kind} figures` : 'Read figures'}
       </h2>
       {manual ? (

@@ -100,7 +100,7 @@ export function AddPersonDialog({ onClose }: { onClose: () => void }) {
         {add.isError && (
           <div>
             <InlineError what="Person not added" />
-            <p className="text-sm text-ink/70">{add.error.message}</p>
+            <p className="text-sm text-ink-2">{add.error.message}</p>
           </div>
         )}
       </form>
