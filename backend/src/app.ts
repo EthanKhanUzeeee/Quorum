@@ -77,7 +77,7 @@ export function createApp({
           "Access-Control-Allow-Methods",
           "GET, HEAD, POST, PUT, PATCH, DELETE",
         );
-        res.set("Access-Control-Allow-Headers", "Content-Type, X-OrgTrack");
+        res.set("Access-Control-Allow-Headers", "Content-Type, X-Quorum");
         res.sendStatus(204);
         return;
       }

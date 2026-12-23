@@ -108,7 +108,7 @@ async function readSheet(contents: Buffer, extension: ReturnType<typeof spreadsh
   try {
     if (extension === ".xlsx") {
       await workbook.xlsx.load(Uint8Array.from(contents).buffer);
-      sheet = workbook.getWorksheet("OrgTrack") ?? workbook.worksheets[0];
+      sheet = workbook.getWorksheet("Quorum") ?? workbook.getWorksheet("OrgTrack") ?? workbook.worksheets[0];
     } else {
       sheet = await workbook.csv.read(Readable.from([contents]), {
         map: (value: string) => value,

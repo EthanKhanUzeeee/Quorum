@@ -42,7 +42,7 @@ beforeAll(async () => {
     [headerReceipt, lineReceipt],
   );
   async function login(name: string) {
-    const agent = request.agent(app).set("X-OrgTrack", "1");
+    const agent = request.agent(app).set("X-Quorum", "1");
     await agent.post("/api/auth/dev-login").send({ email: `${name}@xu.edu.ph` }).expect(200);
     return agent;
   }

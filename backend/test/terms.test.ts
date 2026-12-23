@@ -12,8 +12,8 @@ test("lists, creates, and updates terms and switches the current term atomically
          ('admin@xu.edu.ph', ARRAY['admin']),
          ('reader@xu.edu.ph', ARRAY['member'])`,
     );
-    const adminApi = request.agent(app).set("X-OrgTrack", "1");
-    const memberApi = request.agent(app).set("X-OrgTrack", "1");
+    const adminApi = request.agent(app).set("X-Quorum", "1");
+    const memberApi = request.agent(app).set("X-Quorum", "1");
     await adminApi
       .post("/api/auth/dev-login")
       .send({ email: "admin@xu.edu.ph" })

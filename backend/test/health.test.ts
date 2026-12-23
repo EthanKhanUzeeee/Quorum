@@ -26,13 +26,13 @@ describe("API scaffold", () => {
   it("rejects a POST without the CSRF header", async () => {
     await request(testApp.app)
       .post("/api/health")
-      .expect(403, { error: { code: "CSRF", message: "The X-OrgTrack header must be set to 1" } });
+      .expect(403, { error: { code: "CSRF", message: "The X-Quorum header must be set to 1" } });
   });
 
   it("returns body validation details for malformed JSON", async () => {
     await request(testApp.app)
       .post("/api/unknown")
-      .set("X-OrgTrack", "1")
+      .set("X-Quorum", "1")
       .type("json")
       .send('{"invalid":')
       .expect(400, {
@@ -47,7 +47,7 @@ describe("API scaffold", () => {
   it("returns 413 when the JSON body exceeds 1 MB", async () => {
     await request(testApp.app)
       .post("/api/unknown")
-      .set("X-OrgTrack", "1")
+      .set("X-Quorum", "1")
       .send({ text: "x".repeat(1024 * 1024) })
       .expect(413, {
         error: { code: "FILE_TOO_LARGE", message: "JSON request body exceeds the 1 MB limit" },
@@ -57,7 +57,7 @@ describe("API scaffold", () => {
   it("preserves the parser's 415 for a JSON body with an unsupported charset", async () => {
     await request(testApp.app)
       .post("/api/unknown")
-      .set("X-OrgTrack", "1")
+      .set("X-Quorum", "1")
       .set("Content-Type", "application/json; charset=iso-8859-1")
       .send("{}")
       .expect(415, {

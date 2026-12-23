@@ -19,7 +19,7 @@ This creates every table and adds the sample data to the local database in `back
 Only if you installed PostgreSQL yourself. In `sql/`:
 
 ```powershell
-psql -U postgres -d orgtrack -f setup-local.sql
+psql -U postgres -d quorum -f setup-local.sql
 ```
 
 ## Sample users

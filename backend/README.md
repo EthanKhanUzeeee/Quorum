@@ -25,7 +25,7 @@ Use `pnpm build` to compile to `dist/` and `pnpm start` to run the compiled API.
 ## Budget templates
 
 Download the budget or liquidation workbook from `/api/templates/budget.xlsx`
-or `/api/templates/liquidation.xlsx`. In the `OrgTrack` sheet, replace the three
+or `/api/templates/liquidation.xlsx`. In the `Quorum` sheet, replace the three
 examples with your rows and keep the header
 `type, particular, category, quantity, unit_price`. Use the dropdowns to select
 a type and category. Enter quantity as a number and unit price in pesos, such as
@@ -49,7 +49,7 @@ Set these values in the backend environment and restart the backend.
 
 - `R2_ACCOUNT_ID` is the Cloudflare account ID shown in the dashboard.
 - `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` come from the R2 credentials.
-- `R2_BUCKET` is the bucket name. It defaults to `orgtrack-files`.
+- `R2_BUCKET` is the bucket name. It defaults to `quorum-files`.
 
 Clients download files through the Quorum API using their session cookie.
 
@@ -74,14 +74,14 @@ and officers on their first sign-in if they are new to the roster.
 ## Sign in locally without Google
 
 Set `DEV_LOGIN=true` in the local backend environment and restart the API. Send
-`POST /api/auth/dev-login` with `Content-Type: application/json`, `X-OrgTrack: 1`,
+`POST /api/auth/dev-login` with `Content-Type: application/json`, `X-Quorum: 1`,
 and a JSON body containing `email`. Use an active roster email from the development
 seed or an XU address configured in `ADMIN_EMAILS`. The API sets the session cookie
 on a successful response. The route is available only outside production.
 
 ## API
 
-Authenticated endpoints use the session cookie. Send `X-OrgTrack: 1` with every `POST`, `PUT`, `PATCH`, and `DELETE`.
+Authenticated endpoints use the session cookie. Send `X-Quorum: 1` with every `POST`, `PUT`, `PATCH`, and `DELETE`.
 
 - `GET /api/health` checks whether the API is running without requiring sign-in.
 - `POST /api/auth/google` signs a roster user in with a Google ID token in `credential`.

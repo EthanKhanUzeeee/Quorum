@@ -29,7 +29,7 @@ test("combines the Manila agenda, project cards, compliance and latest ledger en
       (5, 'pre', 'president', '2026-12-15', 3)`);
 
     await request(app).get("/api/dashboard").expect(401);
-    const treasurer = request.agent(app).set("X-OrgTrack", "1");
+    const treasurer = request.agent(app).set("X-Quorum", "1");
     await treasurer.post("/api/auth/dev-login").send({ email: "treasurer.sample@my.xu.edu.ph" }).expect(200);
     for (let entry = 0; entry < 5; entry++) {
       await treasurer.post("/api/ledger/entries").send({
@@ -38,7 +38,7 @@ test("combines the Manila agenda, project cards, compliance and latest ledger en
       }).expect(201);
     }
 
-    const member = request.agent(app).set("X-OrgTrack", "1");
+    const member = request.agent(app).set("X-Quorum", "1");
     await member.post("/api/auth/dev-login").send({ email: "member.sample@my.xu.edu.ph" }).expect(200);
     const { body } = await member.get("/api/dashboard").expect(200);
     const { body: summary } = await member.get("/api/ledger/summary").expect(200);

@@ -3,7 +3,7 @@ import { useSyncExternalStore } from 'react';
 export type Theme = 'light' | 'dark';
 
 // The inline script in index.html repeats this key and rule to set the theme before first paint.
-const THEME_KEY = 'orgtrack-theme';
+const THEME_KEY = 'quorum-theme';
 
 // Only set when storage refuses the write, so the pick still holds until a reload.
 let unsavedChoice: Theme | null = null;

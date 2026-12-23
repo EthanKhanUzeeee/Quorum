@@ -40,7 +40,7 @@ const envSchema = z
     R2_ACCOUNT_ID: optionalText,
     R2_ACCESS_KEY_ID: optionalText,
     R2_SECRET_ACCESS_KEY: optionalText,
-    R2_BUCKET: z.string().min(1).default("orgtrack-files"),
+    R2_BUCKET: z.string().min(1).default("quorum-files"),
   })
   .superRefine((env, ctx) => {
     if (env.NODE_ENV === "production" && env.SESSION_SECRET.length < 32) {

@@ -6,8 +6,8 @@ v0 — 2026-12-15 — first contract, written with the owner's interview answers
 - Base path `/api`. JSON in and out, camelCase keys. Dates `YYYY-MM-DD`, times ISO 8601 UTC.
 - Money: integer centavos, keys end in `Centavos` (₱1,234.50 = `123450`). Currency PHP only. Never floats.
 - Dev: Vite proxies `/api` to the backend (`http://localhost:3001`), so the browser sees one origin.
-- Auth: httpOnly cookie `orgtrack_session` (signed JWT HS256, `SESSION_SECRET`, 7 days, `SameSite=Lax`; `Secure` in production). Payload `{ sub: userId }` only; roles are re-read from the database on every request.
-- CSRF: every POST/PUT/PATCH/DELETE must send header `X-OrgTrack: 1`; otherwise `403 CSRF`.
+- Auth: httpOnly cookie `quorum_session` (signed JWT HS256, `SESSION_SECRET`, 7 days, `SameSite=Lax`; `Secure` in production). Payload `{ sub: userId }` only; roles are re-read from the database on every request.
+- CSRF: every POST/PUT/PATCH/DELETE must send header `X-Quorum: 1`; otherwise `403 CSRF`.
 - Lists: `?page=1&pageSize=25` (max 100) → `{ items: T[], page, pageSize, total }`.
 - Errors: `{ "error": { "code": string, "message": string, "fields"?: { [field]: string } } }`
   | status | code |
@@ -130,7 +130,7 @@ type Extraction = { id: number; projectId: number; documentId: number | null; ki
 - Any order. `:package` is `pre` or `post`.
 
 ## Templates and extractions
-- `GET /api/templates/budget.xlsx`, `GET /api/templates/liquidation.xlsx` → generated workbook, one sheet `OrgTrack`, header row:
+- `GET /api/templates/budget.xlsx`, `GET /api/templates/liquidation.xlsx` → generated workbook, one sheet `Quorum` (uploads also accept the old sheet name `OrgTrack`, else the first sheet), header row:
   `type | particular | category | quantity | unit_price` with 3 example rows and a data-validation list for `type` and `category`.
   CSV uses the same header. `unit_price` in pesos (e.g. `150.50`); parser converts to centavos; `amountCentavos = round(quantity × unitPrice)`.
 - Row `type`: `funding` (money coming in: dues, raised funds, counterparts, grants), `expense`, `returned` (unspent cash returned; liquidation only).

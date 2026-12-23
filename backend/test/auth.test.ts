@@ -22,7 +22,7 @@ const authEnv = {
   SESSION_SECRET: "test-session-key-for-auth-fixtures",
   ADMIN_EMAILS: "  Bootstrap@My.XU.Edu.Ph , DISABLED@XU.EDU.PH  ",
 };
-const csrfHeader = "X-OrgTrack";
+const csrfHeader = "X-Quorum";
 const googleLoginPath = "/api/auth/google";
 const devLoginPath = "/api/auth/dev-login";
 const mePath = "/api/auth/me";
@@ -41,7 +41,7 @@ function sessionCookie(response: request.Response): string {
 
 function expectClearedCookie(response: request.Response) {
   expect(setCookie(response)).toMatch(
-    /^orgtrack_session=; Path=\/; Expires=Thu, 01 Jan 1970/,
+    /^quorum_session=; Path=\/; Expires=Thu, 01 Jan 1970/,
   );
 }
 
@@ -284,7 +284,7 @@ describe("auth routes", () => {
     expect(setCookie(login)).not.toContain("Secure");
     const cookie = sessionCookie(login);
     const { payload, protectedHeader } = await jwtVerify(
-      cookie.slice("orgtrack_session=".length),
+      cookie.slice("quorum_session=".length),
       sessionKey,
     );
     expect(protectedHeader.alg).toBe("HS256");
@@ -325,7 +325,7 @@ describe("auth routes", () => {
     expectClearedCookie(missing);
     for (const cookie of [
       `${sessionCookie(login)}x`,
-      `orgtrack_session=${expired}`,
+      `quorum_session=${expired}`,
     ]) {
       const response = await api.get(mePath).set("Cookie", cookie).expect(401);
       expect(response.body.error.code).toBe("UNAUTHENTICATED");

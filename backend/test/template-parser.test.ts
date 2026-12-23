@@ -19,7 +19,7 @@ test("parses the named worksheet and uses cached formula results", async () => {
   ]);
 });
 
-test("falls back to the first worksheet when OrgTrack is absent", async () => {
+test("falls back to the first worksheet when Quorum is absent", async () => {
   const book = new Workbook();
   const first = book.addWorksheet("First");
   first.addRows([
@@ -54,7 +54,7 @@ test("skips reversal rows in both XLSX and CSV with a row warning", async () => 
     ["expense", "Supplies", "fees", 1, 50],
   ];
   const workbook = new Workbook();
-  workbook.addWorksheet("OrgTrack").addRows(rows);
+  workbook.addWorksheet("Quorum").addRows(rows);
   const spreadsheets = [
     { name: "liquidation.xlsx", contents: Buffer.from(await workbook.xlsx.writeBuffer()) },
     { name: "liquidation.csv", contents: Buffer.from(rows.map((row) => row.join(",")).join("\n")) },
@@ -81,7 +81,7 @@ test.each(["budget", "liquidation"] as const)("builds a usable %s workbook with 
   const contents = await buildTemplate(kind);
   const workbook = new Workbook();
   await workbook.xlsx.load(Uint8Array.from(contents).buffer);
-  expect(workbook.worksheets.map(({ name }) => name)).toEqual(["OrgTrack"]);
+  expect(workbook.worksheets.map(({ name }) => name)).toEqual(["Quorum"]);
   const sheet = workbook.worksheets[0];
   const { rows, warnings } = await parseTemplate(contents, `${kind}.xlsx`, kind);
   expect(rows).toHaveLength(3);

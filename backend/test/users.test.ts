@@ -19,9 +19,9 @@ test("manages the roster, filters users, and keeps an active admin", async () =>
          ('officer@xu.edu.ph', ARRAY['officer'])
        RETURNING id`,
     );
-    const adminApi = request.agent(app).set("X-OrgTrack", "1");
-    const memberApi = request.agent(app).set("X-OrgTrack", "1");
-    const officerApi = request.agent(app).set("X-OrgTrack", "1");
+    const adminApi = request.agent(app).set("X-Quorum", "1");
+    const memberApi = request.agent(app).set("X-Quorum", "1");
+    const officerApi = request.agent(app).set("X-Quorum", "1");
     await adminApi
       .post("/api/auth/dev-login")
       .send({ email: "admin@xu.edu.ph" })

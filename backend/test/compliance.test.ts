@@ -35,7 +35,7 @@ test("places term projects once in priority order and reports progress for their
       VALUES (5, 'liquidation', 'confirmed', 1, '{"rows":[]}')`);
 
     await request(app).get("/api/compliance").expect(401);
-    const member = request.agent(app).set("X-OrgTrack", "1");
+    const member = request.agent(app).set("X-Quorum", "1");
     await member.post("/api/auth/dev-login").send({ email: "member@xu.edu.ph" }).expect(200);
     const { body } = await member.get("/api/compliance").expect(200);
     expect(body.columns).toMatchObject([

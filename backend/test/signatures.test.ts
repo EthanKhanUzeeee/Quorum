@@ -20,8 +20,8 @@ test("upserts and undoes signatures, and locks only the latest documents in the 
     await db.query("INSERT INTO terms (id, label) VALUES (1, 'Fall')");
     await db.query(`INSERT INTO projects (id, title, term_id, created_by, head_id, status)
       VALUES (1, 'Workshop', 1, 1, 1, 'post_event')`);
-    const head = request.agent(app).set("X-OrgTrack", "1");
-    const member = request.agent(app).set("X-OrgTrack", "1");
+    const head = request.agent(app).set("X-Quorum", "1");
+    const member = request.agent(app).set("X-Quorum", "1");
     await head.post("/api/auth/dev-login").send({ email: "head@xu.edu.ph" }).expect(200);
     await member.post("/api/auth/dev-login").send({ email: "member@xu.edu.ph" }).expect(200);
 

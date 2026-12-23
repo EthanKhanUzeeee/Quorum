@@ -20,7 +20,7 @@ test("sample users can read the seeded API and member writes respect role and he
   });
   try {
     const login = async (email: string) => {
-      const agent = request.agent(app).set("X-OrgTrack", "1");
+      const agent = request.agent(app).set("X-Quorum", "1");
       const { body } = await agent.post("/api/auth/dev-login").send({ email }).expect(200);
       expect(body.user.email).toBe(email);
       return agent;

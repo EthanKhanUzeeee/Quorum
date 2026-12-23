@@ -20,13 +20,13 @@ test.each(['post', 'put', 'patch', 'delete'] as const)('%s sends the CSRF header
   expect(url).toBe('/api/things');
   expect(init?.method).toBe(verb.toUpperCase());
   expect(init?.credentials).toBe('include');
-  expect(new Headers(init?.headers).get('X-OrgTrack')).toBe('1');
+  expect(new Headers(init?.headers).get('X-Quorum')).toBe('1');
 });
 
 test('get has no CSRF header', async () => {
   const fetchMock = mockFetch(() => Response.json({ items: [] }));
   await expect(api.get('/things')).resolves.toEqual({ items: [] });
-  expect(new Headers(fetchMock.mock.calls[0][1]?.headers).has('X-OrgTrack')).toBe(false);
+  expect(new Headers(fetchMock.mock.calls[0][1]?.headers).has('X-Quorum')).toBe(false);
 });
 
 test('sends JSON bodies', async () => {
@@ -44,7 +44,7 @@ test('upload leaves the multipart content type to the browser', async () => {
   const init = fetchMock.mock.calls[0][1];
   expect(init?.body).toBe(form);
   expect(new Headers(init?.headers).has('Content-Type')).toBe(false);
-  expect(new Headers(init?.headers).get('X-OrgTrack')).toBe('1');
+  expect(new Headers(init?.headers).get('X-Quorum')).toBe('1');
 });
 
 test('returns nothing for 204', async () => {

@@ -31,7 +31,7 @@ test('is dark by default, whatever the device says', () => {
 });
 
 test('a saved choice wins', () => {
-  localStorage.setItem('orgtrack-theme', 'light');
+  localStorage.setItem('quorum-theme', 'light');
   mockDevice(true);
   stop = watchTheme();
   expect(theme()).toBe('light');
@@ -41,7 +41,7 @@ test('picking a theme applies and stores it', () => {
   mockDevice(false);
   setTheme('light');
   expect(theme()).toBe('light');
-  expect(localStorage.getItem('orgtrack-theme')).toBe('light');
+  expect(localStorage.getItem('quorum-theme')).toBe('light');
 });
 
 test('storage that throws keeps the pick until reload without breaking', () => {

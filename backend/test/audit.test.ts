@@ -31,7 +31,7 @@ beforeAll(async () => {
     (4, 'member@xu.edu.ph', 'Member', ARRAY['member'])`);
   [treasurer, officer, head, member] = await Promise.all(
     ["treasurer", "officer", "head", "member"].map(async (name) => {
-      const agent = request.agent(setup.app).set("X-OrgTrack", "1");
+      const agent = request.agent(setup.app).set("X-Quorum", "1");
       await agent.post("/api/auth/dev-login").send({ email: `${name}@xu.edu.ph` }).expect(200);
       return agent;
     }),

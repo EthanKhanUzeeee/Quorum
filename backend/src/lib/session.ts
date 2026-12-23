@@ -1,7 +1,7 @@
 import type { CookieOptions, Request, Response } from "express";
 import { SignJWT, jwtVerify } from "jose";
 
-const cookieName = "orgtrack_session";
+const cookieName = "quorum_session";
 const sessionLifetimeSeconds = 7 * 24 * 60 * 60;
 
 export function createSession(secret: string | undefined, secure: boolean) {

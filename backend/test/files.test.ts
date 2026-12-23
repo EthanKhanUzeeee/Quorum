@@ -21,7 +21,7 @@ let app: Awaited<ReturnType<typeof createTestApp>>["app"];
 let db: Database;
 
 beforeAll(async () => {
-  directory = await mkdtemp(join(tmpdir(), "orgtrack-files-"));
+  directory = await mkdtemp(join(tmpdir(), "quorum-files-"));
   storage = new LocalStorage(directory);
   ({ app, db } = await createTestApp({
     storage,
@@ -54,7 +54,7 @@ afterAll(async () => {
 });
 
 async function signIn(name: string) {
-  const api = request.agent(app).set("X-OrgTrack", "1");
+  const api = request.agent(app).set("X-Quorum", "1");
   await api.post("/api/auth/dev-login").send({ email: `${name}@xu.edu.ph` }).expect(200);
   return api;
 }
@@ -64,7 +64,7 @@ test("uploads a file and streams the original bytes to a signed-in member", asyn
   const member = await signIn("member");
   const content = "name,amount\nProject A,123\n";
   const bytes = Buffer.from(content);
-  await request(app).post("/api/files").set("X-OrgTrack", "1").attach("file", bytes, "roster.csv").expect(401);
+  await request(app).post("/api/files").set("X-Quorum", "1").attach("file", bytes, "roster.csv").expect(401);
   await member.post("/api/files").attach("file", bytes, "roster.csv").expect(403);
   const { body: file } = await officer.post("/api/files")
     .attach("file", bytes, { filename: "roster.csv", contentType: "text/html" })

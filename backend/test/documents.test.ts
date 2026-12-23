@@ -30,7 +30,7 @@ beforeAll(async () => {
   );
   await db.query("INSERT INTO terms (id, label, is_current) VALUES (1, 'Current term', true)");
   async function login(name: string) {
-    const agent = request.agent(testApp.app).set("X-OrgTrack", "1");
+    const agent = request.agent(testApp.app).set("X-Quorum", "1");
     await agent.post("/api/auth/dev-login").send({ email: `${name}@xu.edu.ph` }).expect(200);
     return agent;
   }

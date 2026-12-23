@@ -49,7 +49,7 @@ async function request<T>(
 ): Promise<T> {
   const isForm = body instanceof FormData;
   const headers: Record<string, string> = { Accept: 'application/json' };
-  if (method !== 'GET') headers['X-OrgTrack'] = '1';
+  if (method !== 'GET') headers['X-Quorum'] = '1';
   // For multipart the browser must set Content-Type itself, because it includes the boundary.
   if (body !== undefined && !isForm) headers['Content-Type'] = 'application/json';
 

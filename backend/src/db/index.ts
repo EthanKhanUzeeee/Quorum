@@ -22,14 +22,14 @@ function transactionScope(query: Db["query"]): Db {
     query,
     tx<T>(fn: (q: Db) => Promise<T>) {
       const work = pending.then(async () => {
-        await query("SAVEPOINT orgtrack_nested");
+        await query("SAVEPOINT quorum_nested");
         try {
           return await fn(transactionScope(query));
         } catch (error) {
-          await query("ROLLBACK TO SAVEPOINT orgtrack_nested");
+          await query("ROLLBACK TO SAVEPOINT quorum_nested");
           throw error;
         } finally {
-          await query("RELEASE SAVEPOINT orgtrack_nested");
+          await query("RELEASE SAVEPOINT quorum_nested");
         }
       });
       pending = work.catch(() => undefined);

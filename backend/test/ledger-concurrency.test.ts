@@ -13,7 +13,7 @@ beforeAll(async () => {
     authEnv: { DEV_LOGIN: "true", SESSION_SECRET: "ledger-concurrency-test-value" },
   });
   db = fixture.db;
-  agent = request.agent(fixture.app).set("X-OrgTrack", "1");
+  agent = request.agent(fixture.app).set("X-Quorum", "1");
   await agent.post("/api/auth/dev-login").send({ email: "treasurer.sample@my.xu.edu.ph" }).expect(200);
 });
 

@@ -125,13 +125,13 @@ test('the sidebar and More sheet toggles flip the theme and store it', async () 
   renderAt('/');
   await user.click((await sidebar()).getByRole('button', { name: 'Dark mode' }));
   expect(document.documentElement.dataset.theme).toBe('dark');
-  expect(localStorage.getItem('orgtrack-theme')).toBe('dark');
+  expect(localStorage.getItem('quorum-theme')).toBe('dark');
 
   await user.click(screen.getByRole('button', { name: 'More' }));
   const sheet = within(screen.getByRole('dialog', { name: 'More' }));
   await user.click(sheet.getByRole('button', { name: 'Light mode' }));
   expect(document.documentElement.dataset.theme).toBe('light');
-  expect(localStorage.getItem('orgtrack-theme')).toBe('light');
+  expect(localStorage.getItem('quorum-theme')).toBe('light');
 });
 
 test('a 401 from any request signs the user out', async () => {

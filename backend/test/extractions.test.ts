@@ -39,7 +39,7 @@ beforeAll(async () => {
     (3, 1, 'Other project', 1, 2, 'draft')`);
   await db.query("INSERT INTO reserves (project_id, amount_centavos) VALUES (1, 7500), (2, 500)");
   const agents = await Promise.all(["treasurer", "head", "member"].map(async (name) => {
-    const agent = request.agent(app).set("X-OrgTrack", "1");
+    const agent = request.agent(app).set("X-Quorum", "1");
     await agent.post("/api/auth/dev-login").send({ email: `${name}@xu.edu.ph` }).expect(200);
     return agent;
   }));
