@@ -1,6 +1,6 @@
 # frontend
 
-The OpenQuorum website: dashboard, ledger, projects, compliance board and admin pages.
+The Quorum website: dashboard, ledger, projects, compliance board and admin pages.
 
 > Status: every screen is built. Sign-in, navigation, permissions, ledger, projects, compliance and admin work.
 

@@ -53,7 +53,7 @@ test('shows the wordmark, the instruction and the four sample users', async () =
   mockApi(success);
   renderPage();
   await memberButton();
-  expect(screen.getByRole('heading', { name: 'OpenQuorum' })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'Quorum' })).toBeInTheDocument();
   expect(screen.getByText('Sign in with your XU Google account')).toBeInTheDocument();
   expect(screen.getAllByRole('button', { name: /^Sign in as/ })).toHaveLength(4);
 });

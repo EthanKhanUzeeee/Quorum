@@ -129,7 +129,7 @@ export function SignInPage() {
     <main className="flex min-h-dvh items-center justify-center p-4">
       <Card className="flex w-full max-w-sm flex-col items-center gap-4 text-center">
         <h1 className="font-display text-[32px] font-bold tracking-[-0.03em] text-navy">
-          OpenQuorum
+          Quorum
         </h1>
         <div aria-hidden className="h-1 w-12 rounded-full bg-blue" />
         <p className="text-base text-ink-2">Sign in with your XU Google account</p>

@@ -13,7 +13,7 @@ export function Sidebar({ user }: { user: User }) {
       aria-label="Sidebar"
       className="fixed inset-y-0 left-0 hidden w-62 flex-col gap-8 overflow-y-auto bg-sidebar p-4 text-ink md:flex"
     >
-      <p className="font-display px-4 pt-2 text-xl font-semibold">OpenQuorum</p>
+      <p className="font-display px-4 pt-2 text-xl font-semibold">Quorum</p>
       <nav aria-label="Main" className="flex flex-col gap-1">
         {items.map(({ to, label, icon: Icon }) => (
           <NavLink
