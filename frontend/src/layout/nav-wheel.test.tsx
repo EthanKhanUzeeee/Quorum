@@ -38,22 +38,9 @@ const offset = (name: string) => Number(link(name).dataset.offset);
 const path = () => screen.getByTestId('path').textContent;
 const scroll = (deltaY: number) => fireEvent.wheel(screen.getByTestId('panel'), { deltaY });
 
-/** The segments of one ring that wear this color. */
-function segments(ring: number, color: string) {
-  return [...document.querySelectorAll(`circle[data-ring="${ring}"].${color}`)].map((circle) =>
-    Number(circle.getAttribute('data-segment')),
-  );
-}
-
-/** The odd block of both rings: one orange among purple outside, one purple among orange inside. */
-function oddBlock() {
-  const outer = segments(72, 'stroke-blue');
-  expect(outer).toHaveLength(1);
-  expect(segments(72, 'stroke-wheel-purple')).toHaveLength(11);
-  expect(segments(52, 'stroke-wheel-purple')).toEqual(outer);
-  expect(segments(52, 'stroke-blue')).toHaveLength(11);
-  return outer[0];
-}
+/** How many seats of one ring wear this color. */
+const seats = (ring: number, color: string) =>
+  document.querySelectorAll(`circle[data-ring="${ring}"].${color}`).length;
 
 test('each page is one link, the current one marked', () => {
   renderWheel('/ledger');
@@ -82,28 +69,30 @@ test('copies fill the wheel without being tabbable', () => {
   for (const copy of copies) expect(copy).toHaveAttribute('tabindex', '-1');
 });
 
-test('the current pill is orange and every other pill is purple', () => {
+test('the current item is told apart by size, weight and an ink bubble', () => {
   renderWheel('/ledger');
-  const pill = (name: string) => link(name).firstElementChild;
-  expect(pill('Ledger')).toHaveClass('bg-blue', 'text-on-accent');
+  const item = (name: string) => link(name).firstElementChild as HTMLElement;
+  const bubble = (name: string) => item(name).querySelector('[data-part="bubble"]');
+  expect(item('Ledger')).toHaveClass('scale-115', 'font-semibold', 'text-base');
+  expect(bubble('Ledger')).toHaveClass('bg-ink', 'text-page');
   for (const name of ['Dashboard', 'Projects', 'Compliance']) {
-    expect(pill(name)).toHaveClass('bg-wheel-purple', 'text-white');
-    expect(pill(name)).not.toHaveClass('bg-blue');
+    expect(item(name)).not.toHaveClass('scale-115');
+    expect(item(name)).not.toHaveClass('font-semibold');
+    expect(item(name)).toHaveClass('group-hover:scale-106', 'group-focus-visible:scale-106');
+    expect(bubble(name)).toHaveClass('bg-surface');
   }
   scroll(100);
-  expect(pill('Projects')).toHaveClass('bg-blue');
-  expect(pill('Ledger')).toHaveClass('bg-wheel-purple');
+  expect(bubble('Projects')).toHaveClass('bg-ink');
+  expect(bubble('Ledger')).toHaveClass('bg-surface');
 });
 
-test('every pill at rest is solid, and the current one is bold as well as orange', () => {
+test('every item at rest is solid', () => {
   renderWheel('/ledger');
-  const pills = [
+  const links = [
     ...screen.getByRole('navigation', { name: 'Menu wheel' }).querySelectorAll('a'),
   ].filter((a) => Math.abs(Number(a.dataset.offset)) <= 2);
-  expect(pills.length).toBeGreaterThan(4);
-  for (const pill of pills) expect(pill.style.opacity).toBe('1');
-  expect(link('Ledger').firstElementChild).toHaveClass('font-semibold');
-  expect(link('Projects').firstElementChild).not.toHaveClass('font-semibold');
+  expect(links.length).toBeGreaterThan(4);
+  for (const a of links) expect(a.style.opacity).toBe('1');
 });
 
 test('scrolling the open wheel steps to the next or previous page', () => {
@@ -119,17 +108,24 @@ test('scrolling the open wheel steps to the next or previous page', () => {
   expect(offset('Compliance')).toBe(0);
 });
 
-test('the odd block moves one visible step the way the pills travel, and cycles', () => {
+test('the rings turn opposite ways and keep their colors, and the pointer stays put', () => {
   renderWheel();
-  // Segments 3 to 8 are the left half of the ring, the half on screen.
-  const seen = [oddBlock()];
-  for (let step = 0; step < 7; step++) {
-    scroll(100);
-    seen.push(oddBlock());
-  }
-  expect(seen).toEqual([6, 7, 8, 3, 4, 5, 6, 7]);
-  scroll(-100);
-  expect(oddBlock()).toBe(6);
+  const check = () => {
+    expect(seats(72, 'stroke-logo-orange')).toBe(6);
+    expect(seats(72, 'stroke-logo-purple')).toBe(2);
+    expect(seats(52, 'stroke-logo-orange')).toBe(3);
+    expect(seats(52, 'stroke-logo-purple')).toBe(1);
+  };
+  check();
+  expect(document.querySelector('circle[data-ring="72"]')?.parentElement).toHaveClass('wheel-turn');
+  expect(document.querySelector('circle[data-ring="52"]')?.parentElement).toHaveClass(
+    'wheel-turn-back',
+  );
+  const pointer = screen.getByTestId('wheel-pointer');
+  expect(pointer).toHaveClass('fill-logo-handle');
+  expect(pointer.closest('.wheel-turn, .wheel-turn-back')).toBeNull();
+  scroll(100);
+  check();
 });
 
 test('scrolling passes Admin by, and clicking it still works', async () => {

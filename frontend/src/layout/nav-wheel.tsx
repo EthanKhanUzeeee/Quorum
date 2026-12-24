@@ -11,13 +11,15 @@ const REACH = 3;
 const SMALL_DELTA_STEP = 80;
 /** Time constant of the glide. */
 const EASE_MS = 170;
-/** Ring segments 3 to 8 are the left half, the part on screen, numbered from the bottom up. */
-const FIRST_VISIBLE = 3;
-const VISIBLE = 6;
+/** Degrees of empty space between two seats of a ring. */
+const SEAT_GAP = 7;
+/** Seats and colors follow the logo's two rings; the inner ring turns the other way. */
 const rings = [
-  { radius: 72, width: 12, base: 'stroke-wheel-purple', odd: 'stroke-blue' },
-  { radius: 52, width: 10, base: 'stroke-blue', odd: 'stroke-wheel-purple' },
+  { radius: 72, width: 12, seats: 8, purple: [1, 2], turn: 'wheel-turn' },
+  { radius: 52, width: 10, seats: 4, purple: [1], turn: 'wheel-turn-back' },
 ];
+/** The logo's handle lying at 9 o'clock: 14 wide at the hub, 24 at the outer end, corners rounded. */
+const POINTER = 'M-37.5 -5.5L-90.5 -10.5L-90.5 10.5L-37.5 5.5Z';
 
 /**
  * Solid up to two steps from 9 o'clock, so every label at rest is readable; gone before the ends of
@@ -49,8 +51,6 @@ export function NavWheel({ items, panelRef, open, onRingClick, onPick }: Props) 
   const section = `/${pathname.split('/')[1] ?? ''}`;
   const activeIndex = items.findIndex((item) => item.to === section);
   const [position, setPosition] = useState(Math.max(activeIndex, 0));
-  /** The item the wheel is turning to; the ring colors follow it. */
-  const [turn, setTurn] = useState(position);
   const current = useRef(position);
   const target = useRef(position);
   const frame = useRef(0);
@@ -82,7 +82,6 @@ export function NavWheel({ items, panelRef, open, onRingClick, onPick }: Props) 
   const moveTo = useCallback(
     (slot: number) => {
       target.current = slot;
-      setTurn(slot);
       glide();
     },
     [glide],
@@ -175,11 +174,11 @@ export function NavWheel({ items, panelRef, open, onRingClick, onPick }: Props) 
           onPick?.();
         }}
         className={cx(
-          'group absolute block h-11 w-35 -translate-y-1/2 cursor-pointer rounded-full outline-none hover:z-10 hover:opacity-100! focus-visible:z-10 focus-visible:opacity-100!',
+          'group absolute block h-11 w-38 -translate-y-1/2 cursor-pointer rounded-full outline-none hover:z-10 hover:opacity-100! focus-visible:z-10 focus-visible:opacity-100!',
           open && 'pointer-events-auto',
         )}
         style={{
-          left: `${44 + 180 * (1 - Math.cos(radians))}px`,
+          left: `${40 + 180 * (1 - Math.cos(radians))}px`,
           top: `calc(50% + min(200px, 45cqh) * ${Math.sin(radians).toFixed(4)})`,
           opacity: fade(offset),
           // Past the fade a pill would sit under its neighbour and steal its clicks.
@@ -187,19 +186,38 @@ export function NavWheel({ items, panelRef, open, onRingClick, onPick }: Props) 
         }}
       >
         {({ isActive }) => (
+          // Grows from the right, so a bigger item reaches away from the rings, not into them.
           <span
             className={cx(
-              'wheel-pill flex h-11 items-center gap-2 rounded-full border px-3',
-              'group-hover:-translate-x-2 group-hover:scale-106 group-hover:border-ink group-hover:shadow-lg',
-              'group-focus-visible:-translate-x-2 group-focus-visible:scale-106 group-focus-visible:shadow-lg',
+              'wheel-pill flex h-11 origin-right items-center rounded-full',
+              'group-hover:shadow-lg group-focus-visible:shadow-lg',
               'group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-blue',
               isActive
-                ? 'border-blue bg-blue font-semibold text-on-accent'
-                : 'border-wheel-purple bg-wheel-purple text-white',
+                ? '-translate-x-2 scale-115 text-base font-semibold text-ink group-hover:-translate-x-3 group-hover:scale-118 group-focus-visible:-translate-x-3 group-focus-visible:scale-118'
+                : 'text-sm text-ink-2 group-hover:-translate-x-2 group-hover:scale-106 group-hover:text-ink group-focus-visible:-translate-x-2 group-focus-visible:scale-106 group-focus-visible:text-ink',
             )}
           >
-            <Icon aria-hidden size={24} strokeWidth={1.5} />
-            {label}
+            <span
+              data-part="bubble"
+              className={cx(
+                'wheel-pill relative flex size-11 shrink-0 items-center justify-center rounded-full border',
+                isActive
+                  ? 'border-ink bg-ink text-page'
+                  : 'border-line-strong bg-surface group-hover:border-ink',
+              )}
+            >
+              <Icon aria-hidden size={24} strokeWidth={1.5} />
+            </span>
+            {/* Tucked under the bubble, so the two read as one piece. */}
+            <span
+              data-part="bar"
+              className={cx(
+                'wheel-pill -ml-2 flex h-9 min-w-0 flex-1 items-center rounded-r-full border border-l-0 bg-surface pr-2 pl-4',
+                isActive ? 'border-ink' : 'border-line-strong group-hover:border-ink',
+              )}
+            >
+              {label}
+            </span>
           </span>
         )}
       </NavLink>
@@ -214,9 +232,6 @@ export function NavWheel({ items, panelRef, open, onRingClick, onPick }: Props) 
     const offset = slot - position;
     if (Math.abs(offset - realOffsets[index]) > 0.5) copies.push(pill(index, offset, slot));
   }
-
-  // Each step hands the odd color to the next block up or down, the way the pills travel.
-  const oddSegment = FIRST_VISIBLE + mod(turn + 3, VISIBLE);
 
   return (
     <nav
@@ -234,23 +249,31 @@ export function NavWheel({ items, panelRef, open, onRingClick, onPick }: Props) 
           !open && 'translate-x-10',
         )}
       >
-        <svg viewBox="-88 -88 176 176" className="h-full w-full">
-          {rings.map((ring) =>
-            Array.from({ length: 12 }, (_, segment) => (
-              <circle
-                key={`${ring.radius}-${segment}`}
-                data-ring={ring.radius}
-                data-segment={segment}
-                r={ring.radius}
-                fill="none"
-                className={cx('wheel-ring', segment === oddSegment ? ring.odd : ring.base)}
-                strokeWidth={ring.width}
-                pathLength={360}
-                strokeDasharray="23 337"
-                transform={`rotate(${segment * 30})`}
-              />
-            )),
-          )}
+        <svg viewBox="-88 -88 176 176" className="h-full w-full overflow-visible">
+          {rings.map(({ radius, width, seats, purple, turn }) => (
+            <g key={radius} className={turn}>
+              {Array.from({ length: seats }, (_, seat) => (
+                <circle
+                  key={seat}
+                  data-ring={radius}
+                  r={radius}
+                  fill="none"
+                  className={purple.includes(seat) ? 'stroke-logo-purple' : 'stroke-logo-orange'}
+                  strokeWidth={width}
+                  pathLength={360}
+                  strokeDasharray={`${360 / seats - SEAT_GAP} ${360 - 360 / seats + SEAT_GAP}`}
+                  transform={`rotate(${(seat * 360) / seats})`}
+                />
+              ))}
+            </g>
+          ))}
+          <path
+            data-testid="wheel-pointer"
+            d={POINTER}
+            className="fill-logo-handle stroke-logo-handle"
+            strokeWidth={3}
+            strokeLinejoin="round"
+          />
         </svg>
       </div>
       {/* Faded and pushed past the edge rather than hidden, so Tab still reaches the links. */}

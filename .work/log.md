@@ -232,3 +232,9 @@
 2026-12-24 14:37 | T034 | claude-builder | assumption | Section links stay bare on phones, so phone navigation is unchanged
 2026-12-24 14:37 | T034 | claude-builder | ready | fix pass: nine findings fixed, pnpm check passed, 151 tests; browser not verified
 2026-12-24 | T034 | hub | done | review PASS, fix pass from scouts, re-review PASS
+2026-12-24 14:45 | T035 | claude-builder | assumption | Wheel rings copy the logo layout (outer 8 seats/2 purple, inner 4/1), same colors in both themes
+2026-12-24 14:45 | T035 | claude-builder | assumption | Wedge reaches 4px past the ring circle, so about 52px shows when closed
+2026-12-24 14:45 | T035 | claude-builder | assumption | While Tab turns the wheel, the focused item sits by the wedge; the ink bubble stays on the current page
+2026-12-24 14:45 | T035 | claude-builder | assumption | On an address with no menu item the wedge stays and nothing is marked
+2026-12-24 14:45 | T035 | claude-builder | ready | pnpm check passed, 152 tests; browser not verified
+2026-12-24 | T035 | hub | done | review PASS, browser checked

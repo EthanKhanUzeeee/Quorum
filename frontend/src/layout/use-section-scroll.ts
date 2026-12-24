@@ -19,7 +19,7 @@ const SLACK = 20;
 
 export const sectionElementId = (id: SectionId) => `section-${id}`;
 
-/** `jump` scrolls on a replace; `focus` also moves focus, for a picked tab or pill. */
+/** `jump` scrolls on a replace; `focus` also moves focus, for a picked pill or the logo. */
 type NavState = { jump?: boolean; focus?: boolean; fromList?: boolean } | null;
 
 function scrollToSection(id: SectionId, behavior: ScrollBehavior) {

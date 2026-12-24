@@ -29,7 +29,7 @@ function OnePage() {
             <section
               id={sectionElementId(id)}
               aria-label={label}
-              // A picked tab or pill moves focus here, so reading and Tab carry on from it.
+              // A picked pill or the logo moves focus here, so reading and Tab carry on from it.
               tabIndex={-1}
               className="min-h-[calc(100dvh-4rem)] py-8 outline-none"
             >

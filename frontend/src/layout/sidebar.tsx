@@ -77,7 +77,7 @@ export function Sidebar({ user }: { user: User }) {
         if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
       }}
       className={cx(
-        'fixed top-1/2 right-0 z-40 hidden h-[min(480px,calc(100dvh-144px))] w-70 -translate-y-1/2 text-ink md:block',
+        'fixed top-1/2 right-0 z-40 hidden h-[min(480px,calc(100dvh-144px))] w-72 -translate-y-1/2 text-ink md:block',
         open ? 'pointer-events-auto' : 'pointer-events-none',
       )}
     >

@@ -67,9 +67,11 @@ function renderAt(path: string) {
 }
 
 const topBar = async () => {
-  const tabs = await screen.findByRole('navigation', { name: 'Main' });
-  return within(tabs.closest('header')!);
+  const logo = await screen.findByRole('link', { name: 'Quorum, go to Dashboard' });
+  return within(logo.closest('header')!);
 };
+
+const menu = () => within(screen.getByRole('navigation', { name: 'Menu wheel' }));
 
 test('a signed-out visitor is redirected to /sign-in', async () => {
   mockSession(null);
@@ -89,22 +91,21 @@ test('an admin can open admin routes and sees the Admin link', async () => {
   mockSession(userWith(['admin', 'officer']));
   renderAt('/admin');
   expect(await screen.findByRole('heading', { name: 'Admin' })).toBeInTheDocument();
-  expect((await topBar()).getByRole('link', { name: 'Admin' })).toHaveAttribute(
-    'aria-current',
-    'page',
-  );
+  expect(menu().getByRole('link', { name: 'Admin' })).toHaveAttribute('aria-current', 'page');
 });
 
-test('the top bar hides Admin from non-admins and names who is signed in', async () => {
+test('the top bar names who is signed in and has no page tabs', async () => {
   mockSession(userWith(['treasurer', 'officer']));
   renderAt('/');
   const bar = await topBar();
-  for (const name of ['Dashboard', 'Ledger', 'Projects', 'Compliance']) {
-    expect(bar.getByRole('link', { name })).toBeInTheDocument();
-  }
-  expect(bar.queryByRole('link', { name: 'Admin' })).not.toBeInTheDocument();
+  expect(bar.getAllByRole('link')).toHaveLength(1);
   expect(bar.getByText('Sam Sample')).toBeInTheDocument();
   expect(bar.getByText('treasurer · officer')).toBeInTheDocument();
+  expect(screen.queryByRole('navigation', { name: 'Main' })).not.toBeInTheDocument();
+  for (const name of ['Dashboard', 'Ledger', 'Projects', 'Compliance']) {
+    expect(menu().getByRole('link', { name })).toBeInTheDocument();
+  }
+  expect(menu().queryByRole('link', { name: 'Admin' })).not.toBeInTheDocument();
 });
 
 test('the More sheet holds Compliance and Sign out, and signing out leaves the app', async () => {

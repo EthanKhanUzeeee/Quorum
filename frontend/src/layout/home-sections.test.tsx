@@ -147,8 +147,8 @@ function renderAt(history: Entry | Entry[], role: Role = 'member') {
 
 const url = () => screen.getByTestId('url').textContent;
 const section = (name: string) => within(screen.getByRole('region', { name }));
-const topTab = (name: string) =>
-  within(screen.getByRole('navigation', { name: 'Main' })).getByRole('link', { name });
+const menuLink = (name: string) =>
+  within(screen.getByRole('navigation', { name: 'Menu wheel' })).getByRole('link', { name });
 
 /** jsdom lays nothing out, so say where the sections are with `name` at the top. */
 function place(name: string) {
@@ -170,11 +170,11 @@ function scrollBy(name: string) {
 
 const ready = () => screen.findByRole('region', { name: 'Compliance' });
 
-test('a picked tab or pill moves focus to its section; a wheel step does not', async () => {
+test('a picked pill moves focus to its section; a wheel step does not', async () => {
   const user = userEvent.setup();
   renderAt('/');
   await ready();
-  await user.click(topTab('Ledger'));
+  await user.click(menuLink('Ledger'));
   expect(document.activeElement).toBe(screen.getByRole('region', { name: 'Ledger' }));
 
   const dock = screen.getByTestId('wheel-dock');
@@ -209,13 +209,23 @@ test('picking Admin with the keyboard lets the wheel close too', async () => {
   expect(dock).toHaveAttribute('data-open', 'false');
 });
 
-test('a tab on a separate page moves focus to the section it opens', async () => {
+test('a pill on a separate page moves focus to the section it opens', async () => {
   const user = userEvent.setup();
   renderAt('/admin/roster', 'admin');
   await screen.findByRole('heading', { level: 1, name: 'Admin' });
-  await user.click(topTab('Ledger'));
+  await user.click(menuLink('Ledger'));
   await ready();
   expect(document.activeElement).toBe(screen.getByRole('region', { name: 'Ledger' }));
+});
+
+test('the logo leads to the dashboard section', async () => {
+  const user = userEvent.setup();
+  const { scrolledTo } = renderAt('/compliance');
+  await ready();
+  await user.click(screen.getByRole('link', { name: 'Quorum, go to Dashboard' }));
+  expect(url()).toBe('/');
+  expect(scrolledTo()).toBe('section-dashboard');
+  expect(document.activeElement).toBe(screen.getByRole('region', { name: 'Dashboard' }));
 });
 
 test('headings sit under their section headings', async () => {
@@ -333,7 +343,7 @@ test('the four sections are one page with one h1 on a wide screen', async () => 
     expect(section(name).getByRole('heading', { level: 2, name })).toBeInTheDocument();
   }
   expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
-  expect(topTab('Ledger')).toHaveAttribute('aria-current', 'page');
+  expect(menuLink('Ledger')).toHaveAttribute('aria-current', 'page');
 });
 
 test('a phone shows only the page in the address', async () => {
@@ -350,25 +360,25 @@ test('a phone shows only the page in the address', async () => {
   expect(requests('/api/ledger')).toEqual([]);
 });
 
-test('opening an address scrolls to its section, and so does a tab', async () => {
+test('opening an address scrolls to its section, and so does a pill', async () => {
   const user = userEvent.setup();
   const { scrolledTo } = renderAt('/compliance');
   await ready();
   expect(scrolledTo()).toBe('section-compliance');
 
-  await user.click(topTab('Ledger'));
+  await user.click(menuLink('Ledger'));
   expect(url()).toBe('/ledger');
   expect(scrolledTo()).toBe('section-ledger');
 });
 
-test('scrolling by hand moves the address and the current tab, replacing history', async () => {
+test('scrolling by hand moves the address and the current pill, replacing history', async () => {
   const { scrolls } = renderAt('/');
   await ready();
   const before = scrolls();
   scrollBy('Projects');
   await waitFor(() => expect(url()).toBe('/projects'));
   expect(screen.getByTestId('navigation')).toHaveTextContent('REPLACE');
-  expect(topTab('Projects')).toHaveAttribute('aria-current', 'page');
+  expect(menuLink('Projects')).toHaveAttribute('aria-current', 'page');
   // Following must not pull the page about.
   expect(scrolls()).toBe(before);
 });
@@ -408,7 +418,7 @@ test('each section keeps its own filters while the page is scrolled', async () =
   scrollBy('Compliance');
   await waitFor(() => expect(url()).toBe('/compliance?termId=1'));
 
-  await user.click(topTab('Projects'));
+  await user.click(menuLink('Projects'));
   expect(url()).toBe('/projects?status=in_progress');
   expect(scrolledTo()).toBe('section-projects');
 });

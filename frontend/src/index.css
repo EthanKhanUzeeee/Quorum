@@ -18,13 +18,14 @@
   --color-glass: rgb(255 255 255 / 0.8);
   --color-purple: #7c3aed;
   --color-purple-strong: #6d28d9;
-  /* Menu wheel pills and ring blocks: white text on it stays above 4.5:1. */
-  --color-wheel-purple: #6d28d9;
   --color-add: #15803d;
   --color-add-tint: #dcfce7;
   --color-deduct: #b91c1c;
   --color-deduct-tint: #fee2e2;
   --color-wait: #b45309;
+  /* The logo's seat colors, the same in both themes. */
+  --color-logo-orange: #ff5300;
+  --color-logo-purple: #7c4dff;
   /* The logo's handle: cream vanishes on white, so light mode draws it in ink. */
   --color-logo-handle: #0a0a0a;
 
@@ -66,7 +67,6 @@ html[data-theme='dark'] {
   --color-glass: rgb(42 18 10 / 0.72);
   --color-purple: #c4a2fc;
   --color-purple-strong: #a875ff;
-  --color-wheel-purple: #7c4dff;
   --color-add: #4ade80;
   --color-add-tint: #17352a;
   --color-deduct: #f87171;
@@ -97,8 +97,8 @@ html[data-theme='dark'] .bg-ink\/40 {
 }
 
 /*
- * The one exception (owner, 2026-12-24): the menu wheel. It slides in and out, its pills lift on
- * hover and focus, and its colors cross-fade.
+ * The one exception (owner, 2026-12-24): the menu wheel. It slides in and out, its items slide and
+ * grow on hover and focus, and its rings turn all the time.
  */
 @media (prefers-reduced-motion: no-preference) {
   .wheel-pill {
@@ -117,7 +117,17 @@ html[data-theme='dark'] .bg-ink\/40 {
       opacity 300ms ease-out !important;
   }
 
-  .wheel-ring {
-    transition: stroke 500ms ease !important;
+  .wheel-turn {
+    animation: wheel-turn 40s linear infinite !important;
+  }
+
+  .wheel-turn-back {
+    animation: wheel-turn 40s linear infinite reverse !important;
+  }
+}
+
+@keyframes wheel-turn {
+  to {
+    transform: rotate(360deg);
   }
 }
