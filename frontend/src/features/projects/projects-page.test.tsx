@@ -196,13 +196,7 @@ test('clicking the front folder plays the sequence, then opens its project', asy
 
   await wait(1199);
   expect(url()).toBe('/projects');
-  const papers = within(screen.getByRole('list', { name: 'Documents of Intramurals' }));
-  expect(papers.getAllByRole('listitem')).toHaveLength(6);
-  expect(papers.getByText('Project Proposal').closest('li')).toHaveTextContent('Approved');
-  expect(papers.getByText('Budget Proposal').closest('li')).toHaveTextContent('Missing');
-  expect(papers.getAllByRole('listitem').map((sheet) => parseInt(sheet.style.top))).toEqual([
-    0, 22, 44, 66, 88, 110,
-  ]);
+  expect(screen.queryByRole('list', { name: /Documents of/ })).not.toBeInTheDocument();
 
   await wait(1);
   expect(url()).toBe('/projects/4');

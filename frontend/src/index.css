@@ -184,7 +184,7 @@ html[data-theme='dark'] .bg-ink\/40 {
  * grow on hover and focus, and its rings turn all the time.
  */
 @media (prefers-reduced-motion: no-preference) {
-  /* The second exception: a picked folder pulling out, opening and its papers coming out. */
+  /* The second exception: a picked folder pulling out, and opening. */
   .folder-settle {
     transition:
       transform 380ms ease-out,

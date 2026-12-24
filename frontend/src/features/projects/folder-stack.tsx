@@ -23,7 +23,6 @@ import {
   STAGE_HEIGHT,
   type Pose,
 } from './folder-geometry';
-import { FolderPapers } from './folder-papers';
 import { ProjectCard } from './project-card';
 import { useStackPosition } from './use-stack-position';
 
@@ -32,7 +31,7 @@ const STEP_PX = 60;
 const WHEEL_IDLE_MS = 200;
 /** A press that moves less than this is still a click. */
 const CLICK_SLACK = 8;
-/** Pull out, cover open and papers up; then the project page opens. */
+/** Pull out and cover open; then the project page opens. */
 const SEQUENCE_MS = 1200;
 /** How long a cancelled folder takes to get back into the stack. */
 const CLOSE_MS = 450;
@@ -334,7 +333,6 @@ export function FolderStack({ projects }: { projects: Project[] }) {
                   {statusLabels[project.status]}
                 </span>
                 {out && <FolderBack width={width} />}
-                {open && <FolderPapers projectId={project.id} title={project.title} />}
                 <Link
                   ref={(link) => {
                     if (link) links.current.set(project.id, link);

@@ -9,7 +9,7 @@ export const DEPTH = 9;
 export const BELOW = 140;
 /** The highest the front folder rests, so that pulling it out always lifts it. */
 export const REST_TOP = 176;
-/** Where a pulled out folder's top sits, leaving room above it for the papers. */
+/** Where a pulled out folder's top sits, with room above it. */
 export const PULL_TOP = 136;
 /** How much of each paper shows above the one in front of it. */
 export const PAPER_STRIP = 22;

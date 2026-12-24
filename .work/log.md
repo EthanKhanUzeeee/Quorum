@@ -257,3 +257,4 @@
 2026-12-24 16:35 | T037 | claude-builder | assumption | folder status is its accessible description, not part of the name
 2026-12-24 16:35 | T037 | claude-builder | assumption | front folder rests 16px lower with a short stack
 2026-12-24 | T037 | hub | done | review PASS, browser checked
+2026-12-24 | T037 | hub | follow-up | owner meant the document papers, not the pile: reverted the fade (e57a043) and removed the papers; pnpm check 163 pass
