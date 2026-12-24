@@ -87,3 +87,13 @@ html[data-theme='dark'] .bg-ink\/40 {
   transition: none !important;
   scroll-behavior: auto !important;
 }
+
+/* The one exception (owner, 2026-12-24): menu wheel pills float out on hover and focus. */
+@media (prefers-reduced-motion: no-preference) {
+  .wheel-pill {
+    transition:
+      translate 150ms ease-out,
+      scale 150ms ease-out,
+      box-shadow 150ms ease-out !important;
+  }
+}

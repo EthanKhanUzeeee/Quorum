@@ -207,3 +207,11 @@
 - 2026-12-24 01:11 claude-builder T031 ready (retry1): logo diffed against reference by render, 1.5% pixel mismatch; purple now #7C4DFF
 2026-12-24 13:40 | T032 | hub | ready | pnpm check passed (113 tests), both themes checked in the browser
 2026-12-24 13:43 | T032 | hub | done | reviewer PASS
+2026-12-24 14:00 | T033 | claude-builder | start | effort medium
+2026-12-24 13:52 | T033 | claude-builder | assumption | A scroll delta of 50px or more is one notch; smaller deltas add up to 80px per step
+2026-12-24 13:52 | T033 | claude-builder | assumption | Pills sit on a flattened arc so labels fit 280px; end pills may be slightly clipped
+2026-12-24 13:52 | T033 | claude-builder | assumption | Mouse press on a pill does not focus it
+2026-12-24 13:52 | T033 | claude-builder | assumption | Ctrl + wheel is left to browser zoom
+2026-12-24 13:52 | T033 | claude-builder | assumption | Wheel over the panel never scrolls the panel itself
+2026-12-24 13:52 | T033 | claude-builder | ready | pnpm check passed, 120 tests; browser layout not verified
+2026-12-24 14:12 | T033 | hub | done | review 1 FAIL (overlap, icon size), fixed, review 2 PASS

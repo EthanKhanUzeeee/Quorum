@@ -15,6 +15,18 @@ Object.defineProperty(globalThis, 'localStorage', {
   },
 });
 
+// jsdom has no matchMedia. Tests ask for reduced motion, so the menu wheel turns at once.
+Object.defineProperty(window, 'matchMedia', {
+  configurable: true,
+  writable: true,
+  value: (query: string) => ({
+    matches: query.includes('prefers-reduced-motion'),
+    media: query,
+    addEventListener: () => {},
+    removeEventListener: () => {},
+  }),
+});
+
 // Vitest globals are off, so Testing Library cannot register its own cleanup.
 afterEach(() => {
   cleanup();
