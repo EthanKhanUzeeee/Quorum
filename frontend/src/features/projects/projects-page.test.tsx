@@ -209,16 +209,14 @@ test('clicking the front folder plays the sequence, then opens its project', asy
   expect(screen.getByText('Project page')).toBeInTheDocument();
 });
 
-test('the other folders pile up under the pulled out one, and the stage keeps its height', async () => {
+test('the other folders fade where they stand, and the stage keeps its height', async () => {
   const card = await renderMoving([project, second, { ...second, id: 8, title: 'Fun Run' }]);
   const height = stage().style.height;
   const resting = top(card);
   fireEvent.click(card);
   expect(top(card)).toBeLessThan(resting);
   for (const name of [/Acquaintance/, /Fun Run/]) {
-    const piled = screen.getByRole('link', { name });
-    expect(piled.closest('li')!.style.transform).toContain('rotateX(-62deg)');
-    expect(top(piled)).toBeGreaterThan(top(card));
+    expect(screen.getByRole('link', { name }).closest('li')!.style.opacity).toBe('0');
   }
   expect(stage().style.height).toBe(height);
 });

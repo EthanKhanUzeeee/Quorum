@@ -257,3 +257,4 @@
 2026-12-24 16:35 | T037 | claude-builder | assumption | folder status is its accessible description, not part of the name
 2026-12-24 16:35 | T037 | claude-builder | assumption | front folder rests 16px lower with a short stack
 2026-12-24 | T037 | hub | done | review PASS, browser checked
+2026-12-24 | T037 | hub | follow-up | owner asked to remove the mini folder pile; others now fade in place; pnpm check 163 pass (an earlier run had the known ledger-actions 5s timeout under load)
