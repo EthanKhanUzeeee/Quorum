@@ -3,6 +3,7 @@ import { Button } from '../../components/button';
 import { SegmentedBar } from '../../components/segmented-bar';
 import { StatusDot } from '../../components/status-dot';
 import { cx, interactive, monoLabel } from '../../components/styles';
+import { Heading } from '../../components/page-title';
 import type { ComplianceCard as Card } from './api';
 
 export function ComplianceCard({ card, onAudit }: { card: Card; onAudit?: () => void }) {
@@ -14,7 +15,9 @@ export function ComplianceCard({ card, onAudit }: { card: Card; onAudit?: () => 
         to={`/projects/${card.id}`}
         className={cx('flex flex-col gap-3 rounded-2xl p-4', interactive)}
       >
-        <h3 className="text-base font-semibold break-words">{card.title}</h3>
+        <Heading level={3} className="text-base font-semibold break-words">
+          {card.title}
+        </Heading>
         <StatusDot status={card.status} />
         <span className="text-sm break-words text-ink-2">{card.head?.name ?? 'No head yet'}</span>
         <SegmentedBar done={segments.done} waiting={segments.waiting} total={segments.total} />

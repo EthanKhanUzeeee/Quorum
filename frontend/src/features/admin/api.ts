@@ -77,7 +77,7 @@ export function useAddTerm() {
 }
 
 export function useSetCurrentTerm() {
-  const refresh = useRefresh('terms', 'dashboard');
+  const refresh = useRefresh('terms', 'dashboard', 'compliance');
   return useMutation({
     mutationFn: (id: number) => api.patch<Term>(`/terms/${id}`, { isCurrent: true }),
     onSettled: refresh,

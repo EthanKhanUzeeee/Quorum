@@ -215,3 +215,20 @@
 2026-12-24 13:52 | T033 | claude-builder | assumption | Wheel over the panel never scrolls the panel itself
 2026-12-24 13:52 | T033 | claude-builder | ready | pnpm check passed, 120 tests; browser layout not verified
 2026-12-24 14:12 | T033 | hub | done | review 1 FAIL (overlap, icon size), fixed, review 2 PASS
+2026-12-24 14:45 | T034 | claude-builder | start | effort high
+2026-12-24 14:24 | T034 | claude-builder | assumption | Wheel-scroll between sections replaces history; from a project or admin page it pushes
+2026-12-24 14:24 | T034 | claude-builder | assumption | Tabs and wheel keep each section's filters; other bare links open unfiltered, as before
+2026-12-24 14:24 | T034 | claude-builder | assumption | A filter changed outside the current section stays in memory until that section is in view
+2026-12-24 14:24 | T034 | claude-builder | assumption | The section in view is the last whose top passed the middle of the screen
+2026-12-24 14:24 | T034 | claude-builder | assumption | On wide screens, closing an entry opened from the dashboard returns to the dashboard
+2026-12-24 14:24 | T034 | claude-builder | assumption | The one page has a screen-reader-only h1 "Quorum"; section titles are h2
+2026-12-24 14:24 | T034 | claude-builder | assumption | Half-turn clicks spin forward in page order; skipping Admin moves the odd block two places
+2026-12-24 14:24 | T034 | claude-builder | assumption | Ring orange is the theme accent (#FF5300 dark, #C24100 light)
+2026-12-24 14:24 | T034 | claude-builder | assumption | Escape also closes a hover-opened wheel
+2026-12-24 14:24 | T034 | claude-builder | assumption | Other people's changes show on window focus or reload, not on each tab switch
+2026-12-24 14:24 | T034 | claude-builder | assumption | sidebar.tsx keeps its name because deleting files needs approval
+2026-12-24 14:24 | T034 | claude-builder | ready | pnpm check passed, 138 tests; browser layout not verified
+2026-12-24 14:37 | T034 | claude-builder | assumption | A mouse pick leaves the wheel open until the pointer leaves it
+2026-12-24 14:37 | T034 | claude-builder | assumption | Section links stay bare on phones, so phone navigation is unchanged
+2026-12-24 14:37 | T034 | claude-builder | ready | fix pass: nine findings fixed, pnpm check passed, 151 tests; browser not verified
+2026-12-24 | T034 | hub | done | review PASS, fix pass from scouts, re-review PASS

@@ -19,4 +19,4 @@ Run `pnpm dev` in `backend/` and in `frontend/`, then open http://localhost:5174
 - "To audit" and "Missing signatures" show to officer-level users only.
 - A project needs my action when I head it and its current stage lacks documents or signatures, or it is approved and the event is over.
 - The term bar counts cleared as done and pre-event, approved and post-event as waiting; cancelled projects are left out.
-- The query refetches every time the page opens, because other screens do not invalidate it.
+- The query refetches every time the page opens and after writes that change its figures. On wide screens it stays open beside the other pages, so another person's changes show when the window regains focus or on reload.

@@ -6,12 +6,14 @@ import { Dialog } from '../../components/dialog';
 import { InlineError } from '../../components/inline-error';
 import { TextArea } from '../../components/text-area';
 import { ApiError } from '../../lib/api';
+import { useSectionSearch } from '../../lib/section';
 import { useReverseEntry } from './api';
 
 function ReverseDialog({ entryId, onClose }: { entryId: number; onClose: () => void }) {
   const formId = useId();
   const navigate = useNavigate();
-  const { search, state } = useLocation();
+  const { state } = useLocation();
+  const search = useSectionSearch();
   const reverse = useReverseEntry(entryId);
   const [reason, setReason] = useState('');
   const [missing, setMissing] = useState(false);

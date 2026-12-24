@@ -17,4 +17,4 @@ Run `pnpm dev` in `backend/` and in `frontend/`, then open http://localhost:5174
 - Only the Treasurer sees "Audit", and only on cards in "To audit".
 - The document to audit is read from the card's `nextStep`, so it must match the server's wording.
 - Columns sit side by side from 1024px and scroll sideways below that.
-- No `termId` in the URL means the current term.
+- No `termId` in the URL means the current term. On the one-page layout the URL holds it while Compliance is in view; `lib/section.ts` keeps it otherwise.

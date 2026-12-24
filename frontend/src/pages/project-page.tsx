@@ -8,11 +8,13 @@ import { ProjectHeader } from '../features/project/overview/project-header';
 import { ProjectTabs } from '../features/project/project-tabs';
 import { useProject } from '../features/project/use-project';
 import { ApiError } from '../lib/api';
+import { useSectionTo } from '../lib/section';
 
 export function ProjectPage() {
   const { projectId = '' } = useParams();
   const id = /^[1-9]\d*$/.test(projectId) ? Number(projectId) : null;
   const project = useProject(id);
+  const sectionTo = useSectionTo();
   const missing =
     id === null || (project.error instanceof ApiError && project.error.status === 404);
 
@@ -36,7 +38,7 @@ export function ProjectPage() {
   return (
     <div className="flex flex-col gap-4">
       <Link
-        to="/projects"
+        to={sectionTo('/projects')}
         className={cx(
           'inline-flex min-h-11 items-center gap-2 self-start rounded-xl pr-3 text-sm text-blue hover:bg-ice',
           interactive,

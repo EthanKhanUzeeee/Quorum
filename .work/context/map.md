@@ -27,7 +27,7 @@ Backend T001-T010 and frontend T011-T025 are built (2026-12-15); signed-in layou
 ## frontend/ (after T011-T025)
 - `src/main.tsx`, `src/app.tsx` routes · `src/index.css` tokens
 - `src/lib/` api (CSRF header, ApiError), types (mirror contract), auth, permissions, money, google-identity
-- `src/layout/` navy sidebar ≥768, bottom nav <768
+- `src/layout/` top bar and hidden wheel ≥768, four sections on one page, bottom nav <768
 - `src/components/` shared UI (MoneyHero, Amount, StatusDot, SegmentedBar, Drawer, FileDrop, ...) + `/_ui` gallery in dev
 - `src/pages/` dashboard, ledger, projects, project, compliance, admin, sign-in, not-found, no-access
 - `src/features/` ledger, projects, project/{overview,notes,documents,signatures,figures}, audit (AuditDialog), compliance, dashboard, admin

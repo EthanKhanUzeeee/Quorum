@@ -18,7 +18,7 @@ export function useDashboard() {
   return useQuery({
     queryKey: ['dashboard'],
     queryFn: ({ signal }) => api.get<DashboardData>('/dashboard', { signal }),
-    // Ledger entries, uploads and audits made elsewhere do not invalidate this key.
+    // Changes made by other people do not invalidate this key.
     refetchOnMount: 'always',
   });
 }

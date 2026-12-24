@@ -79,6 +79,7 @@ function useProjectMutation<T>(id: number, send: (input: T) => Promise<ProjectDe
     onSettled: () => {
       void queryClient.invalidateQueries({ queryKey: ['projects'] });
       void queryClient.invalidateQueries({ queryKey: ['dashboard'] });
+      void queryClient.invalidateQueries({ queryKey: ['compliance'] });
       // Cancelling releases the reserve, which changes the ledger's available amount.
       void queryClient.invalidateQueries({ queryKey: ['ledger'] });
     },

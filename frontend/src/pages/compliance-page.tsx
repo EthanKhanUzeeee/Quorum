@@ -1,12 +1,13 @@
-import { useSearchParams } from 'react-router';
 import { InlineError } from '../components/inline-error';
+import { PageTitle } from '../components/page-title';
 import { Select } from '../components/select';
 import { ComplianceBoard } from '../features/compliance/compliance-board';
 import { useTerms } from '../features/ledger/api';
+import { useSectionSearchParams } from '../lib/section';
 
 export function CompliancePage() {
   // The choice lives in the URL so that coming back from a project keeps it.
-  const [params, setParams] = useSearchParams();
+  const [params, replaceParams] = useSectionSearchParams();
   const terms = useTerms();
   const termId = params.get('termId') ?? '';
   const current = terms.data?.find((term) => term.isCurrent);
@@ -20,16 +21,13 @@ export function CompliancePage() {
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        {/* On phones the top bar already shows the title. */}
-        <h1 className="font-display text-[32px] font-bold tracking-[-0.03em] text-navy max-md:sr-only">
-          Compliance
-        </h1>
+        <PageTitle>Compliance</PageTitle>
         <Select
           label="Term"
           className="w-full md:w-64"
           options={options}
           value={shown}
-          onChange={(event) => setParams({ termId: event.target.value }, { replace: true })}
+          onChange={(event) => replaceParams({ termId: event.target.value })}
         />
       </div>
       {terms.isError && (

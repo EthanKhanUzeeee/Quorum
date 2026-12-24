@@ -1,4 +1,5 @@
 import { InlineError } from '../components/inline-error';
+import { PageTitle } from '../components/page-title';
 import { Skeleton } from '../components/skeleton';
 import { useDashboard } from '../features/dashboard/api';
 import { DashboardGrid } from '../features/dashboard/dashboard-grid';
@@ -14,10 +15,7 @@ export function DashboardPage() {
 
   return (
     <div className="flex flex-col gap-8 max-md:gap-4">
-      {/* On phones the top bar already shows the title. */}
-      <h1 className="font-display text-[32px] font-bold tracking-[-0.03em] text-navy max-md:sr-only">
-        {phone ? 'Home' : 'Dashboard'}
-      </h1>
+      <PageTitle>{phone ? 'Home' : 'Dashboard'}</PageTitle>
       {isError && <InlineError what="Dashboard failed to load" onRetry={() => void refetch()} />}
       {data && user ? (
         phone ? (

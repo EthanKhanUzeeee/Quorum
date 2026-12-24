@@ -10,7 +10,6 @@
   --color-blue: #c24100;
   --color-blue-strong: #c24100;
   --color-on-accent: #ffffff;
-  --color-sidebar: #f5f5f5;
   --color-ice: #f5f5f5;
   --color-ink: #0a0a0a;
   --color-ink-2: #404040;
@@ -19,6 +18,8 @@
   --color-glass: rgb(255 255 255 / 0.8);
   --color-purple: #7c3aed;
   --color-purple-strong: #6d28d9;
+  /* Menu wheel pills and ring blocks: white text on it stays above 4.5:1. */
+  --color-wheel-purple: #6d28d9;
   --color-add: #15803d;
   --color-add-tint: #dcfce7;
   --color-deduct: #b91c1c;
@@ -57,7 +58,6 @@ html[data-theme='dark'] {
   --color-blue: #ff5300;
   --color-blue-strong: #ff5300;
   --color-on-accent: #000000;
-  --color-sidebar: #0a0a0a;
   --color-ice: #121212;
   --color-ink: #ffffff;
   --color-ink-2: #a0a0a0;
@@ -66,12 +66,20 @@ html[data-theme='dark'] {
   --color-glass: rgb(42 18 10 / 0.72);
   --color-purple: #c4a2fc;
   --color-purple-strong: #a875ff;
+  --color-wheel-purple: #7c4dff;
   --color-add: #4ade80;
   --color-add-tint: #17352a;
   --color-deduct: #f87171;
   --color-deduct-tint: #3a1d23;
   --color-wait: #fbbf24;
   --color-logo-handle: #f4f0e8;
+}
+
+/* The fixed top bar must not cover a section scrolled to, or the element that takes focus. */
+@media (min-width: 48rem) {
+  html {
+    scroll-padding-top: 4rem;
+  }
 }
 
 /* Ink is light in the dark theme, so the dialog and drawer backdrops would turn into a white haze. */
@@ -88,12 +96,28 @@ html[data-theme='dark'] .bg-ink\/40 {
   scroll-behavior: auto !important;
 }
 
-/* The one exception (owner, 2026-12-24): menu wheel pills float out on hover and focus. */
+/*
+ * The one exception (owner, 2026-12-24): the menu wheel. It slides in and out, its pills lift on
+ * hover and focus, and its colors cross-fade.
+ */
 @media (prefers-reduced-motion: no-preference) {
   .wheel-pill {
     transition:
-      translate 150ms ease-out,
-      scale 150ms ease-out,
-      box-shadow 150ms ease-out !important;
+      translate 200ms ease-out,
+      scale 200ms ease-out,
+      box-shadow 200ms ease-out,
+      background-color 500ms ease,
+      border-color 500ms ease,
+      color 500ms ease !important;
+  }
+
+  .wheel-slide {
+    transition:
+      translate 300ms ease-out,
+      opacity 300ms ease-out !important;
+  }
+
+  .wheel-ring {
+    transition: stroke 500ms ease !important;
   }
 }

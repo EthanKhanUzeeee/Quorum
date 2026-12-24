@@ -3,16 +3,25 @@
 The frame around every signed-in screen, plus the sign-in and admin guards.
 
 ## Files
+
 - `app-shell.tsx` puts the pieces around the current page
-- `sidebar.tsx` right-side panel (768px and wider): logo, menu wheel, your name, theme switch, Sign out
-- `nav-wheel.tsx` the endless half wheel of page links inside that panel
-- `top-bar.tsx`, `bottom-nav.tsx` phone navigation
+- `top-bar.tsx` the bar at the top: tabs, your name, theme switch and Sign out from 768px up; the title bar on phones
+- `home-sections.tsx` from 768px up, stacks Dashboard, Ledger, Projects and Compliance into one page
+- `use-section-scroll.ts` keeps the address and the scroll position of that page in step
+- `sidebar.tsx` the menu wheel hidden at the right edge (768px and wider): opening and closing
+- `nav-wheel.tsx` the endless half wheel of page links and its two colored rings
+- `bottom-nav.tsx` phone navigation
 - `nav-items.ts` the list of pages both menus use
 - `theme-toggle.tsx`, `sign-out-button.tsx`, `splash.tsx` small shared pieces
 - `guards.tsx` sends signed-out visitors to `/sign-in` and non-admins to "No access"
 
 ## How it works
-- Scroll the mouse wheel over the right panel to turn the menu. This does not open a page.
-- Click a menu pill to open its page. The wheel turns to the current page.
-- Tab moves through every page and turns the wheel to the focused one.
-- The wheel and its float-out effect are instant when your device asks for reduced motion.
+
+- Scrolling the page moves the address, the marked tab and the wheel to the part in view, without adding history.
+- Opening or clicking `/`, `/ledger`, `/projects` or `/compliance` scrolls to that part. Each keeps its own filters.
+- The wheel shows only the edge of its rings until you hover it, Tab into it or tap it. Escape closes it.
+- Scrolling over the open wheel steps to the next or previous page. Admin is opened by clicking only.
+- `/projects/<id>` and `/admin` are separate pages with the same top bar and wheel.
+- Picking a tab or pill moves focus to that part; stepping with the mouse wheel does not.
+- While a dialog is open, resizing past 768px waits, so typed input is not lost.
+- Animation and smooth scrolling are off when your device asks for reduced motion.

@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { StatTile } from '../../components/stat-tile';
 import { cx, interactive, monoLabel } from '../../components/styles';
+import { useSectionTo } from '../../lib/section';
 import type { DashboardData } from './api';
 import { BalanceTile } from './balance-tile';
 import { MyProjectItem, UpcomingRow } from './project-items';
@@ -10,6 +11,7 @@ import { Tile } from './tile';
 
 /** Two columns from 768px, twelve from 1024px. */
 export function DashboardGrid({ data, officer }: { data: DashboardData; officer: boolean }) {
+  const sectionTo = useSectionTo();
   return (
     <div className="grid grid-cols-2 gap-4 lg:grid-cols-12">
       <BalanceTile summary={data.summary} className="col-span-2 lg:col-span-8" />
@@ -21,7 +23,7 @@ export function DashboardGrid({ data, officer }: { data: DashboardData; officer:
       {officer && (
         <>
           <Link
-            to="/compliance"
+            to={sectionTo('/compliance')}
             className={cx(
               'flex min-w-0 flex-col gap-2 rounded-2xl border border-line bg-surface p-4 shadow-card hover:bg-ice md:p-6 lg:col-span-6',
               interactive,

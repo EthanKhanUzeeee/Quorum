@@ -1,6 +1,6 @@
 import { X } from 'lucide-react';
 import { useId, useState, type FormEvent } from 'react';
-import { useLocation, useNavigate } from 'react-router';
+import { useNavigate } from 'react-router';
 import { Button } from '../../components/button';
 import { Dialog } from '../../components/dialog';
 import { FileDrop } from '../../components/file-drop';
@@ -11,6 +11,7 @@ import { PillTabs } from '../../components/pill-tabs';
 import { Select } from '../../components/select';
 import { TextField } from '../../components/text-field';
 import { ApiError } from '../../lib/api';
+import { useSectionSearch } from '../../lib/section';
 import { useAddEntry, useLedgerSummary, useUploadFile } from './api';
 import { categoryChoices, validateEntry, type EntryDraft, type FieldErrors } from './entry-form';
 import { emptyLine, LinesEditor } from './lines-editor';
@@ -28,7 +29,7 @@ function today(): string {
 export function AddEntryDialog({ onClose }: { onClose: () => void }) {
   const formId = useId();
   const navigate = useNavigate();
-  const { search } = useLocation();
+  const search = useSectionSearch();
   const summary = useLedgerSummary();
   const add = useAddEntry();
   const upload = useUploadFile();

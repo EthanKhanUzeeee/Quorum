@@ -1,4 +1,4 @@
-import { Link, useLocation } from 'react-router';
+import { Link } from 'react-router';
 import { Amount } from '../../components/amount';
 import { Button } from '../../components/button';
 import { Chip } from '../../components/chip';
@@ -6,13 +6,14 @@ import { EmptyState } from '../../components/empty-state';
 import { InlineError } from '../../components/inline-error';
 import { Skeleton } from '../../components/skeleton';
 import { cx, ledgerRowTint, monoLabel } from '../../components/styles';
+import { useSectionSearch } from '../../lib/section';
 import type { LedgerEntry } from '../../lib/types';
 import { useLedgerEntries } from './api';
 import { useLedgerFilters } from './filters';
 import { dateParts, formatDate } from './format';
 
 function EntryRow({ entry, selected }: { entry: LedgerEntry; selected: boolean }) {
-  const { search } = useLocation();
+  const search = useSectionSearch();
   const { month, day } = dateParts(entry.occurredOn);
   return (
     <li className="border-b border-line last:border-b-0">

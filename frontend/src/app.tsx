@@ -4,6 +4,7 @@ import { BrowserRouter, Route, Routes } from 'react-router';
 import { Skeleton } from './components/skeleton';
 import { AppShell } from './layout/app-shell';
 import { RequireAdmin, RequireAuth } from './layout/guards';
+import { HomeSections } from './layout/home-sections';
 import { createQueryClient } from './lib/api';
 import { AuthProvider } from './lib/auth';
 import { AdminPage } from './pages/admin-page';
@@ -36,12 +37,15 @@ export function AppRoutes() {
       <Route path="/sign-in" element={<SignInPage />} />
       <Route element={<RequireAuth />}>
         <Route element={<AppShell />}>
-          <Route index element={<DashboardPage />} />
-          {/* One route, so opening an entry does not remount the list behind the drawer. */}
-          <Route path="ledger/:entryId?" element={<LedgerPage />} />
-          <Route path="projects" element={<ProjectsPage />} />
+          {/* From 768px up these four are one scrolling page, so they share a layout route. */}
+          <Route element={<HomeSections />}>
+            <Route index element={<DashboardPage />} />
+            {/* One route, so opening an entry does not remount the list behind the drawer. */}
+            <Route path="ledger/:entryId?" element={<LedgerPage />} />
+            <Route path="projects" element={<ProjectsPage />} />
+            <Route path="compliance" element={<CompliancePage />} />
+          </Route>
           <Route path="projects/:projectId/*" element={<ProjectPage />} />
-          <Route path="compliance" element={<CompliancePage />} />
           <Route element={<RequireAdmin />}>
             <Route path="admin/*" element={<AdminPage />} />
           </Route>

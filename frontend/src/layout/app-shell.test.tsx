@@ -33,16 +33,17 @@ function userWith(roles: Role[]): User {
 const unauthenticated = () =>
   Response.json({ error: { code: 'UNAUTHENTICATED', message: 'Sign in' } }, { status: 401 });
 
-/** Answers /me with this user (null = signed out); any other GET is a 401. */
+/** Answers /me with this user (null = signed out). Every page's own data stays loading. */
 function mockSession(user: User | null) {
   const fetchMock = vi.fn<typeof fetch>(async (url, init) => {
     if (url === '/api/auth/logout' && init?.method === 'POST') {
       return new Response(null, { status: 204 });
     }
-    if (url === '/api/auth/me' && user) return Response.json({ user });
-    // The dashboard stays loading, so its own 401 does not sign the user out mid-test.
-    if (url === '/api/dashboard') return new Promise<Response>(() => {});
-    return unauthenticated();
+    if (url === '/api/auth/me') return user ? Response.json({ user }) : unauthenticated();
+    // No screen asks for this one without a query, so only the 401 test below reaches it.
+    if (url === '/api/projects') return unauthenticated();
+    // Loading for ever, so no section's 401 signs the user out mid-test.
+    return new Promise<Response>(() => {});
   });
   vi.stubGlobal('fetch', fetchMock);
   return fetchMock;
@@ -65,7 +66,10 @@ function renderAt(path: string) {
   );
 }
 
-const sidebar = async () => within(await screen.findByRole('complementary', { name: 'Sidebar' }));
+const topBar = async () => {
+  const tabs = await screen.findByRole('navigation', { name: 'Main' });
+  return within(tabs.closest('header')!);
+};
 
 test('a signed-out visitor is redirected to /sign-in', async () => {
   mockSession(null);
@@ -85,22 +89,22 @@ test('an admin can open admin routes and sees the Admin link', async () => {
   mockSession(userWith(['admin', 'officer']));
   renderAt('/admin');
   expect(await screen.findByRole('heading', { name: 'Admin' })).toBeInTheDocument();
-  expect((await sidebar()).getByRole('link', { name: 'Admin' })).toHaveAttribute(
+  expect((await topBar()).getByRole('link', { name: 'Admin' })).toHaveAttribute(
     'aria-current',
     'page',
   );
 });
 
-test('the sidebar hides Admin from non-admins', async () => {
+test('the top bar hides Admin from non-admins and names who is signed in', async () => {
   mockSession(userWith(['treasurer', 'officer']));
   renderAt('/');
-  const side = await sidebar();
+  const bar = await topBar();
   for (const name of ['Dashboard', 'Ledger', 'Projects', 'Compliance']) {
-    expect(side.getByRole('link', { name })).toBeInTheDocument();
+    expect(bar.getByRole('link', { name })).toBeInTheDocument();
   }
-  expect(side.queryByRole('link', { name: 'Admin' })).not.toBeInTheDocument();
-  expect(side.getByText('Sam Sample')).toBeInTheDocument();
-  expect(side.getByText('treasurer · officer')).toBeInTheDocument();
+  expect(bar.queryByRole('link', { name: 'Admin' })).not.toBeInTheDocument();
+  expect(bar.getByText('Sam Sample')).toBeInTheDocument();
+  expect(bar.getByText('treasurer · officer')).toBeInTheDocument();
 });
 
 test('the More sheet holds Compliance and Sign out, and signing out leaves the app', async () => {
@@ -119,11 +123,11 @@ test('the More sheet holds Compliance and Sign out, and signing out leaves the a
   );
 });
 
-test('the sidebar and More sheet toggles flip the theme and store it', async () => {
+test('the top bar and More sheet toggles flip the theme and store it', async () => {
   mockSession(userWith(['member']));
   const user = userEvent.setup();
   renderAt('/');
-  await user.click((await sidebar()).getByRole('button', { name: 'Dark mode' }));
+  await user.click((await topBar()).getByRole('button', { name: 'Dark mode' }));
   expect(document.documentElement.dataset.theme).toBe('dark');
   expect(localStorage.getItem('quorum-theme')).toBe('dark');
 
@@ -137,7 +141,7 @@ test('the sidebar and More sheet toggles flip the theme and store it', async () 
 test('a 401 from any request signs the user out', async () => {
   mockSession(userWith(['member']));
   renderAt('/projects');
-  await sidebar();
+  await topBar();
   await expect(api.get('/projects')).rejects.toMatchObject({ status: 401 });
   expect(await screen.findByText('Sign in with your XU Google account')).toBeInTheDocument();
 });

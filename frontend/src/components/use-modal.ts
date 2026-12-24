@@ -54,7 +54,8 @@ export function useModal(open: boolean, onClose: () => void) {
       document.removeEventListener('keydown', handleKeyDown);
       openPanels.splice(openPanels.indexOf(panel), 1);
       document.body.style.overflow = overflow;
-      opener?.focus();
+      // Returning focus must not move the page from where the reader is.
+      opener?.focus({ preventScroll: true });
     };
   }, [open]);
 

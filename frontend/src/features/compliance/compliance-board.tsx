@@ -5,6 +5,7 @@ import { Skeleton } from '../../components/skeleton';
 import { cx, monoLabel } from '../../components/styles';
 import { useAuth } from '../../lib/auth';
 import { isTreasurer } from '../../lib/permissions';
+import { Heading } from '../../components/page-title';
 import { AuditDialog, type AuditableDocType } from '../audit/audit-dialog';
 import { pendingDocType, useCompliance, type ComplianceColumn } from './api';
 import { ComplianceCard } from './compliance-card';
@@ -37,10 +38,13 @@ function Column({
   return (
     <section aria-label={column.label} className={columnWidth}>
       {/* Room for two lines, so the bars stay level when one label wraps. */}
-      <h2 className={cx(monoLabel, 'flex min-h-8 items-end justify-between gap-2 text-ink-3')}>
+      <Heading
+        level={2}
+        className={cx(monoLabel, 'flex min-h-8 items-end justify-between gap-2 text-ink-3')}
+      >
         <span>{column.label}</span>
         <span className="tabular-nums">{column.projects.length}</span>
-      </h2>
+      </Heading>
       <SegmentedBar done={sum.done} waiting={sum.waiting} total={sum.total} />
       {column.projects.length === 0 ? (
         <p className="text-sm text-ink-3">Nothing here</p>

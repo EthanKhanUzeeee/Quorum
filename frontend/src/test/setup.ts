@@ -27,6 +27,10 @@ Object.defineProperty(window, 'matchMedia', {
   }),
 });
 
+// jsdom cannot scroll. The one-page layout scrolls to the section in the address.
+window.scrollTo = () => {};
+Element.prototype.scrollIntoView = () => {};
+
 // Vitest globals are off, so Testing Library cannot register its own cleanup.
 afterEach(() => {
   cleanup();

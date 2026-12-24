@@ -1,4 +1,4 @@
-import { useSearchParams } from 'react-router';
+import { useSectionSearchParams } from '../../lib/section';
 
 export type StatusTab = 'all' | 'in_progress' | 'cleared' | 'cancelled';
 
@@ -13,7 +13,7 @@ export type ProjectFilterValues = {
 
 /** The URL is the only store for the filters, so a filtered list can be shared or reloaded. */
 export function useProjectFilters() {
-  const [params, setParams] = useSearchParams();
+  const [params, replaceParams] = useSectionSearchParams();
   const status = params.get('status');
   const termId = params.get('termId') ?? '';
   const page = params.get('page') ?? '';
@@ -35,7 +35,7 @@ export function useProjectFilters() {
     else next.set(key, value);
     // A new filter gives a new list, so page 3 of the old one means nothing.
     if (key !== 'page') next.delete('page');
-    setParams(next, { replace: true });
+    replaceParams(next);
   }
 
   return { filters, setFilter };

@@ -17,5 +17,5 @@ Run `pnpm dev` in `backend/` and in `frontend/`, then open http://localhost:5174
 ## Rules
 
 - Green and red are for ledger entries and a negative available balance only.
-- Filters live in the URL query string (`q`, `type`, `category`, `termId`).
+- Filters live in the URL query string (`q`, `type`, `category`, `termId`). On the one-page layout the URL holds them while Ledger is in view; `lib/section.ts` keeps them otherwise.
 - Entries cannot be edited or deleted; a mistake is fixed with a reversal.

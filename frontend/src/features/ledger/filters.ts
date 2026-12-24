@@ -1,4 +1,4 @@
-import { useSearchParams } from 'react-router';
+import { useSectionSearchParams } from '../../lib/section';
 import type { LedgerCategory } from '../../lib/types';
 import { categoryLabels } from './format';
 
@@ -15,7 +15,7 @@ export type LedgerFilterValues = {
 
 /** The URL is the only store for the filters, so a filtered ledger can be shared or reloaded. */
 export function useLedgerFilters() {
-  const [params, setParams] = useSearchParams();
+  const [params, replaceParams] = useSectionSearchParams();
   const type = params.get('type');
   const category = params.get('category') ?? '';
   const termId = params.get('termId') ?? '';
@@ -32,7 +32,7 @@ export function useLedgerFilters() {
     const next = new URLSearchParams(params);
     if (value === '' || (key === 'type' && value === 'all')) next.delete(key);
     else next.set(key, value);
-    setParams(next, { replace: true });
+    replaceParams(next);
   }
 
   return { filters, setFilter };

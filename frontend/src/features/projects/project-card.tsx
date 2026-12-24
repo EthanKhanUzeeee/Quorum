@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { SegmentedBar } from '../../components/segmented-bar';
 import { StatusDot } from '../../components/status-dot';
 import { cx, interactive, monoLabel } from '../../components/styles';
+import { Heading } from '../../components/page-title';
 import type { ProjectCard as Project } from '../../lib/types';
 import { formatDate } from '../ledger/format';
 
@@ -37,7 +38,9 @@ export function ProjectCard({ project }: { project: Project }) {
       </div>
       <div className="flex flex-1 flex-col gap-3 p-4">
         <div className="flex flex-col gap-1">
-          <h2 className="font-display text-xl font-semibold break-words">{project.title}</h2>
+          <Heading level={2} className="font-display text-xl font-semibold break-words">
+            {project.title}
+          </Heading>
           <span className={cx(monoLabel, 'text-ink-3')}>{project.term.label}</span>
         </div>
         <div className="flex flex-col gap-1 font-mono text-xs text-ink-2 tabular-nums">

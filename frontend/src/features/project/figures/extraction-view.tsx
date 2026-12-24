@@ -8,6 +8,7 @@ import { StatTile } from '../../../components/stat-tile';
 import { cx, interactive, monoLabel } from '../../../components/styles';
 import { TextField } from '../../../components/text-field';
 import { formatPeso } from '../../../lib/money';
+import { useSectionTo } from '../../../lib/section';
 import type { Extraction, LedgerEntry } from '../../../lib/types';
 import { formatDate, formatDateTime } from '../../ledger/format';
 import type { ProjectDetail } from '../use-project';
@@ -55,6 +56,7 @@ function Totals({ extraction }: { extraction: Extraction }) {
 }
 
 function Posted({ entries }: { entries: LedgerEntry[] }) {
+  const sectionTo = useSectionTo();
   return (
     <Card role="status" className="flex flex-col gap-2">
       <p className={monoLabel}>
@@ -64,7 +66,7 @@ function Posted({ entries }: { entries: LedgerEntry[] }) {
         {entries.map((entry) => (
           <li key={entry.id} className="border-t border-line">
             <Link
-              to={`/ledger/${entry.id}`}
+              to={sectionTo(`/ledger/${entry.id}`)}
               className={cx(
                 'flex min-h-14 items-center justify-between gap-3 py-2 hover:bg-ice',
                 interactive,

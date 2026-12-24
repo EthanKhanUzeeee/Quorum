@@ -57,7 +57,7 @@ Runs lint, typecheck, tests and build in one go.
 - `src/main.tsx` starts the app and loads fonts · `src/app.tsx` routes · `src/index.css` colors, fonts, shadow
 - `src/components/` shared pieces (buttons, cards, drawers, fields, money, status dots)
 - `src/features/` the real screens: `admin/`, `audit/`, `compliance/`, `dashboard/`, `ledger/`, `project/`, `projects/`
-- `src/layout/` right-side menu wheel (wide screens), top bar and bottom nav (phones), sign-in and admin guards
+- `src/layout/` top bar, one-page scroll and hidden menu wheel (wide screens), top bar and bottom nav (phones), sign-in and admin guards
 - `src/lib/` `api.ts` talks to the backend · `types.ts` data shapes · `auth.tsx` who is signed in · `permissions.ts` who sees which buttons · `google-identity.ts` loads Google sign-in · `money.ts` peso formatting
 - `src/pages/` one file per screen, each built from a folder in `src/features/`
 - `src/test/` test setup
@@ -67,8 +67,9 @@ Runs lint, typecheck, tests and build in one go.
 - Signing in sets a cookie, so the site can ask the backend "who am I?" on every load. Signed out means you land on `/sign-in`.
 - Roles decide what you can do: members read, officers and Project Heads edit their projects, the Treasurer audits, admins manage people. Read-only users never see edit buttons at all.
 - The backend checks every permission itself, so hiding a button is only for tidiness.
-- The site has a light and a dark theme: dark is the default until you press "Dark mode" or "Light mode" (right-side panel, or "More" on a phone), and this browser remembers the pick.
-- On wide screens, scroll over the right-side panel to turn the menu wheel, then click a page.
+- The site has a light and a dark theme: dark is the default until you press "Dark mode" or "Light mode" (top bar, or "More" on a phone), and this browser remembers the pick.
+- On wide screens, Dashboard, Ledger, Projects and Compliance are one long page: scroll, or use the tabs at the top. The address follows the part you are looking at.
+- The menu wheel hides at the right edge. Hover it (or tap it) to open it, then scroll over it to move to the next or previous page, or click one.
 - Locally, `VITE_DEV_LOGIN=true` adds "Sign in as ..." buttons for the sample people listed in `sql/README.md`.
 
 ## Settings (.env)

@@ -89,7 +89,12 @@ export function useProjectOptions(termId: number | undefined, q: string) {
 // Refreshed on failure too: a lost answer or a 409 means the ledger may already have changed.
 function useRefreshLedger() {
   const queryClient = useQueryClient();
-  return () => void queryClient.invalidateQueries({ queryKey: ['ledger'] });
+  return () => {
+    // The dashboard and compliance sections stay on screen beside the ledger.
+    for (const key of ['ledger', 'dashboard', 'compliance']) {
+      void queryClient.invalidateQueries({ queryKey: [key] });
+    }
+  };
 }
 
 export function useAddEntry() {

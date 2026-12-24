@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Button } from '../components/button';
 import { InlineError } from '../components/inline-error';
+import { PageTitle } from '../components/page-title';
 import { useTerms } from '../features/ledger/api';
 import { useProjects } from '../features/projects/api';
 import { useProjectFilters } from '../features/projects/filters';
@@ -38,10 +39,7 @@ export function ProjectsPage() {
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        {/* On phones the top bar already shows the title. */}
-        <h1 className="font-display text-[32px] font-bold tracking-[-0.03em] text-navy max-md:sr-only">
-          Projects
-        </h1>
+        <PageTitle>Projects</PageTitle>
         {openDialog && (
           <Button onClick={openDialog} className="ml-auto">
             New project

@@ -4,11 +4,13 @@ import { Card } from '../../../components/card';
 import { InlineError } from '../../../components/inline-error';
 import { Skeleton } from '../../../components/skeleton';
 import { cx, interactive, ledgerRowTint, monoLabel } from '../../../components/styles';
+import { useSectionTo } from '../../../lib/section';
 import { formatDate } from '../../ledger/format';
 import { useProjectEntries } from '../use-project';
 
 export function LedgerLinks({ projectId, count }: { projectId: number; count: number }) {
   const entries = useProjectEntries(projectId, count > 0);
+  const sectionTo = useSectionTo();
 
   let body;
   if (count === 0) {
@@ -19,7 +21,7 @@ export function LedgerLinks({ projectId, count }: { projectId: number; count: nu
         {entries.data.items.map((entry) => (
           <li key={entry.id} className="border-t border-line">
             <Link
-              to={`/ledger/${entry.id}`}
+              to={sectionTo(`/ledger/${entry.id}`)}
               className={cx(
                 'flex min-h-14 items-center justify-between gap-3 px-3 py-2',
                 interactive,

@@ -11,6 +11,7 @@ import { ApiError } from '../../lib/api';
 import { useAuth } from '../../lib/auth';
 import { formatPeso } from '../../lib/money';
 import { isTreasurer } from '../../lib/permissions';
+import { useSectionSearch } from '../../lib/section';
 import type { FileRef, LedgerLine } from '../../lib/types';
 import { useLedgerEntry, type LedgerEntryDetail } from './api';
 import { categoryLabels, formatDate, formatDateTime } from './format';
@@ -111,7 +112,8 @@ function Receipt({ file }: { file: FileRef }) {
 }
 
 function EntryDetail({ entry }: { entry: LedgerEntryDetail }) {
-  const { search, state } = useLocation();
+  const { state } = useLocation();
+  const search = useSectionSearch();
   const { user } = useAuth();
   const canReverse =
     user !== null &&
@@ -191,7 +193,8 @@ function EntryDetail({ entry }: { entry: LedgerEntryDetail }) {
 /** `entryId` is the raw URL segment; the drawer is open whenever there is one. */
 export function EntryDrawer({ entryId }: { entryId: string | undefined }) {
   const navigate = useNavigate();
-  const { search, state } = useLocation();
+  const { state } = useLocation();
+  const search = useSectionSearch();
   const id = entryId && /^\d+$/.test(entryId) ? Number(entryId) : null;
   const { data, error, refetch } = useLedgerEntry(id);
   const missing = id === null || (error instanceof ApiError && error.status === 404);

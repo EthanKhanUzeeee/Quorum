@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
-import { NavLink, useLocation } from 'react-router';
+import { NavLink, useLocation, useNavigate } from 'react-router';
 import { cx } from '../components/styles';
+import { sectionAt, useSectionTo } from '../lib/section';
 import type { NavItem } from './nav-items';
 
 const STEP_DEGREES = 30;
@@ -8,10 +9,21 @@ const STEP_DEGREES = 30;
 const REACH = 3;
 /** Trackpads send many small deltas; this much of them counts as one step. */
 const SMALL_DELTA_STEP = 80;
-const EASE_MS = 90;
+/** Time constant of the glide. */
+const EASE_MS = 170;
+/** Ring segments 3 to 8 are the left half, the part on screen, numbered from the bottom up. */
+const FIRST_VISIBLE = 3;
+const VISIBLE = 6;
+const rings = [
+  { radius: 72, width: 12, base: 'stroke-wheel-purple', odd: 'stroke-blue' },
+  { radius: 52, width: 10, base: 'stroke-blue', odd: 'stroke-wheel-purple' },
+];
 
-/** Full up to one step from 9 o'clock, gone before the ends of the arc where pills crowd. */
-const fade = (offset: number) => Math.min(1, Math.max(0, (2.6 - Math.abs(offset)) / 1.2));
+/**
+ * Solid up to two steps from 9 o'clock, so every label at rest is readable; gone before the ends of
+ * the arc, where pills crowd.
+ */
+const fade = (offset: number) => Math.min(1, Math.max(0, (2.6 - Math.abs(offset)) / 0.6));
 
 const mod = (value: number, size: number) => ((value % size) + size) % size;
 
@@ -22,14 +34,23 @@ type Props = {
   items: NavItem[];
   /** The mouse wheel turns the menu from anywhere over this element. */
   panelRef: RefObject<HTMLElement | null>;
+  /** Closed, only the edge of the rings shows. */
+  open: boolean;
+  onRingClick?: () => void;
+  onPick?: () => void;
 };
 
 /** Endless half wheel of page links. `position` counts in items and never wraps. */
-export function NavWheel({ items, panelRef }: Props) {
+export function NavWheel({ items, panelRef, open, onRingClick, onPick }: Props) {
   const count = items.length;
-  const section = `/${useLocation().pathname.split('/')[1] ?? ''}`;
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const sectionTo = useSectionTo();
+  const section = `/${pathname.split('/')[1] ?? ''}`;
   const activeIndex = items.findIndex((item) => item.to === section);
   const [position, setPosition] = useState(Math.max(activeIndex, 0));
+  /** The item the wheel is turning to; the ring colors follow it. */
+  const [turn, setTurn] = useState(position);
   const current = useRef(position);
   const target = useRef(position);
   const frame = useRef(0);
@@ -58,17 +79,35 @@ export function NavWheel({ items, panelRef }: Props) {
     frame.current = requestAnimationFrame(tick);
   }, []);
 
-  const turnTo = useCallback(
-    (index: number) => {
-      target.current += nearest(index - target.current, count);
+  const moveTo = useCallback(
+    (slot: number) => {
+      target.current = slot;
+      setTurn(slot);
       glide();
     },
-    [count, glide],
+    [glide],
+  );
+
+  const turnTo = useCallback(
+    (index: number) => {
+      let gap = nearest(index - target.current, count);
+      // Half a turn is as short either way; follow the page order, as scrolling would.
+      if (gap === -count / 2 && index > mod(target.current, count)) gap = count / 2;
+      moveTo(target.current + gap);
+    },
+    [count, moveTo],
   );
 
   useEffect(() => {
     if (activeIndex >= 0) turnTo(activeIndex);
   }, [activeIndex, turnTo]);
+
+  // Tabbing through turns the wheel without opening a page; closing puts it back.
+  const wasOpen = useRef(open);
+  useEffect(() => {
+    if (wasOpen.current && !open && activeIndex >= 0) turnTo(activeIndex);
+    wasOpen.current = open;
+  }, [open, activeIndex, turnTo]);
 
   useEffect(
     () => () => {
@@ -78,9 +117,24 @@ export function NavWheel({ items, panelRef }: Props) {
     [],
   );
 
+  const stepRef = useRef<(direction: number) => void>(() => {});
+  useEffect(() => {
+    stepRef.current = (direction) => {
+      let slot = target.current + direction;
+      // Admin is a page of its own, so scrolling passes it by.
+      if (items[mod(slot, count)].adminOnly) slot += direction;
+      moveTo(slot);
+      void navigate(sectionTo(items[mod(slot, count)].to), {
+        // Stepping between sections is scrolling; leaving another page is worth a Back.
+        replace: sectionAt(pathname) !== null,
+        state: { jump: true },
+      });
+    };
+  });
+
   useEffect(() => {
     const panel = panelRef.current;
-    if (!panel) return;
+    if (!panel || !open) return;
     let pending = 0;
     const onWheel = (event: WheelEvent) => {
       // Ctrl + wheel is the browser's zoom.
@@ -91,14 +145,13 @@ export function NavWheel({ items, panelRef }: Props) {
       if (Math.sign(delta) !== Math.sign(pending)) pending = 0;
       pending += delta;
       if (Math.abs(pending) < SMALL_DELTA_STEP && Math.abs(delta) < 50) return;
-      target.current = Math.round(target.current) + Math.sign(delta);
       pending = 0;
-      glide();
+      stepRef.current(Math.sign(delta));
     };
     // React's onWheel is passive, which cannot stop the page from scrolling.
     panel.addEventListener('wheel', onWheel, { passive: false });
     return () => panel.removeEventListener('wheel', onWheel);
-  }, [panelRef, glide]);
+  }, [panelRef, open]);
 
   const pill = (index: number, offset: number, copyKey?: number) => {
     const { to, label, icon: Icon } = items[index];
@@ -107,7 +160,8 @@ export function NavWheel({ items, panelRef }: Props) {
     return (
       <NavLink
         key={copy ? `copy-${copyKey}` : to}
-        to={to}
+        to={sectionTo(to)}
+        state={{ jump: true, focus: true }}
         end={to === '/'}
         aria-hidden={copy || undefined}
         tabIndex={copy ? -1 : undefined}
@@ -115,8 +169,15 @@ export function NavWheel({ items, panelRef }: Props) {
         // A mouse press must not focus: focus turns the wheel, and copies must never hold it.
         onMouseDown={(event) => event.preventDefault()}
         onFocus={() => turnTo(index)}
-        onClick={() => turnTo(index)}
-        className="group absolute block h-11 w-35 -translate-y-1/2 cursor-pointer rounded-full outline-none hover:z-10 hover:opacity-100! focus-visible:z-10 focus-visible:opacity-100!"
+        onClick={() => {
+          // Turns the clicked pill in from the side it is on.
+          moveTo(Math.round(current.current + offset));
+          onPick?.();
+        }}
+        className={cx(
+          'group absolute block h-11 w-35 -translate-y-1/2 cursor-pointer rounded-full outline-none hover:z-10 hover:opacity-100! focus-visible:z-10 focus-visible:opacity-100!',
+          open && 'pointer-events-auto',
+        )}
         style={{
           left: `${44 + 180 * (1 - Math.cos(radians))}px`,
           top: `calc(50% + min(200px, 45cqh) * ${Math.sin(radians).toFixed(4)})`,
@@ -129,10 +190,12 @@ export function NavWheel({ items, panelRef }: Props) {
           <span
             className={cx(
               'wheel-pill flex h-11 items-center gap-2 rounded-full border px-3',
-              'group-hover:-translate-x-3.5 group-hover:scale-112 group-hover:border-blue group-hover:shadow-lg',
-              'group-focus-visible:-translate-x-3.5 group-focus-visible:scale-112 group-focus-visible:border-blue group-focus-visible:shadow-lg',
+              'group-hover:-translate-x-2 group-hover:scale-106 group-hover:border-ink group-hover:shadow-lg',
+              'group-focus-visible:-translate-x-2 group-focus-visible:scale-106 group-focus-visible:shadow-lg',
               'group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-blue',
-              isActive ? 'border-blue bg-blue text-on-accent' : 'border-line bg-surface text-ink',
+              isActive
+                ? 'border-blue bg-blue font-semibold text-on-accent'
+                : 'border-wheel-purple bg-wheel-purple text-white',
             )}
           >
             <Icon aria-hidden size={24} strokeWidth={1.5} />
@@ -152,29 +215,55 @@ export function NavWheel({ items, panelRef }: Props) {
     if (Math.abs(offset - realOffsets[index]) > 0.5) copies.push(pill(index, offset, slot));
   }
 
+  // Each step hands the odd color to the next block up or down, the way the pills travel.
+  const oddSegment = FIRST_VISIBLE + mod(turn + 3, VISIBLE);
+
   return (
-    <nav aria-label="Main" className="relative min-h-80 flex-1 select-none overflow-clip [container-type:size]">
+    <nav
+      aria-label="Menu wheel"
+      className="relative h-full select-none overflow-clip [container-type:size]"
+    >
       <div
         aria-hidden
-        className="absolute top-1/2 -right-22 h-44 w-44 -translate-y-1/2 rounded-full border border-line bg-ice"
+        data-testid="wheel-rings"
+        onMouseDown={(event) => event.preventDefault()}
+        onClick={onRingClick}
+        className={cx(
+          'wheel-slide pointer-events-auto absolute top-1/2 -right-22 h-44 w-44 -translate-y-1/2 rounded-full border border-line bg-ice',
+          // Half the circle is past the edge already; 40px more leaves 48px showing.
+          !open && 'translate-x-10',
+        )}
       >
         <svg viewBox="-88 -88 176 176" className="h-full w-full">
-          {Array.from({ length: 12 }, (_, segment) => (
-            <circle
-              key={segment}
-              r={56}
-              fill="none"
-              // The logo's two seat colors; purple takes the upper left, the part on screen.
-              stroke={segment >= 6 && segment <= 8 ? '#7C4DFF' : '#FF5300'}
-              strokeWidth={10}
-              strokeDasharray="23 329"
-              transform={`rotate(${segment * 30})`}
-            />
-          ))}
+          {rings.map((ring) =>
+            Array.from({ length: 12 }, (_, segment) => (
+              <circle
+                key={`${ring.radius}-${segment}`}
+                data-ring={ring.radius}
+                data-segment={segment}
+                r={ring.radius}
+                fill="none"
+                className={cx('wheel-ring', segment === oddSegment ? ring.odd : ring.base)}
+                strokeWidth={ring.width}
+                pathLength={360}
+                strokeDasharray="23 337"
+                transform={`rotate(${segment * 30})`}
+              />
+            )),
+          )}
         </svg>
       </div>
-      {items.map((_, index) => pill(index, realOffsets[index]))}
-      {copies}
+      {/* Faded and pushed past the edge rather than hidden, so Tab still reaches the links. */}
+      <div
+        data-testid="wheel-pills"
+        className={cx(
+          'wheel-slide pointer-events-none absolute inset-0',
+          !open && 'translate-x-full opacity-0',
+        )}
+      >
+        {items.map((_, index) => pill(index, realOffsets[index]))}
+        {copies}
+      </div>
     </nav>
   );
 }

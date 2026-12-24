@@ -2,6 +2,7 @@ import { Plus } from 'lucide-react';
 import { useState } from 'react';
 import { useParams } from 'react-router';
 import { Button } from '../components/button';
+import { PageTitle } from '../components/page-title';
 import { AddEntryDialog } from '../features/ledger/add-entry-dialog';
 import { EntryDrawer } from '../features/ledger/entry-drawer';
 import { LedgerFilters } from '../features/ledger/ledger-filters';
@@ -15,12 +16,7 @@ export function LedgerPage() {
   const { user } = useAuth();
   const [adding, setAdding] = useState(false);
   const canAdd = user !== null && isTreasurer(user);
-  // On phones the top bar already shows the title.
-  const title = (
-    <h1 className="font-display text-[32px] font-bold tracking-[-0.03em] text-navy max-md:sr-only">
-      Ledger
-    </h1>
-  );
+  const title = <PageTitle>Ledger</PageTitle>;
   return (
     <div className="flex flex-col gap-8">
       {canAdd ? (
