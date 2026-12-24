@@ -1,21 +1,24 @@
-import { X } from 'lucide-react';
 import {
   useEffect,
   useRef,
   useState,
   type KeyboardEvent,
+  type MouseEvent as ReactMouseEvent,
   type PointerEvent as ReactPointerEvent,
 } from 'react';
-import { Link } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { Heading } from '../../components/page-title';
-import { cx, interactive } from '../../components/styles';
+import { cx } from '../../components/styles';
+import { useSectionSearch } from '../../lib/section';
 import type { ProjectCard as Project, ProjectStatus } from '../../lib/types';
 import {
   DEPTH,
   FOLDER_HEIGHT,
   FOLDER_WIDTH,
+  folderPath,
   folderPose,
-  OPEN_TOP,
+  PULL_TOP,
+  REST_TOP,
   RISE,
   STAGE_HEIGHT,
   type Pose,
@@ -29,9 +32,11 @@ const STEP_PX = 60;
 const WHEEL_IDLE_MS = 200;
 /** A press that moves less than this is still a click. */
 const CLICK_SLACK = 8;
-/** How long a folder takes to shut: the papers go back, then it rejoins the stack. */
+/** Pull out, cover open and papers up; then the project page opens. */
+const SEQUENCE_MS = 1200;
+/** How long a cancelled folder takes to get back into the stack. */
 const CLOSE_MS = 450;
-/** Folders shown in the pile under an open one. */
+/** Folders shown in the pile under a pulled out one. */
 const PILE = 4;
 
 const statusLabels: Record<ProjectStatus, string> = {
@@ -59,47 +64,82 @@ function useFolderWidth() {
   return [ref, width] as const;
 }
 
-/** A scrollable stack of folders. The front one opens to show its documents. */
+const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/** The darker back panel that shows once the front cover swings down. */
+function FolderBack({ width }: { width: number }) {
+  const path = folderPath(width, FOLDER_HEIGHT);
+  return (
+    <span aria-hidden data-testid="folder-back" className="absolute inset-0">
+      <span className="block h-full bg-[#050505]" style={{ clipPath: `path('${path}')` }} />
+      <svg className="absolute inset-0 h-full w-full overflow-visible">
+        <path d={path} fill="none" stroke="#3a3a3a" />
+      </svg>
+    </span>
+  );
+}
+
+/** A scrollable stack of folders. Picking the front one opens it and then its project. */
 export function FolderStack({ projects }: { projects: Project[] }) {
   const count = projects.length;
-  const { target, position, goTo, step, canStep } = useStackPosition(count);
-  const [openId, setOpenId] = useState<number | null>(null);
+  const location = useLocation();
+  const navigate = useNavigate();
+  const search = useSectionSearch();
+  // Coming back from a project, its folder is still the one in front.
+  const remembered = (location.state as { folder?: number } | null)?.folder;
+  const { target, position, goTo, step, canStep } = useStackPosition(
+    count,
+    Math.max(
+      0,
+      projects.findIndex((project) => project.id === remembered),
+    ),
+  );
+  const [pickedId, setPickedId] = useState<number | null>(null);
   const [closingId, setClosingId] = useState<number | null>(null);
   const [announcement, setAnnouncement] = useState('');
   const [stageRef, width] = useFolderWidth();
-  const buttons = useRef(new Map<number, HTMLButtonElement>());
+  const links = useRef(new Map<number, HTMLAnchorElement>());
   const drag = useRef<{ start: number; last: number; pending: number; moved: boolean } | null>(
     null,
   );
   const dragged = useRef(false);
 
-  const openIndex = projects.findIndex((project) => project.id === openId);
-  const open = openIndex === -1 ? null : projects[openIndex];
-  const front = open ? openIndex : target;
-  // The folder whose papers are on screen: the open one, or the one still shutting.
-  const shown = open ?? projects.find((project) => project.id === closingId);
+  const pickedIndex = projects.findIndex((project) => project.id === pickedId);
+  const picked = pickedIndex === -1 ? null : projects[pickedIndex];
+  const front = picked ? pickedIndex : target;
+  // The folder that is out of the stack, or still on its way back.
+  const shownId = picked?.id ?? closingId;
   const rise = Math.min(count - 1, DEPTH) * RISE;
-  // Low in the stage, and never above where it opens, so shutting only moves it down.
-  const frontTop = Math.max(rise, OPEN_TOP);
+  // Low in the stage, and never above where it rests with a short stack.
+  const frontTop = Math.max(rise, REST_TOP);
 
-  function show(index: number) {
-    goTo(index);
+  function openProject(id: number) {
+    // The entry left behind is the Projects section, so Back returns to this folder.
+    void navigate({ pathname: '/projects', search }, { replace: true, state: { folder: id } });
+    void navigate(`/projects/${id}`, { state: { fromFolder: true } });
+  }
+
+  function pick(index: number) {
+    const { id, title } = projects[index];
+    setAnnouncement(`Opening ${title}`);
+    if (reducedMotion()) {
+      openProject(id);
+      return;
+    }
     setClosingId(null);
-    setOpenId(projects[index].id);
-    setAnnouncement(`Opened ${projects[index].title}`);
+    setPickedId(id);
   }
 
-  function close() {
-    if (!open) return;
-    setOpenId(null);
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) setClosingId(open.id);
-    setAnnouncement(`Closed ${open.title}`);
-    buttons.current.get(open.id)?.focus({ preventScroll: true });
+  function cancel() {
+    if (!picked) return;
+    setPickedId(null);
+    setClosingId(picked.id);
+    setAnnouncement(`Cancelled opening ${picked.title}`);
   }
 
-  const closeRef = useRef(close);
+  const actions = useRef({ openProject, cancel });
   useEffect(() => {
-    closeRef.current = close;
+    actions.current = { openProject, cancel };
   });
 
   useEffect(() => {
@@ -109,21 +149,37 @@ export function FolderStack({ projects }: { projects: Project[] }) {
   }, [closingId]);
 
   useEffect(() => {
-    if (openId === null) return;
+    if (pickedId === null) return;
+    const timer = setTimeout(() => actions.current.openProject(pickedId), SEQUENCE_MS);
     const onKeyDown = (event: globalThis.KeyboardEvent) => {
       // A dialog over the page takes Escape for itself.
       if (event.key === 'Escape' && !document.querySelector('[aria-modal="true"]')) {
-        closeRef.current();
+        actions.current.cancel();
+      }
+    };
+    const onClick = (event: MouseEvent) => {
+      // The second half of a double click belongs to the pick that started this.
+      const repeat = event.detail > 1;
+      if (!repeat) actions.current.cancel();
+      // A click on the stack only cancels: it must not start again or follow the link.
+      if (stageRef.current?.contains(event.target as Node)) {
+        event.preventDefault();
+        event.stopPropagation();
       }
     };
     document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
-  }, [openId]);
+    document.addEventListener('click', onClick, true);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('click', onClick, true);
+    };
+  }, [pickedId, stageRef]);
 
   // React's onWheel is passive, which cannot stop the page from scrolling.
   useEffect(() => {
     const stage = stageRef.current;
-    if (!stage || openId !== null) return;
+    if (!stage || pickedId !== null) return;
     let pending = 0;
     let idle: ReturnType<typeof setTimeout> | undefined;
     const onWheel = (event: WheelEvent) => {
@@ -148,24 +204,24 @@ export function FolderStack({ projects }: { projects: Project[] }) {
       clearTimeout(idle);
       stage.removeEventListener('wheel', onWheel);
     };
-  }, [stageRef, openId, step, canStep]);
+  }, [stageRef, pickedId, step, canStep]);
 
   // Keyboard focus stays on whichever folder is in front.
   useEffect(() => {
     const active = document.activeElement;
-    if ([...buttons.current.values()].some((button) => button === active)) {
-      buttons.current.get(projects[front].id)?.focus({ preventScroll: true });
+    if ([...links.current.values()].some((link) => link === active)) {
+      links.current.get(projects[front].id)?.focus({ preventScroll: true });
     }
   }, [front, projects]);
 
   function handleKeyDown(event: KeyboardEvent) {
-    if (open || (event.key !== 'ArrowUp' && event.key !== 'ArrowDown')) return;
+    if (picked || (event.key !== 'ArrowUp' && event.key !== 'ArrowDown')) return;
     if (step(event.key === 'ArrowUp' ? 1 : -1)) event.preventDefault();
   }
 
   function handlePointerDown(event: ReactPointerEvent) {
     dragged.current = false;
-    if (open || event.button !== 0) return;
+    if (picked || event.button !== 0) return;
     drag.current = { start: event.clientY, last: event.clientY, pending: 0, moved: false };
   }
 
@@ -204,26 +260,27 @@ export function FolderStack({ projects }: { projects: Project[] }) {
     drag.current = null;
   };
 
-  function handleClick(index: number, byPointer: boolean) {
-    // The click that ends a drag is not a pick. Enter and Space are never part of a drag.
-    if (byPointer && dragged.current) {
+  function handleClick(event: ReactMouseEvent, index: number) {
+    // The click that ends a drag is not a pick. Enter is never part of a drag.
+    if (event.detail > 0 && dragged.current) {
       dragged.current = false;
+      event.preventDefault();
       return;
     }
-    if (open) {
-      if (index === openIndex) close();
-      else show(index);
-    } else if (index === target) show(index);
+    // Ctrl, Cmd and Shift clicks are the browser's: a new tab or window.
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    if (index === target) pick(index);
     else goTo(index);
   }
 
-  /** The pose, and where it goes on the stage, while a folder is open. */
-  function openPose(index: number): Pose {
-    if (index === openIndex) return { y: OPEN_TOP, tilt: 0, scale: 1, opacity: 1 };
-    const place = index < openIndex ? index : index - 1;
+  /** The pose, and where it goes on the stage, while a folder is pulled out. */
+  function pulledPose(index: number): Pose {
+    if (index === pickedIndex) return { y: PULL_TOP, tilt: 0, scale: 1.04, opacity: 1 };
+    const place = index < pickedIndex ? index : index - 1;
     return {
-      // Tucked just under the open folder, each one peeking out below the one in front.
-      y: OPEN_TOP + 60 + place * 16,
+      // Tucked just under the pulled out folder, each one peeking out below the one in front.
+      y: PULL_TOP + 60 + place * 16,
       tilt: -62,
       scale: 0.86,
       opacity: place < PILE ? 1 : 0,
@@ -244,45 +301,27 @@ export function FolderStack({ projects }: { projects: Project[] }) {
         onPointerCancel={endDrag}
         // Isolated, so the folders' stacking order stays under the top bar and dialogs.
         className="relative isolate overflow-x-clip select-none"
-        style={{ height: STAGE_HEIGHT, touchAction: open ? 'auto' : 'pan-x pinch-zoom' }}
+        style={{ height: STAGE_HEIGHT, touchAction: 'pan-x pinch-zoom' }}
       >
-        {shown && (
-          <>
-            <div
-              aria-hidden
-              className="absolute left-1/2 -translate-x-1/2 rounded-2xl border border-line-strong bg-[#050505]"
-              style={{
-                top: 16,
-                height: OPEN_TOP + FOLDER_HEIGHT - 8,
-                width: Math.min(width + 16, FOLDER_WIDTH + 16),
-                zIndex: 900,
-              }}
-            />
-            <div className="absolute inset-x-0 top-0 mx-auto" style={{ width, zIndex: 1002 }}>
-              <FolderPapers
-                key={shown.id}
-                projectId={shown.id}
-                title={shown.title}
-                closing={!open}
-              />
-            </div>
-          </>
-        )}
         <ul>
           {projects.map((project, index) => {
-            const pose = open ? openPose(index) : folderPose(index - position);
-            const y = open ? pose.y : frontTop + pose.y;
+            const pose = picked ? pulledPose(index) : folderPose(index - position);
+            const y = picked ? pose.y : frontTop + pose.y;
             const hidden = pose.opacity <= 0;
-            // Above its own papers while open or shutting.
-            const zIndex = project.id === shown?.id ? 1003 : 1000 - index;
+            const out = project.id === shownId;
+            const open = project.id === picked?.id;
+            const statusId = `folder-status-${project.id}`;
             return (
               <li
                 key={project.id}
-                className={cx('absolute top-0 left-1/2 origin-bottom', shown && 'folder-settle')}
+                className={cx(
+                  'absolute top-0 left-1/2 origin-bottom',
+                  shownId !== null && 'folder-settle',
+                )}
                 style={{
                   width,
                   height: FOLDER_HEIGHT,
-                  zIndex,
+                  zIndex: out ? 1003 : 1000 - index,
                   opacity: pose.opacity,
                   visibility: hidden ? 'hidden' : undefined,
                   transform: `translate(-50%, ${y}px) perspective(1400px) rotateX(${pose.tilt}deg) scale(${pose.scale})`,
@@ -291,17 +330,26 @@ export function FolderStack({ projects }: { projects: Project[] }) {
                 <Heading level={2} className="sr-only">
                   {project.title}
                 </Heading>
-                <button
-                  ref={(button) => {
-                    if (button) buttons.current.set(project.id, button);
-                    else buttons.current.delete(project.id);
+                <span id={statusId} hidden>
+                  {statusLabels[project.status]}
+                </span>
+                {out && <FolderBack width={width} />}
+                {open && <FolderPapers projectId={project.id} title={project.title} />}
+                <Link
+                  ref={(link) => {
+                    if (link) links.current.set(project.id, link);
+                    else links.current.delete(project.id);
                   }}
-                  type="button"
-                  aria-label={`${project.title}, ${statusLabels[project.status]}`}
-                  aria-expanded={index === openIndex}
+                  to={`/projects/${project.id}`}
+                  draggable={false}
+                  aria-label={`Open ${project.title}`}
+                  aria-describedby={statusId}
                   tabIndex={index === front ? 0 : -1}
-                  onClick={(event) => handleClick(index, event.detail > 0)}
-                  className="folder-button relative block h-full w-full cursor-pointer text-left outline-none"
+                  onClick={(event) => handleClick(event, index)}
+                  className={cx(
+                    'folder-button folder-cover relative z-[2] block h-full w-full origin-bottom cursor-pointer text-left outline-none',
+                    open && 'folder-cover-open',
+                  )}
                 >
                   <ProjectCard
                     project={project}
@@ -310,35 +358,11 @@ export function FolderStack({ projects }: { projects: Project[] }) {
                     height={FOLDER_HEIGHT}
                     statusLabel={statusLabels[project.status]}
                   />
-                </button>
+                </Link>
               </li>
             );
           })}
         </ul>
-        {open && (
-          <div className="absolute inset-x-0 bottom-2 z-[1004] flex justify-center gap-3">
-            <Link
-              to={`/projects/${open.id}`}
-              className={cx(
-                'inline-flex h-11 items-center rounded-xl bg-blue px-4 text-base font-semibold text-on-accent hover:bg-blue-strong',
-                interactive,
-              )}
-            >
-              Open project
-            </Link>
-            <button
-              type="button"
-              onClick={close}
-              className={cx(
-                'inline-flex h-11 items-center gap-2 rounded-xl border border-line bg-surface px-4 text-base text-ink hover:bg-ice',
-                interactive,
-              )}
-            >
-              <X aria-hidden size={20} strokeWidth={1.5} />
-              Close folder
-            </button>
-          </div>
-        )}
       </div>
       <div aria-live="polite" className="sr-only">
         {announcement}

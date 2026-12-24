@@ -69,7 +69,7 @@ Runs lint, typecheck, tests and build in one go.
 - The backend checks every permission itself, so hiding a button is only for tidiness.
 - The site has a light and a dark theme: dark is the default until you press "Dark mode" or "Light mode" (top bar, or "More" on a phone), and this browser remembers the pick.
 - On wide screens, Dashboard, Ledger, Projects and Compliance are one long page: scroll, or use the menu wheel. The logo goes back to Dashboard. The address follows the part you are looking at.
-- Projects are a stack of folders: scroll, drag or use the arrow keys over it (up goes forward, down goes back), then click the front folder to see its documents.
+- Projects are a stack of folders: scroll, drag or use the arrow keys over it (up goes forward, down goes back), then click the front folder: it opens, shows its papers and goes to the project.
 - The menu wheel hides at the right edge. The white handle (black in light mode) marks the page you are on. Hover the wheel (or tap it) to open it, then scroll over it to move to the next or previous page, or click one.
 - Locally, `VITE_DEV_LOGIN=true` adds "Sign in as ..." buttons for the sample people listed in `sql/README.md`.
 

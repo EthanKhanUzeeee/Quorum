@@ -13,11 +13,11 @@ const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)'
  * The one position all folders are drawn from. `target` is the folder wanted in front and
  * `position` glides toward it on a spring.
  */
-export function useStackPosition(count: number) {
-  const [target, setTarget] = useState(0);
-  const [position, setPosition] = useState(0);
-  const wanted = useRef(0);
-  const shown = useRef(0);
+export function useStackPosition(count: number, initial = 0) {
+  const [target, setTarget] = useState(initial);
+  const [position, setPosition] = useState(initial);
+  const wanted = useRef(initial);
+  const shown = useRef(initial);
   const speed = useRef(0);
   const frame = useRef(0);
 

@@ -285,8 +285,7 @@ test('the way back from a project keeps the projects filter', async () => {
   const user = userEvent.setup();
   const { scrolledTo } = renderAt('/projects?status=cleared');
   await ready();
-  await user.click(await section('Projects').findByRole('button', { name: /Intramurals/ }));
-  await user.click(section('Projects').getByRole('link', { name: 'Open project' }));
+  await user.click(await section('Projects').findByRole('link', { name: 'Open Intramurals' }));
   expect(url()).toBe('/projects/4');
   const back = within(screen.getByRole('main')).getByRole('link', { name: 'Projects' });
   expect(back).toHaveAttribute('href', '/projects?status=cleared');

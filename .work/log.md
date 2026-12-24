@@ -249,3 +249,11 @@
 2026-12-24 16:45 | T036 | claude-builder | ready | stacked paper sheets, fixed stage height, pile under open folder; pnpm check passes (160 tests)
 2026-12-24 16:45 | T036 | claude-builder | assumption | A fixed stage height leaves empty space above short stacks
 2026-12-24 | T036 | hub | done | fix pass, review PASS, touch scroll fix when open, fonts added (owner OK)
+2026-12-24 16:35 | T037 | claude-builder | ready | folder pick sequence opens the project; pnpm check 163 passed
+2026-12-24 16:35 | T037 | claude-builder | assumption | second click of a double click does not cancel the sequence
+2026-12-24 16:35 | T037 | claude-builder | assumption | cancel removes papers at once; cover and folder animate back
+2026-12-24 16:35 | T037 | claude-builder | assumption | page fade/scale only when the project is reached from a folder
+2026-12-24 16:35 | T037 | claude-builder | assumption | papers rise with blank status until detail loads; in-folder loading/retry messages removed
+2026-12-24 16:35 | T037 | claude-builder | assumption | folder status is its accessible description, not part of the name
+2026-12-24 16:35 | T037 | claude-builder | assumption | front folder rests 16px lower with a short stack
+2026-12-24 | T037 | hub | done | review PASS, browser checked

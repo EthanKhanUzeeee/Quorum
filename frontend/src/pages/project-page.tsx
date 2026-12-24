@@ -1,5 +1,5 @@
 import { ArrowLeft } from 'lucide-react';
-import { Link, useParams } from 'react-router';
+import { Link, useLocation, useParams } from 'react-router';
 import { EmptyState } from '../components/empty-state';
 import { InlineError } from '../components/inline-error';
 import { Skeleton } from '../components/skeleton';
@@ -15,6 +15,7 @@ export function ProjectPage() {
   const id = /^[1-9]\d*$/.test(projectId) ? Number(projectId) : null;
   const project = useProject(id);
   const sectionTo = useSectionTo();
+  const fromFolder = (useLocation().state as { fromFolder?: boolean } | null)?.fromFolder;
   const missing =
     id === null || (project.error instanceof ApiError && project.error.status === 404);
 
@@ -36,7 +37,7 @@ export function ProjectPage() {
   }
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className={cx('flex flex-col gap-4', fromFolder && 'page-enter')}>
       <Link
         to={sectionTo('/projects')}
         className={cx(

@@ -7,8 +7,10 @@ export const RISE = 24;
 export const DEPTH = 9;
 /** Room under the front folder for the passed ones to stick out into. */
 export const BELOW = 140;
-/** Where the open folder's top sits, leaving room above it for the papers. */
-export const OPEN_TOP = 160;
+/** The highest the front folder rests, so that pulling it out always lifts it. */
+export const REST_TOP = 176;
+/** Where a pulled out folder's top sits, leaving room above it for the papers. */
+export const PULL_TOP = 136;
 /** How much of each paper shows above the one in front of it. */
 export const PAPER_STRIP = 22;
 /** One height for every state and any number of folders, so nothing on the page moves. */

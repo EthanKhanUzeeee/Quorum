@@ -184,19 +184,29 @@ html[data-theme='dark'] .bg-ink\/40 {
  * grow on hover and focus, and its rings turn all the time.
  */
 @media (prefers-reduced-motion: no-preference) {
-  /* The second exception: folders settling open or shut, and their papers coming out. */
+  /* The second exception: a picked folder pulling out, opening and its papers coming out. */
   .folder-settle {
     transition:
-      transform 300ms ease-out,
-      opacity 300ms ease-out !important;
+      transform 380ms ease-out,
+      opacity 380ms ease-out !important;
+  }
+
+  .folder-cover {
+    transition: transform 300ms ease-out !important;
+  }
+
+  /* Starts once the folder is out of the stack. */
+  .folder-cover-open {
+    transition: transform 420ms ease-in-out 380ms !important;
+  }
+
+  /* The project page arriving from its folder. */
+  .page-enter {
+    animation: page-enter 200ms ease-out !important;
   }
 
   .folder-paper {
     animation: folder-paper 300ms ease-out var(--paper-delay) backwards !important;
-  }
-
-  .folder-paper-out {
-    animation: folder-paper-out 250ms ease-in var(--paper-delay) forwards !important;
   }
 
   .wheel-pill {
@@ -224,7 +234,19 @@ html[data-theme='dark'] .bg-ink\/40 {
   }
 }
 
-/* Sheets are hidden until their turn, then start and end behind the folder front. */
+/* The front cover swings down toward the reader on its bottom edge. */
+.folder-cover-open {
+  transform: perspective(1400px) rotateX(-72deg);
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    scale: 0.98;
+  }
+}
+
+/* Sheets are hidden until their turn, then start down inside the folder. */
 @keyframes folder-paper {
   from {
     translate: 0 var(--paper-from);
@@ -233,17 +255,6 @@ html[data-theme='dark'] .bg-ink\/40 {
 
   1% {
     opacity: 1;
-  }
-}
-
-@keyframes folder-paper-out {
-  99% {
-    opacity: 1;
-  }
-
-  to {
-    translate: 0 var(--paper-from);
-    opacity: 0;
   }
 }
 

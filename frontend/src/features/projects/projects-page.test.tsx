@@ -1,14 +1,18 @@
 import { QueryClientProvider } from '@tanstack/react-query';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
+import { MemoryRouter, Route, Routes, useLocation, useNavigate } from 'react-router';
 import { afterEach, expect, test, vi } from 'vitest';
 import { createQueryClient } from '../../lib/api';
 import { AuthProvider } from '../../lib/auth';
 import type { ProjectCard, Role } from '../../lib/types';
 import { ProjectsPage } from '../../pages/projects-page';
 
+const still = window.matchMedia;
+
 afterEach(() => {
+  vi.useRealTimers();
+  window.matchMedia = still;
   vi.unstubAllGlobals();
 });
 
@@ -64,7 +68,15 @@ function lastListQuery(fetchMock: ReturnType<typeof mockApi>) {
 
 function CurrentUrl() {
   const { pathname, search } = useLocation();
-  return <output data-testid="url">{pathname + search}</output>;
+  const navigate = useNavigate();
+  return (
+    <>
+      <output data-testid="url">{pathname + search}</output>
+      <button type="button" onClick={() => void navigate(-1)}>
+        Browser back
+      </button>
+    </>
+  );
 }
 
 function renderAt(path: string) {
@@ -95,20 +107,21 @@ const detail = {
   },
 };
 
-const folder = (name: RegExp) => screen.findByRole('button', { name });
+const folder = (name: RegExp) => screen.findByRole('link', { name });
 const stage = () => screen.getByTestId('folder-stage');
 
 test('folders are drawn from the data, with only the front one tabbable', async () => {
   mockApi('member', [project, second]);
   renderAt('/projects');
-  const front = await folder(/^Intramurals, Pre-event$/);
+  const front = await folder(/^Open Intramurals$/);
+  expect(front).toHaveAccessibleDescription('Pre-event');
+  expect(front).toHaveAttribute('href', '/projects/4');
   expect(front).toHaveTextContent('Maria Santos');
   expect(front).toHaveTextContent('Pre-event · XU Gym');
   expect(front).toHaveTextContent('Nov 3 – 5, 2026');
   expect(front).toHaveTextContent('2/6');
   expect(front).toHaveAttribute('tabindex', '0');
-  expect(front).toHaveAttribute('aria-expanded', 'false');
-  expect(await folder(/^Acquaintance Party, Draft$/)).toHaveAttribute('tabindex', '-1');
+  expect(await folder(/^Open Acquaintance Party$/)).toHaveAttribute('tabindex', '-1');
 });
 
 test('the wheel is inverted, steps one folder, and is let go at the ends', async () => {
@@ -149,18 +162,6 @@ test('arrow keys move through the folders and focus follows', async () => {
   expect(first).toHaveFocus();
 });
 
-test('a folder behind comes to the front first, then opens', async () => {
-  mockApi('member', [project, second]);
-  const user = userEvent.setup();
-  renderAt('/projects');
-  const next = await folder(/Acquaintance/);
-  await user.click(next);
-  expect(next).toHaveAttribute('tabindex', '0');
-  expect(next).toHaveAttribute('aria-expanded', 'false');
-  await user.click(next);
-  expect(next).toHaveAttribute('aria-expanded', 'true');
-});
-
 /** The list mock, plus the detail of project 4 with its documents. */
 function mockDetail(items?: ProjectCard[]) {
   const fetchMock = mockApi('member', items);
@@ -170,80 +171,111 @@ function mockDetail(items?: ProjectCard[]) {
   );
 }
 
-test('opening shows the documents, and Escape or Close shuts the folder', async () => {
-  mockDetail();
-  const user = userEvent.setup();
-  renderAt('/projects');
-  const card = await folder(/Intramurals/);
+const url = () => screen.getByTestId('url').textContent;
+const wait = (ms: number) => act(() => vi.advanceTimersByTimeAsync(ms));
+const top = (link: HTMLElement) =>
+  Number(/, (-?[\d.]+)px\)/.exec(link.closest('li')!.style.transform)![1]);
 
-  act(() => card.focus());
-  await user.keyboard('{Enter}');
-  expect(card).toHaveAttribute('aria-expanded', 'true');
-  expect(screen.getByText('Opened Intramurals')).toBeInTheDocument();
-  const papers = within(await screen.findByRole('list', { name: 'Documents of Intramurals' }));
+/** The stack with motion on and its folders loaded; timers are fake from here on. */
+async function renderMoving(items?: ProjectCard[], path = '/projects') {
+  window.matchMedia = (query) => ({ ...still(query), matches: false });
+  mockDetail(items);
+  renderAt(path);
+  const card = await folder(/Intramurals/);
+  vi.useFakeTimers();
+  return card;
+}
+
+test('clicking the front folder plays the sequence, then opens its project', async () => {
+  const card = await renderMoving();
+  fireEvent.click(card);
+  expect(screen.getByText('Opening Intramurals')).toBeInTheDocument();
+  expect(card).toHaveClass('folder-cover-open');
+  expect(card.closest('li')!.style.transform).toContain('scale(1.04)');
+  expect(screen.getByTestId('folder-back')).toBeInTheDocument();
+
+  await wait(1199);
+  expect(url()).toBe('/projects');
+  const papers = within(screen.getByRole('list', { name: 'Documents of Intramurals' }));
   expect(papers.getAllByRole('listitem')).toHaveLength(6);
   expect(papers.getByText('Project Proposal').closest('li')).toHaveTextContent('Approved');
   expect(papers.getByText('Budget Proposal').closest('li')).toHaveTextContent('Missing');
-  expect(screen.getByRole('link', { name: 'Open project' })).toHaveAttribute('href', '/projects/4');
+  expect(papers.getAllByRole('listitem').map((sheet) => parseInt(sheet.style.top))).toEqual([
+    0, 22, 44, 66, 88, 110,
+  ]);
 
-  await user.keyboard('{Escape}');
-  expect(card).toHaveAttribute('aria-expanded', 'false');
-  expect(screen.getByText('Closed Intramurals')).toBeInTheDocument();
-  expect(screen.queryByRole('list', { name: /Documents of/ })).not.toBeInTheDocument();
-
-  await user.click(card);
-  await user.click(screen.getByRole('button', { name: 'Close folder' }));
-  expect(card).toHaveAttribute('aria-expanded', 'false');
+  await wait(1);
+  expect(url()).toBe('/projects/4');
+  expect(screen.getByText('Project page')).toBeInTheDocument();
 });
 
-test('the papers are stacked, and the other folders pile up under the open one', async () => {
-  const third = { ...second, id: 8, title: 'Fun Run' };
-  mockDetail([project, second, third]);
-  const user = userEvent.setup();
-  renderAt('/projects');
-  const card = await folder(/Intramurals/);
+test('the other folders pile up under the pulled out one, and the stage keeps its height', async () => {
+  const card = await renderMoving([project, second, { ...second, id: 8, title: 'Fun Run' }]);
   const height = stage().style.height;
-
-  await user.click(card);
-  const papers = await screen.findByRole('list', { name: 'Documents of Intramurals' });
-  const tops = within(papers)
-    .getAllByRole('listitem')
-    .map((sheet) => parseInt(sheet.style.top));
-  expect(tops).toEqual([0, 22, 44, 66, 88, 110]);
-
-  const top = (button: HTMLElement) =>
-    Number(/, (-?[\d.]+)px\)/.exec(button.closest('li')!.style.transform)![1]);
+  const resting = top(card);
+  fireEvent.click(card);
+  expect(top(card)).toBeLessThan(resting);
   for (const name of [/Acquaintance/, /Fun Run/]) {
-    const piled = await folder(name);
-    expect(piled.closest('li')).toHaveStyle({ opacity: '1' });
+    const piled = screen.getByRole('link', { name });
     expect(piled.closest('li')!.style.transform).toContain('rotateX(-62deg)');
     expect(top(piled)).toBeGreaterThan(top(card));
   }
-
-  // The stage never changes height, so the page does not jump.
-  expect(stage().style.height).toBe(height);
-  await user.click(screen.getByRole('button', { name: 'Close folder' }));
   expect(stage().style.height).toBe(height);
 });
 
-test('with motion, the papers slide back in before they go', async () => {
-  const still = window.matchMedia;
-  window.matchMedia = (query) => ({ ...still(query), matches: false });
-  try {
-    mockDetail();
-    const user = userEvent.setup();
-    renderAt('/projects');
-    const card = await folder(/Intramurals/);
-    await user.click(card);
-    const papers = await screen.findByRole('list', { name: 'Documents of Intramurals' });
+test.each(['Escape', 'a click'])('%s during the sequence puts the folder back', async (how) => {
+  const card = await renderMoving();
+  const resting = top(card);
+  fireEvent.click(card);
+  await wait(700);
+  if (how === 'Escape') fireEvent.keyDown(card, { key: 'Escape' });
+  else fireEvent.click(card);
 
-    await user.click(screen.getByRole('button', { name: 'Close folder' }));
-    expect(card).toHaveAttribute('aria-expanded', 'false');
-    expect(within(papers).getAllByRole('listitem')[0]).toHaveClass('folder-paper-out');
-    await waitFor(() => expect(papers).not.toBeInTheDocument());
-  } finally {
-    window.matchMedia = still;
-  }
+  expect(card).not.toHaveClass('folder-cover-open');
+  expect(top(card)).toBe(resting);
+  expect(screen.queryByRole('list', { name: /Documents of/ })).not.toBeInTheDocument();
+  await wait(2000);
+  expect(url()).toBe('/projects');
+  expect(screen.queryByTestId('folder-back')).not.toBeInTheDocument();
+});
+
+test('a folder behind rolls to the front first, then opens', async () => {
+  window.matchMedia = (query) => ({ ...still(query), matches: true });
+  mockApi('member', [project, second]);
+  const user = userEvent.setup();
+  renderAt('/projects');
+  const next = await folder(/Acquaintance/);
+  await user.click(next);
+  expect(next).toHaveAttribute('tabindex', '0');
+  expect(url()).toBe('/projects');
+  await user.click(next);
+  expect(url()).toBe('/projects/7');
+});
+
+test('with reduced motion, Enter opens the project at once', async () => {
+  mockApi('member');
+  const user = userEvent.setup();
+  renderAt('/projects');
+  const card = await folder(/Intramurals/);
+  act(() => card.focus());
+  await user.keyboard('{Enter}');
+  expect(url()).toBe('/projects/4');
+});
+
+test('Back returns to the same folder at the front, closed, with the filters', async () => {
+  mockApi('member', [project, second]);
+  const user = userEvent.setup();
+  renderAt('/projects?mine=1');
+  await folder(/Intramurals/);
+  fireEvent.wheel(stage(), { deltaY: -100 });
+  await user.click(await folder(/Acquaintance/));
+  expect(url()).toBe('/projects/7');
+
+  await user.click(screen.getByRole('button', { name: 'Browser back' }));
+  expect(url()).toBe('/projects?mine=1');
+  const card = await folder(/Acquaintance/);
+  expect(card).toHaveAttribute('tabindex', '0');
+  expect(card).not.toHaveClass('folder-cover-open');
 });
 
 test('with reduced motion a step happens at once, without animation frames', async () => {
@@ -261,7 +293,7 @@ test('tab and filter changes go to the URL and the request', async () => {
   const fetchMock = mockApi('member');
   const user = userEvent.setup();
   renderAt('/projects?page=2');
-  await screen.findByRole('button', { name: /Intramurals/ });
+  await folder(/Intramurals/);
   expect(lastListQuery(fetchMock)).toEqual({ termId: '2', page: '2', pageSize: '24' });
 
   await user.click(screen.getByRole('tab', { name: 'In progress' }));
