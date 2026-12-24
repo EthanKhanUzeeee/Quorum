@@ -1,6 +1,6 @@
 import { cx } from './styles';
 
-// Logo colors are fixed: they do not change with the theme.
+// Seat colors are fixed; only the handle follows the theme (--color-logo-handle).
 const ORANGE = '#FF5300';
 const PURPLE = '#7C4DFF';
 const CREAM = '#F4F0E8';
@@ -94,7 +94,14 @@ export function QuorumLogo({ variant = 'full', size = 32, className }: QuorumLog
           strokeLinejoin="round"
         />
       ))}
-      <path d={handle} fill={CREAM} stroke={CREAM} strokeWidth={2 * INSET} strokeLinejoin="round" />
+      <path
+        d={handle}
+        fill={CREAM}
+        stroke={CREAM}
+        className="fill-logo-handle stroke-logo-handle"
+        strokeWidth={2 * INSET}
+        strokeLinejoin="round"
+      />
     </svg>
   );
   if (variant === 'mark') return <span className={cx('inline-flex', className)}>{mark}</span>;

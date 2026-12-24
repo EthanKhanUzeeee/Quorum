@@ -205,3 +205,5 @@
 - 2026-12-24 01:02 claude-builder T031 ready (retry of owner corrections): logo matched to reference by pixel measurement, orange #FF5300
 - 2026-12-24 01:02 claude-builder T031 assumption: reference image overrides ticket seat counts (7 outer, 4 inner, no third ring)
 - 2026-12-24 01:11 claude-builder T031 ready (retry1): logo diffed against reference by render, 1.5% pixel mismatch; purple now #7C4DFF
+2026-12-24 13:40 | T032 | hub | ready | pnpm check passed (113 tests), both themes checked in the browser
+2026-12-24 13:43 | T032 | hub | done | reviewer PASS

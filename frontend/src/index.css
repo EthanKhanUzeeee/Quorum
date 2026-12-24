@@ -24,6 +24,8 @@
   --color-deduct: #b91c1c;
   --color-deduct-tint: #fee2e2;
   --color-wait: #b45309;
+  /* The logo's handle: cream vanishes on white, so light mode draws it in ink. */
+  --color-logo-handle: #0a0a0a;
 
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
@@ -69,6 +71,7 @@ html[data-theme='dark'] {
   --color-deduct: #f87171;
   --color-deduct-tint: #3a1d23;
   --color-wait: #fbbf24;
+  --color-logo-handle: #f4f0e8;
 }
 
 /* Ink is light in the dark theme, so the dialog and drawer backdrops would turn into a white haze. */
