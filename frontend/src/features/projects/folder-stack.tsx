@@ -36,6 +36,8 @@ const CLICK_SLACK = 8;
 const SEQUENCE_MS = 1200;
 /** How long a cancelled folder takes to get back into the stack. */
 const CLOSE_MS = 450;
+/** Folders shown in the pile under a pulled out one. */
+const PILE = 4;
 
 const statusLabels: Record<ProjectStatus, string> = {
   draft: 'Draft',
@@ -275,8 +277,14 @@ export function FolderStack({ projects }: { projects: Project[] }) {
   /** The pose, and where it goes on the stage, while a folder is pulled out. */
   function pulledPose(index: number): Pose {
     if (index === pickedIndex) return { y: PULL_TOP, tilt: 0, scale: 1.04, opacity: 1 };
-    // The others fade where they stand, so nothing new pops up around the pulled out folder.
-    return { ...folderPose(index - position), opacity: 0 };
+    const place = index < pickedIndex ? index : index - 1;
+    return {
+      // Tucked just under the pulled out folder, each one peeking out below the one in front.
+      y: PULL_TOP + 60 + place * 16,
+      tilt: -62,
+      scale: 0.86,
+      opacity: place < PILE ? 1 : 0,
+    };
   }
 
   return (
@@ -315,9 +323,7 @@ export function FolderStack({ projects }: { projects: Project[] }) {
                   height: FOLDER_HEIGHT,
                   zIndex: out ? 1003 : 1000 - index,
                   opacity: pose.opacity,
-                  // While one is pulled out the rest fade, so they stay visible until the fade ends.
-                  visibility: hidden && !picked ? 'hidden' : undefined,
-                  pointerEvents: hidden ? 'none' : undefined,
+                  visibility: hidden ? 'hidden' : undefined,
                   transform: `translate(-50%, ${y}px) perspective(1400px) rotateX(${pose.tilt}deg) scale(${pose.scale})`,
                 }}
               >
