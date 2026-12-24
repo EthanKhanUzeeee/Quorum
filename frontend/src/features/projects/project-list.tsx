@@ -4,7 +4,7 @@ import { Skeleton } from '../../components/skeleton';
 import { cx, interactive } from '../../components/styles';
 import { PAGE_SIZE, type useProjects } from './api';
 import { useProjectFilters } from './filters';
-import { ProjectCard } from './project-card';
+import { FolderStack } from './folder-stack';
 
 const grid = 'grid gap-4 md:grid-cols-2 xl:grid-cols-3';
 
@@ -80,13 +80,8 @@ export function ProjectList({ projects, onNewProject }: ProjectListProps) {
           onAction={onNewProject}
         />
       ) : (
-        <ul className={grid}>
-          {items.map((project) => (
-            <li key={project.id} className="min-w-0">
-              <ProjectCard project={project} />
-            </li>
-          ))}
-        </ul>
+        // A different list starts at its first folder again.
+        <FolderStack key={items.map((project) => project.id).join()} projects={items} />
       )}
       {/* A hand-typed page past the end still needs a way back. */}
       {(pages > 1 || (items.length === 0 && total > 0)) && (

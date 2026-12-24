@@ -63,12 +63,14 @@ export function ProjectFilters({ terms, termId }: ProjectFiltersProps) {
   ];
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-3 shadow-card">
       <PillTabs
         label="Project status"
         tabs={statusTabs}
         value={filters.status}
         onChange={(status) => setFilter('status', status)}
+        // One segmented control: the tabs share a single track.
+        className="gap-0! self-start rounded-full border border-line max-md:self-stretch max-md:[&>button]:grow max-md:[&>button]:px-2"
       />
       <div className="grid items-end gap-3 md:grid-cols-[minmax(0,1fr)_16rem_auto]">
         <DebouncedSearch value={filters.q} onCommit={(q) => setFilter('q', q)} />

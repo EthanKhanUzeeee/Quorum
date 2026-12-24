@@ -1,5 +1,5 @@
 import { QueryClientProvider } from '@tanstack/react-query';
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
 import { afterEach, expect, test, vi } from 'vitest';
@@ -83,22 +83,185 @@ function renderAt(path: string) {
   );
 }
 
-test('cards link to the project and show head, dates and progress', async () => {
-  mockApi('member');
+const second: ProjectCard = { ...project, id: 7, title: 'Acquaintance Party', status: 'draft' };
+
+const proposal = { auditStatus: 'audited' };
+
+const detail = {
+  ...project,
+  documents: {
+    pre: { project_proposal: proposal, budget_proposal: null, student_agreement: null },
+    post: { liquidation_report: null, documentation_report: null, evaluation: null },
+  },
+};
+
+const folder = (name: RegExp) => screen.findByRole('button', { name });
+const stage = () => screen.getByTestId('folder-stage');
+
+test('folders are drawn from the data, with only the front one tabbable', async () => {
+  mockApi('member', [project, second]);
   renderAt('/projects');
-  const card = await screen.findByRole('link', { name: /Intramurals/ });
-  expect(card).toHaveAttribute('href', '/projects/4');
-  expect(card).toHaveTextContent('Maria Santos');
-  expect(card).toHaveTextContent('Nov 3, 2026 – Nov 5, 2026');
-  expect(card).toHaveTextContent('Pre 2/3');
-  expect(card).toHaveTextContent('Post 0/3');
+  const front = await folder(/^Intramurals, Pre-event$/);
+  expect(front).toHaveTextContent('Maria Santos');
+  expect(front).toHaveTextContent('Pre-event · XU Gym');
+  expect(front).toHaveTextContent('Nov 3 – 5, 2026');
+  expect(front).toHaveTextContent('2/6');
+  expect(front).toHaveAttribute('tabindex', '0');
+  expect(front).toHaveAttribute('aria-expanded', 'false');
+  expect(await folder(/^Acquaintance Party, Draft$/)).toHaveAttribute('tabindex', '-1');
+});
+
+test('the wheel is inverted, steps one folder, and is let go at the ends', async () => {
+  mockApi('member', [project, second]);
+  renderAt('/projects');
+  const first = await folder(/Intramurals/);
+  const next = await folder(/Acquaintance/);
+
+  // fireEvent returns false when the page was stopped from scrolling.
+  expect(fireEvent.wheel(stage(), { deltaY: 100 })).toBe(true);
+  expect(first).toHaveAttribute('tabindex', '0');
+  expect(fireEvent.wheel(stage(), { deltaY: -100 })).toBe(false);
+  expect(next).toHaveAttribute('tabindex', '0');
+  expect(fireEvent.wheel(stage(), { deltaY: -100 })).toBe(true);
+  expect(fireEvent.wheel(stage(), { deltaY: 100 })).toBe(false);
+  expect(first).toHaveAttribute('tabindex', '0');
+});
+
+test('small wheel moves add up to one step', async () => {
+  mockApi('member', [project, second]);
+  renderAt('/projects');
+  const next = await folder(/Acquaintance/);
+  fireEvent.wheel(stage(), { deltaY: -30 });
+  expect(next).toHaveAttribute('tabindex', '-1');
+  fireEvent.wheel(stage(), { deltaY: -30 });
+  expect(next).toHaveAttribute('tabindex', '0');
+});
+
+test('arrow keys move through the folders and focus follows', async () => {
+  mockApi('member', [project, second]);
+  const user = userEvent.setup();
+  renderAt('/projects');
+  const first = await folder(/Intramurals/);
+  act(() => first.focus());
+  await user.keyboard('{ArrowUp}');
+  expect(await folder(/Acquaintance/)).toHaveFocus();
+  await user.keyboard('{ArrowDown}');
+  expect(first).toHaveFocus();
+});
+
+test('a folder behind comes to the front first, then opens', async () => {
+  mockApi('member', [project, second]);
+  const user = userEvent.setup();
+  renderAt('/projects');
+  const next = await folder(/Acquaintance/);
+  await user.click(next);
+  expect(next).toHaveAttribute('tabindex', '0');
+  expect(next).toHaveAttribute('aria-expanded', 'false');
+  await user.click(next);
+  expect(next).toHaveAttribute('aria-expanded', 'true');
+});
+
+/** The list mock, plus the detail of project 4 with its documents. */
+function mockDetail(items?: ProjectCard[]) {
+  const fetchMock = mockApi('member', items);
+  const answer = fetchMock.getMockImplementation()!;
+  fetchMock.mockImplementation(async (input, init) =>
+    String(input) === '/api/projects/4' ? Response.json(detail) : answer(input, init),
+  );
+}
+
+test('opening shows the documents, and Escape or Close shuts the folder', async () => {
+  mockDetail();
+  const user = userEvent.setup();
+  renderAt('/projects');
+  const card = await folder(/Intramurals/);
+
+  act(() => card.focus());
+  await user.keyboard('{Enter}');
+  expect(card).toHaveAttribute('aria-expanded', 'true');
+  expect(screen.getByText('Opened Intramurals')).toBeInTheDocument();
+  const papers = within(await screen.findByRole('list', { name: 'Documents of Intramurals' }));
+  expect(papers.getAllByRole('listitem')).toHaveLength(6);
+  expect(papers.getByText('Project Proposal').closest('li')).toHaveTextContent('Approved');
+  expect(papers.getByText('Budget Proposal').closest('li')).toHaveTextContent('Missing');
+  expect(screen.getByRole('link', { name: 'Open project' })).toHaveAttribute('href', '/projects/4');
+
+  await user.keyboard('{Escape}');
+  expect(card).toHaveAttribute('aria-expanded', 'false');
+  expect(screen.getByText('Closed Intramurals')).toBeInTheDocument();
+  expect(screen.queryByRole('list', { name: /Documents of/ })).not.toBeInTheDocument();
+
+  await user.click(card);
+  await user.click(screen.getByRole('button', { name: 'Close folder' }));
+  expect(card).toHaveAttribute('aria-expanded', 'false');
+});
+
+test('the papers are stacked, and the other folders pile up under the open one', async () => {
+  const third = { ...second, id: 8, title: 'Fun Run' };
+  mockDetail([project, second, third]);
+  const user = userEvent.setup();
+  renderAt('/projects');
+  const card = await folder(/Intramurals/);
+  const height = stage().style.height;
+
+  await user.click(card);
+  const papers = await screen.findByRole('list', { name: 'Documents of Intramurals' });
+  const tops = within(papers)
+    .getAllByRole('listitem')
+    .map((sheet) => parseInt(sheet.style.top));
+  expect(tops).toEqual([0, 22, 44, 66, 88, 110]);
+
+  const top = (button: HTMLElement) =>
+    Number(/, (-?[\d.]+)px\)/.exec(button.closest('li')!.style.transform)![1]);
+  for (const name of [/Acquaintance/, /Fun Run/]) {
+    const piled = await folder(name);
+    expect(piled.closest('li')).toHaveStyle({ opacity: '1' });
+    expect(piled.closest('li')!.style.transform).toContain('rotateX(-62deg)');
+    expect(top(piled)).toBeGreaterThan(top(card));
+  }
+
+  // The stage never changes height, so the page does not jump.
+  expect(stage().style.height).toBe(height);
+  await user.click(screen.getByRole('button', { name: 'Close folder' }));
+  expect(stage().style.height).toBe(height);
+});
+
+test('with motion, the papers slide back in before they go', async () => {
+  const still = window.matchMedia;
+  window.matchMedia = (query) => ({ ...still(query), matches: false });
+  try {
+    mockDetail();
+    const user = userEvent.setup();
+    renderAt('/projects');
+    const card = await folder(/Intramurals/);
+    await user.click(card);
+    const papers = await screen.findByRole('list', { name: 'Documents of Intramurals' });
+
+    await user.click(screen.getByRole('button', { name: 'Close folder' }));
+    expect(card).toHaveAttribute('aria-expanded', 'false');
+    expect(within(papers).getAllByRole('listitem')[0]).toHaveClass('folder-paper-out');
+    await waitFor(() => expect(papers).not.toBeInTheDocument());
+  } finally {
+    window.matchMedia = still;
+  }
+});
+
+test('with reduced motion a step happens at once, without animation frames', async () => {
+  mockApi('member', [project, second]);
+  renderAt('/projects');
+  const next = await folder(/Acquaintance/);
+  const frames = vi.spyOn(window, 'requestAnimationFrame');
+  fireEvent.wheel(stage(), { deltaY: -100 });
+  expect(next.closest('li')!.style.transform).toContain('rotateX(0deg) scale(1)');
+  expect(frames).not.toHaveBeenCalled();
+  frames.mockRestore();
 });
 
 test('tab and filter changes go to the URL and the request', async () => {
   const fetchMock = mockApi('member');
   const user = userEvent.setup();
   renderAt('/projects?page=2');
-  await screen.findByRole('link', { name: /Intramurals/ });
+  await screen.findByRole('button', { name: /Intramurals/ });
   expect(lastListQuery(fetchMock)).toEqual({ termId: '2', page: '2', pageSize: '24' });
 
   await user.click(screen.getByRole('tab', { name: 'In progress' }));

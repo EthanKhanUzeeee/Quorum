@@ -1,5 +1,8 @@
 @import 'tailwindcss';
 @import '@fontsource/cormorant-sc/500.css';
+@import '@fontsource/inter-tight/400.css';
+@import '@fontsource/inter-tight/500.css';
+@import '@fontsource/barlow-condensed/300.css';
 
 @theme {
   --color-page: #ffffff;
@@ -33,6 +36,9 @@
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
   --font-display: 'Space Grotesk Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --font-wordmark: 'Cormorant SC', 'Times New Roman', serif;
+  /* The project folders. Swap these two lines' first font to change their type. */
+  --font-folder: 'Inter Tight', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-folder-number: 'Barlow Condensed', 'Inter Tight', ui-sans-serif, sans-serif;
 
   --shadow-card: 0 1px 2px rgb(10 10 10 / 0.06);
 }
@@ -87,6 +93,83 @@ html[data-theme='dark'] .bg-ink\/40 {
   background-color: rgb(0 0 0 / 0.6);
 }
 
+/* Project folders: the same colors in both themes, as printed card stock. */
+.folder-dark {
+  --folder-bg: #121212;
+  --folder-ink: #ffffff;
+  --folder-muted: #a0a0a0;
+  --folder-edge: #3a3a3a;
+}
+
+.folder-bar-orange {
+  --folder-bar: #ff5300;
+}
+
+.folder-bar-purple {
+  --folder-bar: #a875ff;
+}
+
+.folder-bar-cream {
+  --folder-bar: #f4f0e8;
+}
+
+.folder-cream,
+.folder-lilac,
+.folder-peach {
+  --folder-ink: #0a0a0a;
+  --folder-muted: #333333;
+  --folder-edge: rgb(10 10 10 / 0.35);
+}
+
+.folder-cream {
+  --folder-bg: #f4f0e8;
+}
+
+.folder-lilac {
+  --folder-bg: #c9b8ff;
+}
+
+.folder-peach {
+  --folder-bg: #ffb38a;
+}
+
+.folder-sheet {
+  background: var(--folder-bg);
+  color: var(--folder-ink);
+}
+
+.folder-muted {
+  color: var(--folder-muted);
+}
+
+.folder-number {
+  font-family: var(--font-folder-number);
+  font-weight: 300;
+  letter-spacing: -0.04em;
+}
+
+.folder-dots {
+  border-color: var(--folder-muted);
+}
+
+.folder-fill {
+  background: var(--folder-bar);
+}
+
+.folder-marker {
+  background: var(--folder-bg);
+  border-color: var(--folder-bar);
+}
+
+.folder-edge {
+  stroke: var(--folder-edge);
+}
+
+.folder-button:focus-visible .folder-edge {
+  stroke: var(--color-blue);
+  stroke-width: 4;
+}
+
 /* Owner asked for no animation anywhere (2026-12-24). */
 *,
 *::before,
@@ -97,10 +180,25 @@ html[data-theme='dark'] .bg-ink\/40 {
 }
 
 /*
- * The one exception (owner, 2026-12-24): the menu wheel. It slides in and out, its items slide and
+ * First exception (owner, 2026-12-24): the menu wheel. It slides in and out, its items slide and
  * grow on hover and focus, and its rings turn all the time.
  */
 @media (prefers-reduced-motion: no-preference) {
+  /* The second exception: folders settling open or shut, and their papers coming out. */
+  .folder-settle {
+    transition:
+      transform 300ms ease-out,
+      opacity 300ms ease-out !important;
+  }
+
+  .folder-paper {
+    animation: folder-paper 300ms ease-out var(--paper-delay) backwards !important;
+  }
+
+  .folder-paper-out {
+    animation: folder-paper-out 250ms ease-in var(--paper-delay) forwards !important;
+  }
+
   .wheel-pill {
     transition:
       translate 200ms ease-out,
@@ -123,6 +221,29 @@ html[data-theme='dark'] .bg-ink\/40 {
 
   .wheel-turn-back {
     animation: wheel-turn 40s linear infinite reverse !important;
+  }
+}
+
+/* Sheets are hidden until their turn, then start and end behind the folder front. */
+@keyframes folder-paper {
+  from {
+    translate: 0 var(--paper-from);
+    opacity: 0;
+  }
+
+  1% {
+    opacity: 1;
+  }
+}
+
+@keyframes folder-paper-out {
+  99% {
+    opacity: 1;
+  }
+
+  to {
+    translate: 0 var(--paper-from);
+    opacity: 0;
   }
 }
 

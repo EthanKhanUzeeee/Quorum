@@ -1,6 +1,6 @@
 # projects
 
-The projects archive: every project across terms as folder cards, with status tabs, search, a term filter and a "Mine" toggle. Officers can start a new project. Data shapes: "Projects" in `.work/api-contract.md`.
+The projects archive: every project across terms as a stack of folders, with status tabs, search, a term filter and a "Mine" toggle. Officers can start a new project. Data shapes: "Projects" in `.work/api-contract.md`.
 
 ## See them
 
@@ -8,12 +8,14 @@ Run `pnpm dev` in `backend/` and in `frontend/`, then open http://localhost:5174
 
 ## Files
 
-- Screen parts: `project-filters.tsx`, `project-list.tsx` (grid, states, pages), `project-card.tsx`
+- Screen parts: `project-filters.tsx`, `project-list.tsx` (states, pages), `folder-stack.tsx` (the stack, open folder, input), `project-card.tsx` (a folder's face), `folder-papers.tsx` (documents), `folder-geometry.ts` (shape and poses), `use-stack-position.ts` (the glide)
 - New project: `new-project-dialog.tsx`, `user-picker.tsx` (searchable head and co-head picker)
 - Data: `api.ts` (queries and the create call), `filters.ts` (filters kept in the URL)
 - `projects-page.test.tsx` tests; the page itself is `pages/projects-page.tsx`
 
 ## Rules
 
+- Wheel up, drag up or Arrow Up goes forward through the stack; down goes back (the owner asked for this inverted direction). At either end the page scrolls as usual.
+- Click or Enter on the front folder opens it; Escape, "Close folder" or a second click shuts it. Reduced motion makes every move instant.
 - Only officer-level users see "New project"; members do not get a disabled button.
 - Filters live in the URL query string (`status`, `q`, `termId`, `mine`, `page`). No `termId` means the current term; `termId=all` means every term. On the one-page layout the URL holds them while Projects is in view; `lib/section.ts` keeps them otherwise.

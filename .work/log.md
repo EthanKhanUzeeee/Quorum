@@ -238,3 +238,14 @@
 2026-12-24 14:45 | T035 | claude-builder | assumption | On an address with no menu item the wedge stays and nothing is marked
 2026-12-24 14:45 | T035 | claude-builder | ready | pnpm check passed, 152 tests; browser not verified
 2026-12-24 | T035 | hub | done | review PASS, browser checked
+2026-12-24 16:15 | T036 | claude-builder | ready | folder stack built; pnpm check passes (158 tests); not checked in a browser
+2026-12-24 16:15 | T036 | claude-builder | assumption | Dragging follows the wheel: up forward, down back
+2026-12-24 16:15 | T036 | claude-builder | assumption | Rejected documents show as dashed sheets; not_required reads Submitted
+2026-12-24 16:15 | T036 | claude-builder | assumption | Design references named in T036 are absent from .work/context/design; built from ticket text
+2026-12-24 16:15 | T036 | claude-builder | assumption | Folder face uses short date ranges and truncates long titles
+2026-12-24 16:15 | T036 | claude-builder | assumption | Space Grotesk 300 stands in for the condensed font
+2026-12-24 16:15 | T036 | claude-builder | assumption | Folder colours are the same in both themes
+2026-12-24 16:15 | T036 | claude-builder | assumption | Wheel scrolls the page while a folder is open
+2026-12-24 16:45 | T036 | claude-builder | ready | stacked paper sheets, fixed stage height, pile under open folder; pnpm check passes (160 tests)
+2026-12-24 16:45 | T036 | claude-builder | assumption | A fixed stage height leaves empty space above short stacks
+2026-12-24 | T036 | hub | done | fix pass, review PASS, touch scroll fix when open, fonts added (owner OK)
