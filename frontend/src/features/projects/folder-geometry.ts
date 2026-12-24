@@ -1,6 +1,6 @@
 /** Desktop folder size in px; narrower screens shrink the width to what fits. */
-export const FOLDER_WIDTH = 340;
-export const FOLDER_HEIGHT = 246;
+export const FOLDER_WIDTH = 400;
+export const FOLDER_HEIGHT = 290;
 /** How much of each folder behind shows above the one in front. */
 export const RISE = 24;
 /** Folders drawn behind the front one. */

@@ -258,3 +258,4 @@
 2026-12-24 16:35 | T037 | claude-builder | assumption | front folder rests 16px lower with a short stack
 2026-12-24 | T037 | hub | done | review PASS, browser checked
 2026-12-24 | T037 | hub | follow-up | owner meant the document papers, not the pile: reverted the fade (e57a043) and removed the papers; pnpm check 163 pass
+2026-12-24 | T037 | hub | follow-up | owner: folders bigger, 340x246 -> 400x290; pnpm check 163 pass; seen at 1440 and 375
