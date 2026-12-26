@@ -79,9 +79,9 @@ type Extraction = { id: number; projectId: number; documentId: number | null; ki
 - `POST /api/auth/google` `{ credential }` (Google Identity Services ID token) → `200 { user: User }` + sets cookie.
   Verify with `google-auth-library` against `GOOGLE_CLIENT_ID`; `email_verified` must be true.
   Email domain must be `my.xu.edu.ph` or `xu.edu.ph` → else `403 WRONG_DOMAIN`.
-  Email must be on the roster and `active` → else `403 NOT_ON_ROSTER`. Emails in `ADMIN_EMAILS` (comma list) are auto-added with roles `{admin, officer}` on first sign-in.
+  An email with no roster row is added on first Google sign-in with roles `{member}` (owner request 2026-12-26). A deactivated row (`active=false`) → `403 NOT_ON_ROSTER`. Emails in `ADMIN_EMAILS` (comma list) are auto-added with roles `{admin, officer}` on first sign-in.
   On success: store `googleSub` (first time), update `name` if empty, set `lastLoginAt`.
-- `POST /api/auth/dev-login` `{ email }` → same as google, no token. Exists only when `DEV_LOGIN=true` AND `NODE_ENV !== 'production'`; otherwise the route is not registered (404). Roster and domain rules still apply.
+- `POST /api/auth/dev-login` `{ email }` → same as google, no token. Exists only when `DEV_LOGIN=true` AND `NODE_ENV !== 'production'`; otherwise the route is not registered (404). Domain rules still apply, and dev login never adds members: an unknown email → `403 NOT_ON_ROSTER` (`ADMIN_EMAILS` still bootstrap).
 - `GET /api/auth/me` → `200 { user: User }` or `401`.
 - `POST /api/auth/logout` → `204`, clears cookie.
 - A user set `active=false` gets `401` on the next request.

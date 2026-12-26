@@ -72,6 +72,15 @@ describe("auth routes", () => {
       .send({ credential: "test-token" });
   }
 
+  async function rowsFor(email: string) {
+    const { rows } = await db.query(
+      `SELECT id, name, roles, active, google_sub, added_by, last_login_at
+       FROM users WHERE email = $1`,
+      [email],
+    );
+    return rows;
+  }
+
   it("validates the Google sign-in body and enforces CSRF before verification", async () => {
     verify.mockClear();
     const invalid = await api
@@ -114,6 +123,7 @@ describe("auth routes", () => {
       error: { code: "UNAUTHENTICATED", message: expect.any(String) },
     });
     expect(response.headers["set-cookie"]).toBeUndefined();
+    expect(await rowsFor("unverified@xu.edu.ph")).toEqual([]);
   });
 
   it.each([
@@ -128,29 +138,99 @@ describe("auth routes", () => {
     });
     const response = await googleLogin().expect(403);
     expect(response.body.error.code).toBe("WRONG_DOMAIN");
+    expect(await rowsFor(email)).toEqual([]);
   });
 
-  it("rejects Google sign-in for missing and disabled roster accounts", async () => {
-    await db.query("INSERT INTO users (email, active) VALUES ($1, false)", [
-      "google-disabled@xu.edu.ph",
+  it("adds a new XU Google account as a plain member and reuses the row", async () => {
+    const email = "google-new@my.xu.edu.ph";
+    const identity = {
+      email: "Google-New@My.XU.Edu.Ph",
+      emailVerified: true,
+      sub: "google-new-subject",
+      name: "New Member",
+    };
+    verify.mockResolvedValueOnce(identity);
+    const first = await googleLogin().expect(200);
+    expect(first.body.user).toEqual({
+      id: expect.any(Number),
+      email,
+      name: identity.name,
+      roles: ["member"],
+      joinedTermId: null,
+      active: true,
+      lastLoginAt: expect.any(String),
+    });
+    const me = await api
+      .get(mePath)
+      .set("Cookie", sessionCookie(first))
+      .expect(200);
+    expect(me.body).toEqual(first.body);
+
+    verify.mockResolvedValueOnce(identity);
+    const second = await googleLogin().expect(200);
+    expect(second.body.user.id).toBe(first.body.user.id);
+    expect(await rowsFor(email)).toEqual([
+      expect.objectContaining({
+        id: first.body.user.id,
+        name: identity.name,
+        roles: ["member"],
+        active: true,
+        google_sub: identity.sub,
+        added_by: null,
+      }),
     ]);
-    for (const email of [
-      "google-missing@xu.edu.ph",
-      "google-disabled@xu.edu.ph",
-    ]) {
-      verify.mockResolvedValueOnce({
-        email,
-        emailVerified: true,
-        sub: "outside-active-roster",
-      });
-      const response = await googleLogin().expect(403);
-      expect(response.body.error.code).toBe("NOT_ON_ROSTER");
-    }
+  });
+
+  it("refuses a deactivated account without reactivating or duplicating it", async () => {
+    const email = "google-disabled@xu.edu.ph";
+    await db.query("INSERT INTO users (email, active) VALUES ($1, false)", [
+      email,
+    ]);
+    const before = await rowsFor(email);
+    verify.mockResolvedValueOnce({
+      email: email.toUpperCase(),
+      emailVerified: true,
+      sub: "google-disabled-subject",
+      name: "Disabled Person",
+    });
+    const response = await googleLogin().expect(403);
+    expect(response.body.error.code).toBe("NOT_ON_ROSTER");
+    expect(response.headers["set-cookie"]).toBeUndefined();
+    expect(await rowsFor(email)).toEqual(before);
+  });
+
+  it("does not keep a new member whose Google subject belongs to another email", async () => {
+    const email = "google-second-email@xu.edu.ph";
+    const sub = "google-taken-subject";
+    await db.query("INSERT INTO users (email, google_sub) VALUES ($1, $2)", [
+      "google-first-email@xu.edu.ph",
+      sub,
+    ]);
+    verify.mockResolvedValueOnce({ email, emailVerified: true, sub });
+    const response = await googleLogin().expect(403);
+    expect(response.body.error.code).toBe("FORBIDDEN");
+    expect(response.headers["set-cookie"]).toBeUndefined();
+    expect(await rowsFor(email)).toEqual([]);
+  });
+
+  it("adds one member when the same person's first sign-ins run at once", async () => {
+    const email = "google-twice@xu.edu.ph";
+    const identity = { sub: "google-twice-subject", name: "Twice" };
+    const [first, second] = await Promise.all([
+      recordSignIn(db, email, new Set(), identity),
+      recordSignIn(db, email, new Set(), identity),
+    ]);
+    expect(second.id).toBe(first.id);
+    expect(first.roles).toEqual(["member"]);
+    expect(await rowsFor(email)).toHaveLength(1);
   });
 
   it("links a Google subject, fills an empty name, records the login, and issues a session", async () => {
     const email = "google-roster@xu.edu.ph";
-    await db.query("INSERT INTO users (email) VALUES ($1)", [email]);
+    await db.query(
+      "INSERT INTO users (email, roles) VALUES ($1, ARRAY['treasurer'])",
+      [email],
+    );
     const identity = {
       email: email.toUpperCase(),
       emailVerified: true,
@@ -166,7 +246,7 @@ describe("auth routes", () => {
         id: expect.any(Number),
         email,
         name: identity.name,
-        roles: ["member"],
+        roles: ["treasurer"],
         joinedTermId: null,
         active: true,
         lastLoginAt: expect.any(String),
@@ -255,6 +335,7 @@ describe("auth routes", () => {
     const disabled = await devLogin("disabled@xu.edu.ph").expect(403);
     expect(missing.body.error.code).toBe("NOT_ON_ROSTER");
     expect(disabled.body.error.code).toBe("NOT_ON_ROSTER");
+    expect(await rowsFor("missing@xu.edu.ph")).toEqual([]);
   });
 
   it("bootstraps a listed admin using a case-insensitive dev login", async () => {

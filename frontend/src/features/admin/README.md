@@ -1,6 +1,6 @@
 # admin
 
-The admin screens: the roster (who can sign in, and their roles) and academic terms. Only users with the `admin` role get in. Data shapes: "Roster and terms" in `.work/api-contract.md`.
+The admin screens: the roster (everyone who has joined, their roles, and whether they are active) and academic terms. Only users with the `admin` role get in. Data shapes: "Roster and terms" in `.work/api-contract.md`.
 
 ## See them
 
@@ -16,6 +16,7 @@ Run `pnpm dev` in `backend/` and in `frontend/`, sign in as an admin, then open 
 
 ## Rules
 
-- People are never deleted; leavers are made inactive.
+- Any verified XU Google account can sign in and joins the roster as a member. Adding a person by hand is for giving a role before their first sign-in.
+- People are never deleted; leavers are made inactive. Inactive is the only way to block someone from signing in.
 - The last active admin cannot be deactivated or lose the admin role (the server answers 409).
 - The route guard only hides the screen; the server is what enforces.

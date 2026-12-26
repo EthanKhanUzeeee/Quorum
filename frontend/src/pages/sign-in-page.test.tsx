@@ -82,7 +82,7 @@ test('a sample user signs in and lands on the home page', async () => {
 
 test.each([
   ['WRONG_DOMAIN', 'USE YOUR XU ACCOUNT'],
-  ['NOT_ON_ROSTER', 'NOT ON THE ROSTER·Ask an officer'],
+  ['NOT_ON_ROSTER', 'ACCOUNT TURNED OFF·Ask an admin'],
   ['NOT_FOUND', 'SIGN-IN FAILED·Try again'],
 ])('explains a %s error', async (code, message) => {
   mockApi(failure(403, code));

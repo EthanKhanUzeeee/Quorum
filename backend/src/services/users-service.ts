@@ -219,13 +219,17 @@ export async function recordSignIn(
 
   try {
     return await db.tx(async (tx) => {
-      if (adminEmails.has(normalizedEmail)) {
+      const isAdmin = adminEmails.has(normalizedEmail);
+      // Dev login proves nothing about the caller, so it must never add members.
+      if (isAdmin || google) {
+        // A deactivated row already exists, so it is left alone and refused below.
+        // ON CONFLICT covers two first sign-ins by one person arriving at once.
         await tx.query(
           `INSERT INTO users (email, roles)
-           SELECT $1::text, ARRAY['admin', 'officer']
+           SELECT $1::text, $2::text[]
            WHERE NOT EXISTS (SELECT 1 FROM users WHERE email = $1)
            ON CONFLICT (email) DO NOTHING`,
-          [normalizedEmail],
+          [normalizedEmail, isAdmin ? ["admin", "officer"] : ["member"]],
         );
       }
 

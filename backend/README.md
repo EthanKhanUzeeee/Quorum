@@ -67,24 +67,26 @@ Clients download files through the Quorum API using their session cookie.
    the same client ID in the frontend's Google sign-in configuration. Restart
    the backend after changing its environment.
 
-Sign-in requires a verified `my.xu.edu.ph` or `xu.edu.ph` address on the active
-roster. Use `ADMIN_EMAILS` to list the XU emails that should be added as admins
-and officers on their first sign-in if they are new to the roster.
+Sign-in requires a verified `my.xu.edu.ph` or `xu.edu.ph` address. Nobody has to
+be added first: a new XU Google account joins the roster as a plain member on its
+first sign-in. An account an admin has deactivated is refused. Use `ADMIN_EMAILS`
+to list the XU emails that should join as admins and officers instead.
 
 ## Sign in locally without Google
 
 Set `DEV_LOGIN=true` in the local backend environment and restart the API. Send
 `POST /api/auth/dev-login` with `Content-Type: application/json`, `X-Quorum: 1`,
 and a JSON body containing `email`. Use an active roster email from the development
-seed or an XU address configured in `ADMIN_EMAILS`. The API sets the session cookie
-on a successful response. The route is available only outside production.
+seed or an XU address configured in `ADMIN_EMAILS`. Unlike Google sign-in, this
+route never adds members. The API sets the session cookie on a successful
+response. The route is available only outside production.
 
 ## API
 
 Authenticated endpoints use the session cookie. Send `X-Quorum: 1` with every `POST`, `PUT`, `PATCH`, and `DELETE`.
 
 - `GET /api/health` checks whether the API is running without requiring sign-in.
-- `POST /api/auth/google` signs a roster user in with a Google ID token in `credential`.
+- `POST /api/auth/google` signs in with a Google ID token in `credential`; a new XU account joins as a member.
 - `POST /api/auth/dev-login` signs a roster user in by `email` when development sign-in is enabled outside production.
 - `GET /api/auth/me` returns the signed-in user.
 - `POST /api/auth/logout` clears the session cookie.

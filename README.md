@@ -107,6 +107,8 @@ Go to http://localhost:5174. Locally you can sign in with a sample user (see `sq
 | Treasurer | Audit documents, confirm figures into the ledger, add and reverse entries |
 | Admin | Add and remove people, set roles, create terms |
 
+Anyone with a verified `@my.xu.edu.ph` or `@xu.edu.ph` Google account can sign in and joins as a Member; nobody has to be added first. An Admin can turn an account off, which blocks it from signing in.
+
 ## Put it online
 Later, with the deploy-render skill: a Render static site (frontend), a Render web service (backend), Render Postgres, Cloudflare R2 for files and a Google OAuth client ID.
 

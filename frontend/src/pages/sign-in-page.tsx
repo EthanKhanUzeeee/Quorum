@@ -27,7 +27,8 @@ type SignInRequest =
 function errorCopy(error: Error): { label: string; hint?: string } {
   const code = error instanceof ApiError ? error.code : '';
   if (code === 'WRONG_DOMAIN') return { label: 'USE YOUR XU ACCOUNT' };
-  if (code === 'NOT_ON_ROSTER') return { label: 'NOT ON THE ROSTER', hint: 'Ask an officer' };
+  // Google sign-in adds new people itself, so only turned-off accounts get this code.
+  if (code === 'NOT_ON_ROSTER') return { label: 'ACCOUNT TURNED OFF', hint: 'Ask an admin' };
   return { label: 'SIGN-IN FAILED', hint: 'Try again' };
 }
 

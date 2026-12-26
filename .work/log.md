@@ -259,3 +259,8 @@
 2026-12-24 | T037 | hub | done | review PASS, browser checked
 2026-12-24 | T037 | hub | follow-up | owner meant the document papers, not the pile: reverted the fade (e57a043) and removed the papers; pnpm check 163 pass
 2026-12-24 | T037 | hub | follow-up | owner: folders bigger, 340x246 -> 400x290; pnpm check 163 pass; seen at 1440 and 375
+2026-12-26 20:44 | T038 | claude-builder | ready | sign-in auto-join; backend 129 and frontend 163 tests pass; CLAUDE.md line left for owner OK
+2026-12-26 20:44 | T038 | claude-builder | assumption | new member joinedTermId stays null
+2026-12-26 20:44 | T038 | claude-builder | assumption | Google name fills only an empty name
+2026-12-26 20:44 | T038 | claude-builder | assumption | unseeded dev-login email shows ACCOUNT TURNED OFF (development only)
+2026-12-26 | T038 | hub | done | checks pass, review clean after CLAUDE.md fix (owner OK), browser checked; owner approved push to main

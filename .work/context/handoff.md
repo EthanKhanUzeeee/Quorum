@@ -25,6 +25,8 @@
   dialogs; notes tab at 375 px.
 
 ## Known issues
+- T038 (2026-12-26): any verified XU Google account joins as a member. The Google `hd` claim is not checked, so a
+  personal Google account registered with an XU address is also accepted.
 - The local database now holds test data: ledger entries #2 and #3 (₱0.30 and its reversal) and
   an audited `test-budget.csv` with a ₱301.00 reserve on Fall Tryouts.
 - "Missing signatures" counts only projects whose documents are done and audited, so a project

@@ -10,7 +10,7 @@ Brief: `.work/context/design/brief.pdf`. Mood: transparent, organized, trustwort
 1. Stack: React + Vite + TS + Tailwind frontend; Node + Express + TS backend with `pg` and plain SQL (`sql/`); Vitest (+ supertest). pnpm.
 2. Database: Render Postgres online; PGlite (Postgres in-process) on the laptop and in tests, because PostgreSQL is not installed locally (hub assumption, see Open items).
 3. Files: Cloudflare R2 online (private bucket, streamed by the backend); local `backend/uploads/` in dev. PDF, XLSX, CSV, JPG, PNG; max 10 MB.
-4. Access: Google sign-in, XU domains only (@my.xu.edu.ph, @xu.edu.ph), and only emails on the roster. First admin from `ADMIN_EMAILS`.
+4. Access: Google sign-in, XU domains only (@my.xu.edu.ph, @xu.edu.ph), and any verified XU account joins as a member on first sign-in (changed 2026-12-26; before that, roster emails only). Admins can deactivate people. First admin from `ADMIN_EMAILS`.
 5. Roles: admin, treasurer, officer, member (several per person). Project Head / Co-Head per project, may be members; they edit their own project.
 6. Extraction v1: Quorum Excel/CSV template is read automatically; PDFs are stored and their figures typed into the same review form. Treasurer always confirms. PDF parsing is v2.
 7. Reserves: auditing a Budget Proposal reserves its amount (Balance / Reserved / Available). Confirming the liquidation posts the real entries and releases the reserve.

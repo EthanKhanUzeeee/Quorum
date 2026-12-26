@@ -11,7 +11,7 @@ Records vault and live budget ledger for a student organization: project documen
 - Online: Render Postgres (`DATABASE_URL`). Laptop and tests: PGlite (Postgres in-process, `backend/.data/`), no install needed.
 - Tables: `sql/schema.sql`; fake sample data: `sql/seed.sql` (`pnpm db:setup` in `backend/`).
 - Files: Cloudflare R2 online, `backend/uploads/` locally (`STORAGE_DRIVER`).
-- Sign-in: Google (XU domains) + roster; local dev login with `DEV_LOGIN=true` (never in production).
+- Sign-in: Google (XU domains); a new verified XU account joins the roster as a member, a deactivated one is refused. Local dev login with `DEV_LOGIN=true` (never in production) does not add people.
 
 ## Commands
 - Backend (in `backend/`): `pnpm dev` (port 3001) · `pnpm db:setup` · `pnpm lint` · `pnpm typecheck` · `pnpm test` · `pnpm build` · all: `pnpm check`
