@@ -1,7 +1,7 @@
 import { QueryClientProvider } from '@tanstack/react-query';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter, Route, Routes } from 'react-router';
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { createQueryClient } from '../lib/api';
 import { AuthProvider } from '../lib/auth';
@@ -32,14 +32,21 @@ function mockApi(signIn: () => Response) {
   return fetchMock;
 }
 
-function renderPage() {
+function Picker() {
+  const { state } = useLocation();
+  return <p>Role picker from {(state as { from?: { pathname: string } }).from?.pathname}</p>;
+}
+
+function renderPage(state?: unknown) {
   render(
     <QueryClientProvider client={createQueryClient()}>
-      <MemoryRouter initialEntries={['/sign-in']}>
+      <MemoryRouter initialEntries={[{ pathname: '/sign-in', state }]}>
         <AuthProvider>
           <Routes>
             <Route path="/sign-in" element={<SignInPage />} />
             <Route path="/" element={<p>Signed in home</p>} />
+            <Route path="/ledger" element={<p>Ledger page</p>} />
+            <Route path="/choose-role" element={<Picker />} />
           </Routes>
         </AuthProvider>
       </MemoryRouter>
@@ -132,4 +139,23 @@ test('offers Retry when the Google script does not load', async () => {
   fireEvent.error(script()!);
   await userEvent.click(await screen.findByRole('button', { name: 'Retry' }));
   expect(script()).not.toBeNull();
+});
+
+const switcher = () =>
+  Response.json({
+    user: { id: 4, name: 'Sam Sample', roles: ['member'], canSwitchRole: true },
+  });
+
+test('sends a user who can switch roles to the picker, carrying the wanted page', async () => {
+  mockApi(switcher);
+  renderPage({ from: { pathname: '/ledger' } });
+  await userEvent.click(await memberButton());
+  expect(await screen.findByText('Role picker from /ledger')).toBeInTheDocument();
+});
+
+test('sends everyone else to the wanted page', async () => {
+  mockApi(success);
+  renderPage({ from: { pathname: '/ledger' } });
+  await userEvent.click(await memberButton());
+  expect(await screen.findByText('Ledger page')).toBeInTheDocument();
 });

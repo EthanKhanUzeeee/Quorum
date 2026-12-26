@@ -8,6 +8,7 @@ import { HomeSections } from './layout/home-sections';
 import { createQueryClient } from './lib/api';
 import { AuthProvider } from './lib/auth';
 import { AdminPage } from './pages/admin-page';
+import { ChooseRolePage } from './pages/choose-role-page';
 import { CompliancePage } from './pages/compliance-page';
 import { DashboardPage } from './pages/dashboard-page';
 import { LedgerPage } from './pages/ledger-page';
@@ -36,6 +37,7 @@ export function AppRoutes() {
       )}
       <Route path="/sign-in" element={<SignInPage />} />
       <Route element={<RequireAuth />}>
+        <Route path="/choose-role" element={<ChooseRolePage />} />
         <Route element={<AppShell />}>
           {/* From 768px up these four are one scrolling page, so they share a layout route. */}
           <Route element={<HomeSections />}>

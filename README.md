@@ -88,6 +88,8 @@ pnpm dev --port 5174
 ## Step 5: Open the website 🎉
 Go to http://localhost:5174. Locally you can use a test sign-in (Member, Project head, Treasurer, Officer or Admin; fake people listed in `sql/README.md`) because `DEV_LOGIN=true` in `backend/.env`.
 
+Prototype setting: with `OPEN_ROLE_SWITCH=true` in the backend env, everyone gets a "Choose how to enter" page (Member, Project head, Treasurer, Officer, Admin) right after signing in. Leave it off for real use.
+
 ## Words you'll see
 - **Term**: an academic semester, e.g. "AY 2026-2027 · 1st Sem".
 - **Project Head / Co-Head**: the people running one project; they can edit it.

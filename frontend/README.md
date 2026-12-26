@@ -73,6 +73,8 @@ Runs lint, typecheck, tests and build in one go.
 - The menu wheel hides at the right edge. The white handle (black in light mode) marks the page you are on. Hover the wheel (or tap it) to open it, then scroll over it to move to the next or previous page, or click one.
 - Locally, `VITE_DEV_LOGIN=true` adds test sign-in choices (Member, Project head, Treasurer, Officer, Admin) in `pnpm dev` only, for the sample people listed in `sql/README.md`.
 
+- Prototype setting: with `OPEN_ROLE_SWITCH=true` in the backend settings, everyone gets a "Choose how to enter" page (Member, Project head, Treasurer, Officer, Admin) after signing in, and can switch later from the top bar.
+
 ## Settings (.env)
 Copy `.env.example` to `.env`, then restart `pnpm dev` after any change.
 

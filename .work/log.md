@@ -273,3 +273,7 @@
 2026-12-26 22:30 | T040 | claude-builder | assumption | one-line fixture edit in features/admin/admin-page.test.tsx (outside files_allowed) for typecheck
 2026-12-26 22:30 | T041 | claude-builder | ready | open role switch behind OPEN_ROLE_SWITCH
 2026-12-26 22:30 | T041 | claude-builder | assumption | no role audit log exists, none added
+2026-12-26 23:01 | T042 | claude-builder | ready | role picker after sign-in; backend 140 and frontend 178 tests pass
+2026-12-26 23:01 | T042 | claude-builder | assumption | Current label never shown on Project head
+2026-12-26 23:01 | T042 | claude-builder | assumption | remembered from of /choose-role goes to /
+2026-12-26 23:01 | T042 | claude-builder | assumption | leaving the picker replaces its history entry

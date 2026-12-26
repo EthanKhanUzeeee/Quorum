@@ -4,6 +4,7 @@ import { InlineError } from '../components/inline-error';
 import { cx, fieldControl, monoLabel } from '../components/styles';
 import { api } from '../lib/api';
 import { useAuth } from '../lib/auth';
+import { currentRole } from '../lib/roles';
 import type { Role, User } from '../lib/types';
 
 const choices: { value: Role; label: string }[] = [
@@ -12,14 +13,6 @@ const choices: { value: Role; label: string }[] = [
   { value: 'officer', label: 'Officer' },
   { value: 'admin', label: 'Admin' },
 ];
-
-/** The highest role the user holds; admin also carries officer, so it wins. */
-function currentRole(user: User): Role {
-  for (const role of ['admin', 'treasurer', 'officer'] as const) {
-    if (user.roles.includes(role)) return role;
-  }
-  return 'member';
-}
 
 type Props = {
   /** Where the error hangs: under the bar (compact) or in the flow (inside the sheet). */

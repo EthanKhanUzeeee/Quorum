@@ -54,3 +54,8 @@
 - Files: sql/seed.sql (new Hana Head, user 5, heads projects 1 and 2), sql/README.md, README.md, backend/README.md, backend/test/smoke.test.ts, frontend/src/pages/sign-in-page.tsx (+ test), frontend/.env.example, frontend/README.md.
 - Existing local DBs: run `pnpm db:setup` in backend/ once to add Hana (stop the API first). If id 5 is already taken locally, Hana is skipped.
 - Visual check: /sign-in at 375px if the button text ever wraps.
+
+## T042 (2026-12-26): "Choose how to enter" picker after sign-in
+- Files: frontend/src/pages/choose-role-page.tsx (+ test), frontend/src/lib/roles.ts, sign-in-page.tsx (+ test), app.tsx, layout/role-switcher.tsx, README.md, frontend/README.md.
+- Shows only when user.canSwitchRole (OPEN_ROLE_SWITCH=true or ROLE_SWITCH_EMAILS). Owner wants it open to everyone for the prototype: set OPEN_ROLE_SWITCH=true on the Render backend.
+- Later (not built): only Member open, other roles need an admin grant; Project head stays assignment-based.

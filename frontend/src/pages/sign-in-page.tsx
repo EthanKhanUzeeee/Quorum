@@ -10,6 +10,7 @@ import { Splash } from '../layout/splash';
 import { api, ApiError } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { loadGoogleIdentity } from '../lib/google-identity';
+import { twoLineButton } from '../lib/roles';
 import type { User } from '../lib/types';
 
 // Fake people from sql/README.md; they exist only in a local database.
@@ -131,7 +132,7 @@ function GoogleButton({
 }
 
 export function SignInPage() {
-  const { status, setUser } = useAuth();
+  const { user, status, setUser } = useAuth();
   const location = useLocation();
   const signIn = useMutation({
     mutationFn: ({ path, body }: SignInRequest) => api.post<{ user: User }>(path, body),
@@ -143,6 +144,10 @@ export function SignInPage() {
   if (status === 'loading') return <Splash />;
   if (status === 'signed-in') {
     const from = (location.state as { from?: Location } | null)?.from;
+    // Not idle means this visit did the signing in (it is still pending while the user is stored).
+    if (!signIn.isIdle && user?.canSwitchRole) {
+      return <Navigate to="/choose-role" state={{ from }} replace />;
+    }
     return <Navigate to={from ?? '/'} replace />;
   }
 
@@ -183,8 +188,7 @@ export function SignInPage() {
                 variant="secondary"
                 aria-label={`Sign in as ${role}`}
                 aria-describedby={`sample-${email}`}
-                // Button is a fixed-height single line by default; these hold two lines that may wrap.
-                className="h-auto! min-h-11 w-full flex-col gap-0! py-2 whitespace-normal!"
+                className={twoLineButton}
                 disabled={signIn.isPending}
                 onClick={() => signIn.mutate({ path: '/auth/dev-login', body: { email } })}
               >
