@@ -111,7 +111,12 @@ function GoogleButton({
 
   return (
     <div className="flex w-full flex-col items-center gap-2">
-      <div ref={containerRef} className="flex min-h-11 w-full items-center justify-center" />
+      {/* Google draws its button in an iframe that turns solid white when the page is dark; a light color-scheme here keeps the strip around the button see-through. */}
+      <div
+        ref={containerRef}
+        style={{ colorScheme: 'light' }}
+        className="flex min-h-11 w-full items-center justify-center"
+      />
       {failed && (
         <InlineError
           what="Google sign-in did not load"
