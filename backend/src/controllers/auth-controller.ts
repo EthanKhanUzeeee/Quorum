@@ -4,9 +4,12 @@ import type { Db } from "../db/index.js";
 import { AppError } from "../lib/errors.js";
 import type { GoogleIdentity, GoogleVerifier } from "../lib/google-verifier.js";
 import type { Session } from "../lib/session.js";
-import { recordSignIn } from "../services/users-service.js";
+import { recordSignIn, switchOwnRole } from "../services/users-service.js";
 
 const devLoginBody = z.object({ email: z.string().email() });
+const switchRoleBody = z.object({
+  role: z.enum(["member", "treasurer", "officer", "admin"]),
+});
 const googleLoginBody = z.object({ credential: z.string() });
 
 function parseBody<T>(
@@ -33,6 +36,7 @@ export interface AuthControllerDeps {
   db: Db;
   session: Session;
   adminEmails: ReadonlySet<string>;
+  roleSwitchEmails: ReadonlySet<string>;
   googleVerifier: GoogleVerifier;
 }
 
@@ -40,6 +44,7 @@ export function createAuthController({
   db,
   session,
   adminEmails,
+  roleSwitchEmails,
   googleVerifier,
 }: AuthControllerDeps) {
   async function signIn(
@@ -83,10 +88,20 @@ export function createAuthController({
     res.json({ user: req.user });
   };
 
+  const switchRole: RequestHandler = async (req, res) => {
+    const caller = req.user!;
+    if (!caller.canSwitchRole || !roleSwitchEmails.has(caller.email.toLowerCase())) {
+      throw new AppError(403, "FORBIDDEN", "You cannot switch roles");
+    }
+    const body = parseBody(switchRoleBody, req.body, res);
+    if (!body) return;
+    res.json({ user: await switchOwnRole(db, caller.id, body.role) });
+  };
+
   const logout: RequestHandler = (_req, res) => {
     session.clearCookie(res);
     res.status(204).end();
   };
 
-  return { googleLogin, devLogin, me, logout };
+  return { googleLogin, devLogin, me, switchRole, logout };
 }

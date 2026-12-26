@@ -22,6 +22,13 @@ const envSchema = z
         value.trim() ? value.split(",").map((email) => email.trim().toLowerCase()) : [],
       )
       .pipe(z.array(z.email())),
+    ROLE_SWITCH_EMAILS: z
+      .string()
+      .default("")
+      .transform((value) =>
+        value.trim() ? value.split(",").map((email) => email.trim().toLowerCase()) : [],
+      )
+      .pipe(z.array(z.email())),
     DEV_LOGIN: z
       .enum(["true", "false"])
       .default("false")

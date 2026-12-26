@@ -13,6 +13,7 @@ const user: User = {
   joinedTermId: null,
   active: true,
   lastLoginAt: null,
+  canSwitchRole: false,
 };
 
 function renderDock() {

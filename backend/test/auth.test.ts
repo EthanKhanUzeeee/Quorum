@@ -159,6 +159,7 @@ describe("auth routes", () => {
       joinedTermId: null,
       active: true,
       lastLoginAt: expect.any(String),
+      canSwitchRole: false,
     });
     const me = await api
       .get(mePath)
@@ -250,6 +251,7 @@ describe("auth routes", () => {
         joinedTermId: null,
         active: true,
         lastLoginAt: expect.any(String),
+        canSwitchRole: false,
       },
     });
     const loginTime = Date.parse(response.body.user.lastLoginAt);

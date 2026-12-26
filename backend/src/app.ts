@@ -7,6 +7,7 @@ import { createSession } from "./lib/session.js";
 import { csrf } from "./middlewares/csrf.js";
 import { errorHandler, jsonErrorHandler } from "./middlewares/error-handler.js";
 import { createApiRouter } from "./routes/index.js";
+import { setRoleSwitchEmails } from "./services/users-service.js";
 import { LocalStorage } from "./storage/local-storage.js";
 import type { Storage } from "./storage/storage.js";
 
@@ -15,6 +16,7 @@ type AuthEnv = Partial<
     | "NODE_ENV"
     | "SESSION_SECRET"
     | "ADMIN_EMAILS"
+    | "ROLE_SWITCH_EMAILS"
     | "DEV_LOGIN"
     | "GOOGLE_CLIENT_ID",
     string
@@ -51,11 +53,18 @@ export function createApp({
       .map((email) => email.trim().toLowerCase())
       .filter(Boolean),
   );
+  const roleSwitchEmails = new Set(
+    authEnv.ROLE_SWITCH_EMAILS?.split(",")
+      .map((email) => email.trim().toLowerCase())
+      .filter(Boolean),
+  );
+  setRoleSwitchEmails(roleSwitchEmails);
   const apiContext = {
     db,
     storage,
     session,
     adminEmails,
+    roleSwitchEmails,
     devLogin,
     googleVerifier:
       googleVerifier ?? createGoogleVerifier(authEnv.GOOGLE_CLIENT_ID),

@@ -12,6 +12,11 @@ export function createAuthRouter(
   router.post("/google", controller.googleLogin);
   if (deps.devLogin) router.post("/dev-login", controller.devLogin);
   router.get("/me", requireAuth(deps.db, deps.session), controller.me);
+  router.post(
+    "/switch-role",
+    requireAuth(deps.db, deps.session),
+    controller.switchRole,
+  );
   router.post("/logout", controller.logout);
   return router;
 }

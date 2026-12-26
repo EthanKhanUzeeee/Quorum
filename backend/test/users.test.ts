@@ -71,6 +71,7 @@ test("manages the roster, filters users, and keeps an active admin", async () =>
       active: true,
       joinedTermId: null,
       lastLoginAt: null,
+      canSwitchRole: false,
     });
     await adminApi
       .post("/api/users")

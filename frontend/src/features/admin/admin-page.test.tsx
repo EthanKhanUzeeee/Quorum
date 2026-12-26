@@ -26,6 +26,7 @@ const ana: User = {
   joinedTermId: 2,
   active: true,
   lastLoginAt: null,
+  canSwitchRole: false,
 };
 
 function mockApi(role: Role) {

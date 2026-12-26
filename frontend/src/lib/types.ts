@@ -10,6 +10,8 @@ export type User = {
   joinedTermId: number | null;
   active: boolean;
   lastLoginAt: string | null;
+  /** True only for emails the server lists in ROLE_SWITCH_EMAILS. */
+  canSwitchRole: boolean;
 };
 
 export type UserRef = { id: number; name: string; email: string };

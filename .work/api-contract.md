@@ -40,7 +40,7 @@ v0 — 2026-12-15 — first contract, written with the owner's interview answers
 ## Shared types
 ```ts
 type Role = 'admin' | 'treasurer' | 'officer' | 'member';
-type User = { id: number; email: string; name: string; roles: Role[]; joinedTermId: number | null; active: boolean; lastLoginAt: string | null };
+type User = { id: number; email: string; name: string; roles: Role[]; joinedTermId: number | null; active: boolean; lastLoginAt: string | null; canSwitchRole: boolean };
 type UserRef = { id: number; name: string; email: string };
 type Term = { id: number; label: string; startsOn: string | null; endsOn: string | null; isCurrent: boolean };
 type ProjectStatus = 'draft' | 'pre_event' | 'approved' | 'post_event' | 'cleared' | 'cancelled';
@@ -82,6 +82,7 @@ type Extraction = { id: number; projectId: number; documentId: number | null; ki
   An email with no roster row is added on first Google sign-in with roles `{member}` (owner request 2026-12-26). A deactivated row (`active=false`) → `403 NOT_ON_ROSTER`. Emails in `ADMIN_EMAILS` (comma list) are auto-added with roles `{admin, officer}` on first sign-in.
   On success: store `googleSub` (first time), update `name` if empty, set `lastLoginAt`.
 - `POST /api/auth/dev-login` `{ email }` → same as google, no token. Exists only when `DEV_LOGIN=true` AND `NODE_ENV !== 'production'`; otherwise the route is not registered (404). Domain rules still apply, and dev login never adds members: an unknown email → `403 NOT_ON_ROSTER` (`ADMIN_EMAILS` still bootstrap).
+- `POST /api/auth/switch-role` `{ role: 'member' | 'treasurer' | 'officer' | 'admin' }` → `200 { user: User }` (owner request 2026-12-26, for testing each role on the live site). Signed-in user only. The caller's email (lowercased) must be in `ROLE_SWITCH_EMAILS` (comma list, empty by default) → else `403 FORBIDDEN`. Sets the caller's own stored roles: `member` → `{member}`, `treasurer` → `{treasurer}`, `officer` → `{officer}`, `admin` → `{admin, officer}`. Only the caller's own row ever changes. `ROLE_SWITCH_EMAILS` is also honoured only for `active` users. Not an admin-level route: it works whatever role the caller currently has, so a caller can always switch back.
 - `GET /api/auth/me` → `200 { user: User }` or `401`.
 - `POST /api/auth/logout` → `204`, clears cookie.
 - A user set `active=false` gets `401` on the next request.

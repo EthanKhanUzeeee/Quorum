@@ -6,6 +6,7 @@ import { cx, interactive } from '../components/styles';
 import { isAdmin } from '../lib/permissions';
 import type { User } from '../lib/types';
 import { navItems } from './nav-items';
+import { RoleSwitcher } from './role-switcher';
 import { SignOutButton } from './sign-out-button';
 import { ThemeToggle } from './theme-toggle';
 
@@ -72,6 +73,7 @@ export function BottomNav({ user }: { user: User }) {
             </NavLink>
           ))}
           <div className="mt-2 border-t border-line pt-2">
+            <RoleSwitcher className="mb-1 justify-between px-4" />
             <ThemeToggle className="hover:bg-ice" />
             <SignOutButton className="enabled:hover:bg-ice" />
           </div>

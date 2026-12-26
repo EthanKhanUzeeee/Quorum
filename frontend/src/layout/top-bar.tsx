@@ -4,6 +4,7 @@ import { cx, interactive, monoLabel } from '../components/styles';
 import { useSectionTo } from '../lib/section';
 import type { User } from '../lib/types';
 import { pageTitle } from './nav-items';
+import { RoleSwitcher } from './role-switcher';
 import { SignOutButton } from './sign-out-button';
 import { ThemeToggle } from './theme-toggle';
 
@@ -56,6 +57,7 @@ export function DesktopBar({ user }: { user: User }) {
           <p className="truncate text-sm">{user.name || user.email}</p>
           <p className={cx(monoLabel, 'truncate text-ink-2')}>{user.roles.join(' · ')}</p>
         </div>
+        <RoleSwitcher compact />
         <ThemeToggle compact className="hover:bg-ice" />
         <SignOutButton compact className="enabled:hover:bg-ice" />
       </div>

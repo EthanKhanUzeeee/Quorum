@@ -11,6 +11,7 @@ export interface User {
   joinedTermId: number | null;
   active: boolean;
   lastLoginAt: string | null;
+  canSwitchRole: boolean;
 }
 
 interface UserFilters {
@@ -46,6 +47,13 @@ interface UserRow {
 const userColumns =
   "id, email, name, roles, joined_term_id, active, last_login_at";
 
+// Set once when the app is created; toUser is the single place that reads it.
+let roleSwitchEmails: ReadonlySet<string> = new Set();
+
+export function setRoleSwitchEmails(emails: ReadonlySet<string>) {
+  roleSwitchEmails = emails;
+}
+
 function toUser(row: UserRow): User {
   return {
     id: row.id,
@@ -58,7 +66,29 @@ function toUser(row: UserRow): User {
       row.last_login_at === null
         ? null
         : new Date(row.last_login_at).toISOString(),
+    canSwitchRole: row.active && roleSwitchEmails.has(row.email.toLowerCase()),
   };
+}
+
+const switchedRoles: Record<"member" | "treasurer" | "officer" | "admin", Role[]> = {
+  member: ["member"],
+  treasurer: ["treasurer"],
+  officer: ["officer"],
+  admin: ["admin", "officer"],
+};
+
+// Changes only the caller own row; the id always comes from the session.
+export async function switchOwnRole(
+  db: Db,
+  userId: number,
+  role: keyof typeof switchedRoles,
+): Promise<User> {
+  const { rows } = await db.query<UserRow>(
+    `UPDATE users SET roles = $2 WHERE id = $1 AND active RETURNING ${userColumns}`,
+    [userId, switchedRoles[role]],
+  );
+  if (!rows[0]) throw new AppError(404, "NOT_FOUND", "User not found");
+  return toUser(rows[0]);
 }
 
 export async function findActiveUser(db: Db, id: number): Promise<User | null> {

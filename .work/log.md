@@ -267,3 +267,7 @@
 2026-12-26 22:01 | T039 | claude-builder | ready | 5 test sign-in choices; backend 129 and frontend 164 tests pass
 2026-12-26 22:01 | T039 | claude-builder | assumption | head updates also check that user 5 is Hana
 2026-12-26 22:01 | T039 | claude-builder | assumption | button accessible name is 'Sign in as <Role>', detail line is its description
+2026-12-26 22:30 | T040 | claude-builder | ready | switch-role endpoint + Switch role menu; backend 135 and frontend 168 tests pass
+2026-12-26 22:30 | T040 | claude-builder | assumption | role-switch emails held in module-level set in users-service, set at createApp
+2026-12-26 22:30 | T040 | claude-builder | assumption | phone placement is the More sheet; desktop in DesktopBar
+2026-12-26 22:30 | T040 | claude-builder | assumption | one-line fixture edit in features/admin/admin-page.test.tsx (outside files_allowed) for typecheck

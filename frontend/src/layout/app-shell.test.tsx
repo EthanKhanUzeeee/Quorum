@@ -27,6 +27,7 @@ function userWith(roles: Role[]): User {
     joinedTermId: null,
     active: true,
     lastLoginAt: null,
+    canSwitchRole: false,
   };
 }
 

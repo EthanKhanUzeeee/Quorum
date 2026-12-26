@@ -84,12 +84,21 @@ response. The route is available only outside production.
 The sign-in page offers five test choices from the seed: Member, Project head,
 Treasurer, Officer and Admin (emails in `../sql/README.md`).
 
+## Switch role (testing)
+
+Set `ROLE_SWITCH_EMAILS` on the Render backend to your own XU email (comma list for
+more than one). Those signed-in users get `canSwitchRole: true` and a Switch role
+menu, and `POST /api/auth/switch-role` with `{ "role": "member" | "treasurer" | "officer" | "admin" }`
+sets their own roles (`admin` also gives `officer`). Nobody else can, admins
+included. Empty means the feature is off.
+
 ## API
 
 Authenticated endpoints use the session cookie. Send `X-Quorum: 1` with every `POST`, `PUT`, `PATCH`, and `DELETE`.
 
 - `GET /api/health` checks whether the API is running without requiring sign-in.
 - `POST /api/auth/google` signs in with a Google ID token in `credential`; a new XU account joins as a member.
+- `POST /api/auth/switch-role` changes the caller own role; only emails in `ROLE_SWITCH_EMAILS`, otherwise `403`.
 - `POST /api/auth/dev-login` signs a roster user in by `email` when development sign-in is enabled outside production.
 - `GET /api/auth/me` returns the signed-in user.
 - `POST /api/auth/logout` clears the session cookie.
