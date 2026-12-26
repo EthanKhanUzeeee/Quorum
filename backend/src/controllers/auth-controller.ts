@@ -36,7 +36,6 @@ export interface AuthControllerDeps {
   db: Db;
   session: Session;
   adminEmails: ReadonlySet<string>;
-  roleSwitchEmails: ReadonlySet<string>;
   googleVerifier: GoogleVerifier;
 }
 
@@ -44,7 +43,6 @@ export function createAuthController({
   db,
   session,
   adminEmails,
-  roleSwitchEmails,
   googleVerifier,
 }: AuthControllerDeps) {
   async function signIn(
@@ -90,7 +88,8 @@ export function createAuthController({
 
   const switchRole: RequestHandler = async (req, res) => {
     const caller = req.user!;
-    if (!caller.canSwitchRole || !roleSwitchEmails.has(caller.email.toLowerCase())) {
+    // canSwitchRole already covers the email list, the open flag and active.
+    if (!caller.canSwitchRole) {
       throw new AppError(403, "FORBIDDEN", "You cannot switch roles");
     }
     const body = parseBody(switchRoleBody, req.body, res);

@@ -50,8 +50,14 @@ const userColumns =
 // Set once when the app is created; toUser is the single place that reads it.
 let roleSwitchEmails: ReadonlySet<string> = new Set();
 
-export function setRoleSwitchEmails(emails: ReadonlySet<string>) {
+let openRoleSwitch = false;
+
+export function setRoleSwitchEmails(
+  emails: ReadonlySet<string>,
+  open = false,
+) {
   roleSwitchEmails = emails;
+  openRoleSwitch = open;
 }
 
 function toUser(row: UserRow): User {
@@ -66,7 +72,9 @@ function toUser(row: UserRow): User {
       row.last_login_at === null
         ? null
         : new Date(row.last_login_at).toISOString(),
-    canSwitchRole: row.active && roleSwitchEmails.has(row.email.toLowerCase()),
+    canSwitchRole:
+      row.active &&
+      (openRoleSwitch || roleSwitchEmails.has(row.email.toLowerCase())),
   };
 }
 

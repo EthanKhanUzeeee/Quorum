@@ -12,7 +12,7 @@ The frame around every signed-in screen, plus the sign-in and admin guards.
 - `nav-wheel.tsx` the endless half wheel of page links, its two turning rings and the handle that points at the current page
 - `bottom-nav.tsx` phone navigation
 - `nav-items.ts` the list of pages both menus use
-- `role-switcher.tsx` the Switch role menu, shown only when the server lists your email in `ROLE_SWITCH_EMAILS`: it sets your own role, then reloads your user and all page data (in the top bar from 768px up, and in the phone More sheet)
+- `role-switcher.tsx` the Switch role menu, shown only when the server lists your email in `ROLE_SWITCH_EMAILS` or has `OPEN_ROLE_SWITCH=true`: it sets your own role, then reloads your user and all page data (in the top bar from 768px up, and in the phone More sheet)
 - `theme-toggle.tsx`, `sign-out-button.tsx`, `splash.tsx` small shared pieces
 - `guards.tsx` sends signed-out visitors to `/sign-in` and non-admins to "No access"
 

@@ -17,6 +17,7 @@ type AuthEnv = Partial<
     | "SESSION_SECRET"
     | "ADMIN_EMAILS"
     | "ROLE_SWITCH_EMAILS"
+    | "OPEN_ROLE_SWITCH"
     | "DEV_LOGIN"
     | "GOOGLE_CLIENT_ID",
     string
@@ -58,13 +59,13 @@ export function createApp({
       .map((email) => email.trim().toLowerCase())
       .filter(Boolean),
   );
-  setRoleSwitchEmails(roleSwitchEmails);
+  const openRoleSwitch = authEnv.OPEN_ROLE_SWITCH === "true";
+  setRoleSwitchEmails(roleSwitchEmails, openRoleSwitch);
   const apiContext = {
     db,
     storage,
     session,
     adminEmails,
-    roleSwitchEmails,
     devLogin,
     googleVerifier:
       googleVerifier ?? createGoogleVerifier(authEnv.GOOGLE_CLIENT_ID),

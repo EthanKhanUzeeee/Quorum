@@ -271,3 +271,5 @@
 2026-12-26 22:30 | T040 | claude-builder | assumption | role-switch emails held in module-level set in users-service, set at createApp
 2026-12-26 22:30 | T040 | claude-builder | assumption | phone placement is the More sheet; desktop in DesktopBar
 2026-12-26 22:30 | T040 | claude-builder | assumption | one-line fixture edit in features/admin/admin-page.test.tsx (outside files_allowed) for typecheck
+2026-12-26 22:30 | T041 | claude-builder | ready | open role switch behind OPEN_ROLE_SWITCH
+2026-12-26 22:30 | T041 | claude-builder | assumption | no role audit log exists, none added

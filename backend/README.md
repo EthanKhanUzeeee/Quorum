@@ -92,13 +92,23 @@ menu, and `POST /api/auth/switch-role` with `{ "role": "member" | "treasurer" | 
 sets their own roles (`admin` also gives `officer`). Nobody else can, admins
 included. Empty means the feature is off.
 
+### Open role switch (temporary)
+
+`OPEN_ROLE_SWITCH=true` lets every active signed-in XU user use the same menu and
+route, so org mates can pick their own role after signing in with Google. Warning:
+this lets ANY signed-in user make themselves Admin or Treasurer. Turn it off (unset
+it or set `false`) once everyone has the role they need; then only
+`ROLE_SWITCH_EMAILS` can switch. Default is off. Inactive users are still refused,
+and nobody can change another user. Role switches are not written to the edit log
+(that log is per project).
+
 ## API
 
 Authenticated endpoints use the session cookie. Send `X-Quorum: 1` with every `POST`, `PUT`, `PATCH`, and `DELETE`.
 
 - `GET /api/health` checks whether the API is running without requiring sign-in.
 - `POST /api/auth/google` signs in with a Google ID token in `credential`; a new XU account joins as a member.
-- `POST /api/auth/switch-role` changes the caller own role; only emails in `ROLE_SWITCH_EMAILS`, otherwise `403`.
+- `POST /api/auth/switch-role` changes the caller own role; only emails in `ROLE_SWITCH_EMAILS` (or anyone active when `OPEN_ROLE_SWITCH=true`), otherwise `403`.
 - `POST /api/auth/dev-login` signs a roster user in by `email` when development sign-in is enabled outside production.
 - `GET /api/auth/me` returns the signed-in user.
 - `POST /api/auth/logout` clears the session cookie.
