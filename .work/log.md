@@ -264,3 +264,6 @@
 2026-12-26 20:44 | T038 | claude-builder | assumption | Google name fills only an empty name
 2026-12-26 20:44 | T038 | claude-builder | assumption | unseeded dev-login email shows ACCOUNT TURNED OFF (development only)
 2026-12-26 | T038 | hub | done | checks pass, review clean after CLAUDE.md fix (owner OK), browser checked; owner approved push to main
+2026-12-26 22:01 | T039 | claude-builder | ready | 5 test sign-in choices; backend 129 and frontend 164 tests pass
+2026-12-26 22:01 | T039 | claude-builder | assumption | head updates also check that user 5 is Hana
+2026-12-26 22:01 | T039 | claude-builder | assumption | button accessible name is 'Sign in as <Role>', detail line is its description

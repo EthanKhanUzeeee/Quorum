@@ -47,15 +47,26 @@ function renderPage() {
   );
 }
 
-const memberButton = () => screen.findByRole('button', { name: 'Sign in as member' });
+const memberButton = () => screen.findByRole('button', { name: 'Sign in as Member' });
 
-test('shows the wordmark, the instruction and the four sample users', async () => {
+test('shows the wordmark, the instruction and the five test sign-in choices', async () => {
   mockApi(success);
   renderPage();
   await memberButton();
   expect(screen.getByRole('heading', { name: 'Quorum' })).toBeInTheDocument();
   expect(screen.getByText('Sign in with your XU Google account')).toBeInTheDocument();
-  expect(screen.getAllByRole('button', { name: /^Sign in as/ })).toHaveLength(4);
+  expect(
+    screen.getByRole('heading', { name: 'Test sign-in (this laptop only)' }),
+  ).toBeInTheDocument();
+  const buttons = screen.getAllByRole('button', { name: /^Sign in as/ });
+  expect(buttons.map((button) => button.getAttribute('aria-label'))).toEqual([
+    'Sign in as Member',
+    'Sign in as Project head',
+    'Sign in as Treasurer',
+    'Sign in as Officer',
+    'Sign in as Admin',
+  ]);
+  expect(buttons[1]).toHaveAccessibleDescription('Hana Head · edits their own projects');
 });
 
 test('hides the sample users unless VITE_DEV_LOGIN is true', async () => {
@@ -66,17 +77,17 @@ test('hides the sample users unless VITE_DEV_LOGIN is true', async () => {
   expect(screen.queryByRole('button', { name: /^Sign in as/ })).not.toBeInTheDocument();
 });
 
-test('a sample user signs in and lands on the home page', async () => {
+test.each([
+  ['Member', 'member.sample@my.xu.edu.ph'],
+  ['Project head', 'head.sample@my.xu.edu.ph'],
+])('the %s button signs in and lands on the home page', async (role, email) => {
   const fetchMock = mockApi(success);
   renderPage();
-  await userEvent.click(await memberButton());
+  await userEvent.click(await screen.findByRole('button', { name: `Sign in as ${role}` }));
   expect(await screen.findByText('Signed in home')).toBeInTheDocument();
   expect(fetchMock).toHaveBeenCalledWith(
     '/api/auth/dev-login',
-    expect.objectContaining({
-      method: 'POST',
-      body: JSON.stringify({ email: 'member.sample@my.xu.edu.ph' }),
-    }),
+    expect.objectContaining({ method: 'POST', body: JSON.stringify({ email }) }),
   );
 });
 

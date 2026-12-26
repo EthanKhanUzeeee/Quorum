@@ -13,11 +13,25 @@ import { loadGoogleIdentity } from '../lib/google-identity';
 import type { User } from '../lib/types';
 
 // Fake people from sql/README.md; they exist only in a local database.
+// "Project head" is not a role: Hana is a plain member set as the head of the sample projects.
 const sampleUsers = [
-  { role: 'admin', email: 'admin.sample@xu.edu.ph' },
-  { role: 'treasurer', email: 'treasurer.sample@my.xu.edu.ph' },
-  { role: 'officer', email: 'officer.sample@my.xu.edu.ph' },
-  { role: 'member', email: 'member.sample@my.xu.edu.ph' },
+  { role: 'Member', detail: 'Mia Member · reads everything', email: 'member.sample@my.xu.edu.ph' },
+  {
+    role: 'Project head',
+    detail: 'Hana Head · edits their own projects',
+    email: 'head.sample@my.xu.edu.ph',
+  },
+  {
+    role: 'Treasurer',
+    detail: 'Tess Treasurer · records money',
+    email: 'treasurer.sample@my.xu.edu.ph',
+  },
+  {
+    role: 'Officer',
+    detail: 'Owen Officer · runs every project',
+    email: 'officer.sample@my.xu.edu.ph',
+  },
+  { role: 'Admin', detail: 'Alex Admin · manages people', email: 'admin.sample@xu.edu.ph' },
 ];
 
 type SignInRequest =
@@ -119,7 +133,7 @@ export function SignInPage() {
     onSuccess: ({ user }) => setUser(user),
   });
   const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
-  const devLogin = import.meta.env.VITE_DEV_LOGIN === 'true';
+  const devLogin = import.meta.env.VITE_DEV_LOGIN === 'true' && import.meta.env.DEV;
 
   if (status === 'loading') return <Splash />;
   if (status === 'signed-in') {
@@ -157,15 +171,22 @@ export function SignInPage() {
         {signIn.isError && <SignInError error={signIn.error} />}
         {devLogin && (
           <div className="flex w-full flex-col gap-2 border-t border-line pt-4">
-            <p className={cx(monoLabel, 'text-ink-3')}>Local sample users</p>
-            {sampleUsers.map(({ role, email }) => (
+            <h2 className={cx(monoLabel, 'text-ink-3')}>Test sign-in (this laptop only)</h2>
+            {sampleUsers.map(({ role, detail, email }) => (
               <Button
                 key={email}
                 variant="secondary"
+                aria-label={`Sign in as ${role}`}
+                aria-describedby={`sample-${email}`}
+                // Button is a fixed-height single line by default; these hold two lines that may wrap.
+                className="h-auto! min-h-11 w-full flex-col gap-0! py-2 whitespace-normal!"
                 disabled={signIn.isPending}
                 onClick={() => signIn.mutate({ path: '/auth/dev-login', body: { email } })}
               >
-                Sign in as {role}
+                <span>{role}</span>
+                <span id={`sample-${email}`} className="text-sm font-normal text-ink-3">
+                  {detail}
+                </span>
               </Button>
             ))}
           </div>

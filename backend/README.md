@@ -81,6 +81,9 @@ seed or an XU address configured in `ADMIN_EMAILS`. Unlike Google sign-in, this
 route never adds members. The API sets the session cookie on a successful
 response. The route is available only outside production.
 
+The sign-in page offers five test choices from the seed: Member, Project head,
+Treasurer, Officer and Admin (emails in `../sql/README.md`).
+
 ## API
 
 Authenticated endpoints use the session cookie. Send `X-Quorum: 1` with every `POST`, `PUT`, `PATCH`, and `DELETE`.
@@ -139,7 +142,7 @@ pnpm check
 
 This runs `pnpm lint`, `pnpm typecheck`, `pnpm test`, and `pnpm build` in order, then loads the built app in Node.
 The tests use fresh in-memory PGlite databases. Run `pnpm test test/smoke.test.ts`
-to check the API with all four sample users from the SQL seed.
+to check the API with all five sample users from the SQL seed.
 
 ## Files
 

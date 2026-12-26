@@ -71,13 +71,13 @@ Runs lint, typecheck, tests and build in one go.
 - On wide screens, Dashboard, Ledger, Projects and Compliance are one long page: scroll, or use the menu wheel. The logo goes back to Dashboard. The address follows the part you are looking at.
 - Projects are a stack of folders: scroll, drag or use the arrow keys over it (up goes forward, down goes back), then click the front folder: it opens and goes to the project.
 - The menu wheel hides at the right edge. The white handle (black in light mode) marks the page you are on. Hover the wheel (or tap it) to open it, then scroll over it to move to the next or previous page, or click one.
-- Locally, `VITE_DEV_LOGIN=true` adds "Sign in as ..." buttons for the sample people listed in `sql/README.md`.
+- Locally, `VITE_DEV_LOGIN=true` adds test sign-in choices (Member, Project head, Treasurer, Officer, Admin) in `pnpm dev` only, for the sample people listed in `sql/README.md`.
 
 ## Settings (.env)
 Copy `.env.example` to `.env`, then restart `pnpm dev` after any change.
 
 - `VITE_GOOGLE_CLIENT_ID` — # OAuth client ID from Google Cloud Console (same one as the backend's GOOGLE_CLIENT_ID)
-- `VITE_DEV_LOGIN` — # true shows the sample-user sign-in buttons (only works if the backend has DEV_LOGIN=true) · # Laptop only: leave it unset on the live site.
+- `VITE_DEV_LOGIN` — # true shows the test sign-in choices, only in `pnpm dev` (only works if the backend has DEV_LOGIN=true) · # Laptop only: leave it unset on the live site.
 
 ## Put it online
 Render static site: build command `pnpm build`, publish directory `dist`, plus a `VITE_GOOGLE_CLIENT_ID` setting (deploy-render skill).
@@ -86,4 +86,4 @@ Render static site: build command `pnpm build`, publish directory `dist`, plus a
 - "Could not reach the server": the backend is not running. Start it in `backend/` with `pnpm dev` and leave that window open.
 - Asked to sign in again: the sign-in cookie lasts 7 days, and changing `SESSION_SECRET` in the backend settings also signs everyone out.
 - No Google button on the sign-in page: `VITE_GOOGLE_CLIENT_ID` is empty in `.env`. Set it and restart `pnpm dev`.
-- Sample-user buttons say "Sign-in failed": set `DEV_LOGIN=true` in the backend and run `pnpm db:setup` once.
+- Test sign-in buttons say "Sign-in failed": set `DEV_LOGIN=true` in the backend and run `pnpm db:setup` once.

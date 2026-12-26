@@ -31,6 +31,9 @@ Local dev login only (`DEV_LOGIN=true`). Fake people:
 | treasurer.sample@my.xu.edu.ph | treasurer |
 | officer.sample@my.xu.edu.ph | officer |
 | member.sample@my.xu.edu.ph | member |
+| head.sample@my.xu.edu.ph | member |
+
+Hana Head (`head.sample`) is the project head of both sample projects. "Project head" is not a role: it is set on each project. Mia (`member.sample`) heads nothing.
 
 ## Useful SQL
 ```sql

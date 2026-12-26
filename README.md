@@ -86,7 +86,7 @@ pnpm dev --port 5174
 ```
 
 ## Step 5: Open the website 🎉
-Go to http://localhost:5174. Locally you can sign in with a sample user (see `sql/README.md`) because `DEV_LOGIN=true` in `backend/.env`.
+Go to http://localhost:5174. Locally you can use a test sign-in (Member, Project head, Treasurer, Officer or Admin; fake people listed in `sql/README.md`) because `DEV_LOGIN=true` in `backend/.env`.
 
 ## Words you'll see
 - **Term**: an academic semester, e.g. "AY 2026-2027 · 1st Sem".

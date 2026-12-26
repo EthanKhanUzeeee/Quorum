@@ -49,3 +49,8 @@
 - Leftovers to delete once the owner agrees: `../orgtrack-t006`, `-t007`, `-t008`
   (merged build copies), `.pnpm-store/` and the unused
   `frontend/src/pages/placeholder-page.tsx`.
+
+## T039 (2026-12-26): test sign-in for every role
+- Files: sql/seed.sql (new Hana Head, user 5, heads projects 1 and 2), sql/README.md, README.md, backend/README.md, backend/test/smoke.test.ts, frontend/src/pages/sign-in-page.tsx (+ test), frontend/.env.example, frontend/README.md.
+- Existing local DBs: run `pnpm db:setup` in backend/ once to add Hana (stop the API first). If id 5 is already taken locally, Hana is skipped.
+- Visual check: /sign-in at 375px if the button text ever wraps.
